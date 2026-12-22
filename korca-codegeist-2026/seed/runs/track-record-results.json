@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "id": "korca-track-record-v1-results",
+  "recordedAt": "2026-11-19T18:07:13.807Z",
+  "site": "https://korca.atlassian.net",
+  "project": "KORCA",
+  "synthetic": true,
+  "planFile": "seed/runs/track-record-plan.json",
+  "honesty_note": "Every fixer slot was fixed in the plan file before any issue was created and before any Korca analysis ran, taken only from the seed fixtures / benchmark ground truth. The Done transition of each issue was performed by that designated persona via seed/track-record.mjs using the persona's own token. Ranks below were read AFTER resolution from the panel outcome line, never used to choose a fixer.",
+  "run_records": [
+    "seed/runs/track-record-run-2026-11-19T17-42-16-638Z.json",
+    "seed/runs/track-record-run-2026-11-19T17-57-54-378Z.json"
+  ],
+  "analysis": {
+    "mode": "auto-analyse (site setting already on; nothing changed)",
+    "issues_analysed": 10,
+    "issues_not_analysed": 0,
+    "manual_analyse_button_used": false,
+    "note": "Every panel showed state 'recommend' with scored candidates before resolution; verified through the issue-view panel in Orca's embedded browser, not storage."
+  },
+  "resolution": {
+    "transition_gap_ms": 30000,
+    "done_actor": "the designated fixer persona for every issue (comment + Done transition as that persona)",
+    "triage_agent_suggestions_accepted": 0
+  },
+  "issues": [
+    {
+      "id": "TR01",
+      "key": "KORCA-164",
+      "topic": "redis",
+      "fixerSlot": "A",
+      "resolverRank": 1,
+      "outcomeLine": "Resolved by <resolver> — Korca’s #1 suggestion ✓"
+    },
+    {
+      "id": "TR02",
+      "key": "KORCA-165",
+      "topic": "redis",
+      "fixerSlot": "B",
+      "resolverRank": 1,
+      "outcomeLine": "Resolved by <resolver> — Korca’s #1 suggestion ✓"
+    },
+    {
+      "id": "TR03",
+      "key": "KORCA-166",
+      "topic": "billing",
+      "fixerSlot": "C",
+      "resolverRank": 1,
+      "outcomeLine": "Resolved by <resolver> — Korca’s #1 suggestion ✓"
+    },
+    {
+      "id": "TR04",
+      "key": "KORCA-167",
+      "topic": "issue-panel",
+      "fixerSlot": "D",
+      "resolverRank": 1,
+      "outcomeLine": "Resolved by <resolver> — Korca’s #1 suggestion ✓"
+    },
+    {
+      "id": "TR05",
+      "key": "KORCA-168",
+      "topic": "authentication",
+      "fixerSlot": "E",
+      "resolverRank": 1,
+      "outcomeLine": "Resolved by <resolver> — Korca’s #1 suggestion ✓"
+    },
+    {
+      "id": "TR06",
+      "key": "KORCA-169",
+      "topic": "dns-zone",
+      "fixerSlot": "A",
+      "resolverRank": 1,
+      "outcomeLine": "Resolved by <resolver> — Korca’s #1 suggestion ✓"
+    },
+    {
+      "id": "TR07",
+      "key": "KORCA-170",
+      "topic": "package-mirror",
+      "fixerSlot": "D",
+      "resolverRank": 1,
+      "outcomeLine": "Resolved by <resolver> — Korca’s #1 suggestion ✓"
+    },
+    {
+      "id": "TR08",
+      "key": "KORCA-171",
+      "topic": "time-scheduler",
+      "fixerSlot": "E",
+      "resolverRank": 1,
+      "outcomeLine": "Resolved by <resolver> — Korca’s #1 suggestion ✓"
+    },
+    {
+      "id": "TR09",
+      "key": "KORCA-172",
+      "topic": "search-indexer",
+      "fixerSlot": "B",
+      "resolverRank": 1,
+      "outcomeLine": "Resolved by <resolver> — Korca’s #1 suggestion ✓"
+    },
+    {
+      "id": "TR10",
+      "key": "KORCA-173",
+      "topic": "webhook-signature",
+      "fixerSlot": "C",
+      "resolverRank": 1,
+      "outcomeLine": "Resolved by <resolver> — Korca’s #1 suggestion ✓"
+    }
+  ],
+  "track_record": {
+    "before": {
+      "top1_matched": 1,
+      "top3_matched": 2,
+      "resolved_total": 3,
+      "card": "33% — 1 of 3 resolved · top-3: 2 of 3"
+    },
+    "after": {
+      "top1_matched": 11,
+      "top3_matched": 12,
+      "resolved_total": 13,
+      "card": "85% — 11 of 13 resolved · top-3: 12 of 13"
+    },
+    "delta": "10 new resolved issues, all top-1 matches (10 of 10); arithmetic consistent with the card (1+10=11, 2+10=12)",
+    "viewer_note": "Counts are the operator-viewer track record on the expertise map; only viewer-visible resolved issues count."
+  },
+  "screenshots": [
+    "/tmp/korca-track-record/map-track-record-before.png",
+    "/tmp/korca-track-record/map-track-record-after.png",
+    "/tmp/korca-track-record/panel-KORCA-164-outcome.png",
+    "/tmp/korca-track-record/panel-KORCA-165-outcome.png",
+    "/tmp/korca-track-record/panel-KORCA-168-outcome.png"
+  ],
+  "sanitised_panel_notes": "panel-KORCA-164..173-sanitised.txt in /tmp/korca-track-record/ (allowlisted lines only: state, scores, evidence keys; no names, emails or tokens)",
+  "caveats": [
+    "Operator-controlled persona accounts on a disposable developer site; synthetic scenarios, not production expertise (ADR-021).",
+    "All ten topics had strong single-fixer or primary-fixer evidence, so a 10/10 top-1 result is expected on this constructed data; it is mechanism evidence, not a general accuracy claim.",
+    "TR02 (redis, slot B) followed the fixtures' backup-owner pattern (H02/H06/H21); Korca independently ranked B first for the pool/warmup wording.",
+    "Panels show 'the issue has changed since' because the resolution comment and Done transition post-date the analysis; the outcome line still reflects the stored pre-resolution suggestion."
+  ]
+}

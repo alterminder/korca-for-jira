@@ -1,0 +1,8 @@
+{
+  "at": "2026-11-18T15:19:12.651Z",
+  "benchmarkSha256": "d1783bcf75054f1917dbfc0b79ba5101a18756e8ffd775cf1aa420e7b73cf913",
+  "priorIssueCount": 88,
+  "approval": "Cross balance approved by coordinator msg_e7c5ba5b81d6 before seeding",
+  "historyIssues": 30,
+  "evaluationCases": 40
+}

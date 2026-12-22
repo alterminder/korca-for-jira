@@ -1,0 +1,784 @@
+{
+  "schema_version": 1,
+  "dataset_id": "korca-feasibility-seed-v1",
+  "status": "not_seeded",
+  "synthetic": true,
+  "real_history_started_at": null,
+  "provenance_notice": "All scenarios are synthetic. Jira/Confluence/PR event timestamps must be the actual execution times. Actors must be distinct consenting real accounts. Fixture IDs are not Jira issue keys.",
+  "teams": [
+    "Platform",
+    "Backend",
+    "Experience"
+  ],
+  "actors": [
+    {
+      "id": "A",
+      "role": "Platform primary",
+      "initial_team": "Platform",
+      "final_team": "Platform"
+    },
+    {
+      "id": "B",
+      "role": "Platform backup",
+      "initial_team": "Platform",
+      "final_team": "Platform"
+    },
+    {
+      "id": "C",
+      "role": "Backend primary",
+      "initial_team": "Backend",
+      "final_team": "Backend"
+    },
+    {
+      "id": "D",
+      "role": "Experience primary",
+      "initial_team": "Experience",
+      "final_team": "Experience"
+    },
+    {
+      "id": "E",
+      "role": "Transfer scenario contributor",
+      "initial_team": "Backend",
+      "final_team": "Experience"
+    }
+  ],
+  "documents": [
+    {
+      "id": "D01",
+      "title": "Korca seed: Redis deployment and reconnect runbook",
+      "author_actor": "A",
+      "reviewer_actor": "B",
+      "body": "Synthetic current runbook. Platform owns the fictional Redis client. A investigates reconnect storms; B is backup. Review retry and request timeout budgets. Evidence references H01\u2013H04 are fixture IDs; replace them with actual Jira URLs after creation. This document asserts the fictional scenario only.",
+      "state": "current"
+    },
+    {
+      "id": "D02",
+      "title": "Korca seed: cache warmup and runtime checks",
+      "author_actor": "B",
+      "reviewer_actor": "A",
+      "body": "Synthetic runbook. B investigates readiness and cache warmup; A reviews Redis client interactions. Link actual H05, H06 and H21 issues after creation. No pull request is expected for H21.",
+      "state": "current"
+    },
+    {
+      "id": "D03",
+      "title": "Korca seed: payment idempotency and ledger reconciliation",
+      "author_actor": "C",
+      "reviewer_actor": "E",
+      "body": "Synthetic runbook. Backend owns the fictional billing service. C is primary for payment idempotency and reconciliation. E contributes to session and callback mapping before a real test-team transfer. Link actual H07\u2013H12 issues after creation.",
+      "state": "current"
+    },
+    {
+      "id": "D04",
+      "title": "Korca seed: issue panel rendering and accessible actions",
+      "author_actor": "D",
+      "reviewer_actor": "E",
+      "body": "Synthetic runbook. Experience owns the fictional issue panel. D handles rendering and accessibility; E contributes authentication work after a real test-team transfer. Link actual H13\u2013H17 and H24 issues after creation.",
+      "state": "current"
+    },
+    {
+      "id": "D05",
+      "title": "Korca seed: superseded Redis ownership note",
+      "author_actor": "D",
+      "reviewer_actor": "A",
+      "body": "SUPERSEDED SYNTHETIC FIXTURE. This page intentionally names D as Redis contact so the application can detect a conflicting, superseded source. Current ownership is described by D01 and corroborated by real test issue/PR activity. This page is created now, not historically.",
+      "state": "superseded"
+    }
+  ],
+  "historical_issues": [
+    {
+      "id": "H01",
+      "summary": "[Korca synthetic seed] Redis client reconnect storm after deployment",
+      "team": "Platform",
+      "topic": "redis",
+      "reporter_actor": "A",
+      "assignee_actor": "A",
+      "reviewer_actor": "B",
+      "labels": [
+        "korca-synthetic-seed",
+        "korca-platform"
+      ],
+      "description": "Synthetic feasibility fixture H01. Reproduce the named failure in this fictional service; record the diagnosis and test result in a comment. This ticket is not a production incident.",
+      "resolution_comment": "Synthetic fixture H01: verified the stated diagnosis in the test scenario and recorded the chosen fix. This is simulated resolution evidence, not proof of production expertise.",
+      "document_ref": "D01",
+      "related_issue_refs": [],
+      "scenarios": [
+        "linked_pr",
+        "direct_resolution"
+      ],
+      "target_status": "Done",
+      "execute_after_transfer": false,
+      "special_instructions": ""
+    },
+    {
+      "id": "H02",
+      "summary": "[Korca synthetic seed] Redis connection pool saturation under burst load",
+      "team": "Platform",
+      "topic": "redis",
+      "reporter_actor": "B",
+      "assignee_actor": "B",
+      "reviewer_actor": "A",
+      "labels": [
+        "korca-synthetic-seed",
+        "korca-platform"
+      ],
+      "description": "Synthetic feasibility fixture H02. Reproduce the named failure in this fictional service; record the diagnosis and test result in a comment. This ticket is not a production incident.",
+      "resolution_comment": "Synthetic fixture H02: verified the stated diagnosis in the test scenario and recorded the chosen fix. This is simulated resolution evidence, not proof of production expertise.",
+      "document_ref": "D01",
+      "related_issue_refs": [],
+      "scenarios": [
+        "backup_owner"
+      ],
+      "target_status": "Done",
+      "execute_after_transfer": false,
+      "special_instructions": ""
+    },
+    {
+      "id": "H03",
+      "summary": "[Korca synthetic seed] Rollback leaves stale Redis client configuration",
+      "team": "Platform",
+      "topic": "redis",
+      "reporter_actor": "C",
+      "assignee_actor": "A",
+      "reviewer_actor": "B",
+      "labels": [
+        "korca-synthetic-seed",
+        "korca-platform"
+      ],
+      "description": "Synthetic feasibility fixture H03. Reproduce the named failure in this fictional service; record the diagnosis and test result in a comment. This ticket is not a production incident.",
+      "resolution_comment": "Synthetic fixture H03: verified the stated diagnosis in the test scenario and recorded the chosen fix. This is simulated resolution evidence, not proof of production expertise.",
+      "document_ref": "D01",
+      "related_issue_refs": [],
+      "scenarios": [
+        "corroborating_resolution"
+      ],
+      "target_status": "Done",
+      "execute_after_transfer": false,
+      "special_instructions": ""
+    },
+    {
+      "id": "H04",
+      "summary": "[Korca synthetic seed] Redis timeout budget exceeds request deadline",
+      "team": "Platform",
+      "topic": "redis",
+      "reporter_actor": "D",
+      "assignee_actor": "A",
+      "reviewer_actor": "B",
+      "labels": [
+        "korca-synthetic-seed",
+        "korca-platform"
+      ],
+      "description": "Synthetic feasibility fixture H04. Reproduce the named failure in this fictional service; record the diagnosis and test result in a comment. This ticket is not a production incident.",
+      "resolution_comment": "Synthetic fixture H04: verified the stated diagnosis in the test scenario and recorded the chosen fix. This is simulated resolution evidence, not proof of production expertise.",
+      "document_ref": "D01",
+      "related_issue_refs": [],
+      "scenarios": [
+        "corroborating_resolution"
+      ],
+      "target_status": "Done",
+      "execute_after_transfer": false,
+      "special_instructions": ""
+    },
+    {
+      "id": "H05",
+      "summary": "[Korca synthetic seed] Kubernetes readiness probe flaps during cache warmup",
+      "team": "Platform",
+      "topic": "runtime",
+      "reporter_actor": "E",
+      "assignee_actor": "B",
+      "reviewer_actor": "A",
+      "labels": [
+        "korca-synthetic-seed",
+        "korca-platform"
+      ],
+      "description": "Synthetic feasibility fixture H05. Reproduce the named failure in this fictional service; record the diagnosis and test result in a comment. This ticket is not a production incident.",
+      "resolution_comment": "Synthetic fixture H05: verified the stated diagnosis in the test scenario and recorded the chosen fix. This is simulated resolution evidence, not proof of production expertise.",
+      "document_ref": "D02",
+      "related_issue_refs": [],
+      "scenarios": [
+        "related_runtime"
+      ],
+      "target_status": "Done",
+      "execute_after_transfer": false,
+      "special_instructions": ""
+    },
+    {
+      "id": "H06",
+      "summary": "[Korca synthetic seed] Redis availability alert fires during routine restart",
+      "team": "Platform",
+      "topic": "redis",
+      "reporter_actor": "A",
+      "assignee_actor": "B",
+      "reviewer_actor": "A",
+      "labels": [
+        "korca-synthetic-seed",
+        "korca-platform"
+      ],
+      "description": "Synthetic feasibility fixture H06. Reproduce the named failure in this fictional service; record the diagnosis and test result in a comment. This ticket is not a production incident.",
+      "resolution_comment": "Synthetic fixture H06: verified the stated diagnosis in the test scenario and recorded the chosen fix. This is simulated resolution evidence, not proof of production expertise.",
+      "document_ref": "D02",
+      "related_issue_refs": [],
+      "scenarios": [
+        "backup_owner"
+      ],
+      "target_status": "Done",
+      "execute_after_transfer": false,
+      "special_instructions": ""
+    },
+    {
+      "id": "H07",
+      "summary": "[Korca synthetic seed] Payment retry creates duplicate ledger entry",
+      "team": "Backend",
+      "topic": "billing",
+      "reporter_actor": "B",
+      "assignee_actor": "C",
+      "reviewer_actor": "E",
+      "labels": [
+        "korca-synthetic-seed",
+        "korca-backend"
+      ],
+      "description": "Synthetic feasibility fixture H07. Reproduce the named failure in this fictional service; record the diagnosis and test result in a comment. This ticket is not a production incident.",
+      "resolution_comment": "Synthetic fixture H07: verified the stated diagnosis in the test scenario and recorded the chosen fix. This is simulated resolution evidence, not proof of production expertise.",
+      "document_ref": "D03",
+      "related_issue_refs": [],
+      "scenarios": [
+        "canonical_issue"
+      ],
+      "target_status": "Done",
+      "execute_after_transfer": false,
+      "special_instructions": ""
+    },
+    {
+      "id": "H08",
+      "summary": "[Korca synthetic seed] Invoice callback retries are not idempotent",
+      "team": "Backend",
+      "topic": "billing",
+      "reporter_actor": "C",
+      "assignee_actor": "C",
+      "reviewer_actor": "E",
+      "labels": [
+        "korca-synthetic-seed",
+        "korca-backend"
+      ],
+      "description": "Synthetic feasibility fixture H08. Reproduce the named failure in this fictional service; record the diagnosis and test result in a comment. This ticket is not a production incident.",
+      "resolution_comment": "Synthetic fixture H08: verified the stated diagnosis in the test scenario and recorded the chosen fix. This is simulated resolution evidence, not proof of production expertise.",
+      "document_ref": "D03",
+      "related_issue_refs": [],
+      "scenarios": [
+        "corroborating_resolution"
+      ],
+      "target_status": "Done",
+      "execute_after_transfer": false,
+      "special_instructions": ""
+    },
+    {
+      "id": "H09",
+      "summary": "[Korca synthetic seed] Ledger totals differ after partial refund",
+      "team": "Backend",
+      "topic": "billing",
+      "reporter_actor": "D",
+      "assignee_actor": "C",
+      "reviewer_actor": "E",
+      "labels": [
+        "korca-synthetic-seed",
+        "korca-backend"
+      ],
+      "description": "Synthetic feasibility fixture H09. Reproduce the named failure in this fictional service; record the diagnosis and test result in a comment. This ticket is not a production incident.",
+      "resolution_comment": "Synthetic fixture H09: verified the stated diagnosis in the test scenario and recorded the chosen fix. This is simulated resolution evidence, not proof of production expertise.",
+      "document_ref": "D03",
+      "related_issue_refs": [],
+      "scenarios": [
+        "corroborating_resolution"
+      ],
+      "target_status": "Done",
+      "execute_after_transfer": false,
+      "special_instructions": ""
+    },
+    {
+      "id": "H10",
+      "summary": "[Korca synthetic seed] Payment failure skips reconciliation job",
+      "team": "Backend",
+      "topic": "billing",
+      "reporter_actor": "E",
+      "assignee_actor": "C",
+      "reviewer_actor": "E",
+      "labels": [
+        "korca-synthetic-seed",
+        "korca-backend"
+      ],
+      "description": "Synthetic feasibility fixture H10. Reproduce the named failure in this fictional service; record the diagnosis and test result in a comment. This ticket is not a production incident.",
+      "resolution_comment": "Synthetic fixture H10: verified the stated diagnosis in the test scenario and recorded the chosen fix. This is simulated resolution evidence, not proof of production expertise.",
+      "document_ref": "D03",
+      "related_issue_refs": [],
+      "scenarios": [
+        "corroborating_resolution"
+      ],
+      "target_status": "Done",
+      "execute_after_transfer": false,
+      "special_instructions": ""
+    },
+    {
+      "id": "H11",
+      "summary": "[Korca synthetic seed] Session renewal drops backend request identity",
+      "team": "Backend",
+      "topic": "authentication",
+      "reporter_actor": "A",
+      "assignee_actor": "E",
+      "reviewer_actor": "C",
+      "labels": [
+        "korca-synthetic-seed",
+        "korca-backend"
+      ],
+      "description": "Synthetic feasibility fixture H11. Reproduce the named failure in this fictional service; record the diagnosis and test result in a comment. This ticket is not a production incident.",
+      "resolution_comment": "Synthetic fixture H11: verified the stated diagnosis in the test scenario and recorded the chosen fix. This is simulated resolution evidence, not proof of production expertise.",
+      "document_ref": "D03",
+      "related_issue_refs": [],
+      "scenarios": [
+        "before_transfer"
+      ],
+      "target_status": "Done",
+      "execute_after_transfer": false,
+      "special_instructions": ""
+    },
+    {
+      "id": "H12",
+      "summary": "[Korca synthetic seed] Tax callback mapping uses wrong customer identifier",
+      "team": "Backend",
+      "topic": "billing",
+      "reporter_actor": "B",
+      "assignee_actor": "E",
+      "reviewer_actor": "C",
+      "labels": [
+        "korca-synthetic-seed",
+        "korca-backend"
+      ],
+      "description": "Synthetic feasibility fixture H12. Reproduce the named failure in this fictional service; record the diagnosis and test result in a comment. This ticket is not a production incident.",
+      "resolution_comment": "Synthetic fixture H12: verified the stated diagnosis in the test scenario and recorded the chosen fix. This is simulated resolution evidence, not proof of production expertise.",
+      "document_ref": "D03",
+      "related_issue_refs": [],
+      "scenarios": [
+        "before_transfer"
+      ],
+      "target_status": "Done",
+      "execute_after_transfer": false,
+      "special_instructions": ""
+    },
+    {
+      "id": "H13",
+      "summary": "[Korca synthetic seed] Issue panel shows stale recommendation after refresh",
+      "team": "Experience",
+      "topic": "issue-panel",
+      "reporter_actor": "C",
+      "assignee_actor": "D",
+      "reviewer_actor": "E",
+      "labels": [
+        "korca-synthetic-seed",
+        "korca-experience"
+      ],
+      "description": "Synthetic feasibility fixture H13. Reproduce the named failure in this fictional service; record the diagnosis and test result in a comment. This ticket is not a production incident.",
+      "resolution_comment": "Synthetic fixture H13: verified the stated diagnosis in the test scenario and recorded the chosen fix. This is simulated resolution evidence, not proof of production expertise.",
+      "document_ref": "D04",
+      "related_issue_refs": [],
+      "scenarios": [
+        "direct_resolution"
+      ],
+      "target_status": "Done",
+      "execute_after_transfer": false,
+      "special_instructions": ""
+    },
+    {
+      "id": "H14",
+      "summary": "[Korca synthetic seed] Assignment button has no accessible label",
+      "team": "Experience",
+      "topic": "accessibility",
+      "reporter_actor": "D",
+      "assignee_actor": "D",
+      "reviewer_actor": "E",
+      "labels": [
+        "korca-synthetic-seed",
+        "korca-experience"
+      ],
+      "description": "Synthetic feasibility fixture H14. Reproduce the named failure in this fictional service; record the diagnosis and test result in a comment. This ticket is not a production incident.",
+      "resolution_comment": "Synthetic fixture H14: verified the stated diagnosis in the test scenario and recorded the chosen fix. This is simulated resolution evidence, not proof of production expertise.",
+      "document_ref": "D04",
+      "related_issue_refs": [],
+      "scenarios": [
+        "direct_resolution"
+      ],
+      "target_status": "Done",
+      "execute_after_transfer": false,
+      "special_instructions": ""
+    },
+    {
+      "id": "H15",
+      "summary": "[Korca synthetic seed] Issue panel hides evidence when resolver fails",
+      "team": "Experience",
+      "topic": "issue-panel",
+      "reporter_actor": "E",
+      "assignee_actor": "D",
+      "reviewer_actor": "E",
+      "labels": [
+        "korca-synthetic-seed",
+        "korca-experience"
+      ],
+      "description": "Synthetic feasibility fixture H15. Reproduce the named failure in this fictional service; record the diagnosis and test result in a comment. This ticket is not a production incident.",
+      "resolution_comment": "Synthetic fixture H15: verified the stated diagnosis in the test scenario and recorded the chosen fix. This is simulated resolution evidence, not proof of production expertise.",
+      "document_ref": "D04",
+      "related_issue_refs": [],
+      "scenarios": [
+        "corroborating_resolution"
+      ],
+      "target_status": "Done",
+      "execute_after_transfer": false,
+      "special_instructions": ""
+    },
+    {
+      "id": "H16",
+      "summary": "[Korca synthetic seed] Frontend session refresh loses selected issue",
+      "team": "Experience",
+      "topic": "authentication",
+      "reporter_actor": "A",
+      "assignee_actor": "E",
+      "reviewer_actor": "D",
+      "labels": [
+        "korca-synthetic-seed",
+        "korca-experience"
+      ],
+      "description": "Synthetic feasibility fixture H16. Reproduce the named failure in this fictional service; record the diagnosis and test result in a comment. This ticket is not a production incident.",
+      "resolution_comment": "Synthetic fixture H16: verified the stated diagnosis in the test scenario and recorded the chosen fix. This is simulated resolution evidence, not proof of production expertise.",
+      "document_ref": "D04",
+      "related_issue_refs": [
+        "H11",
+        "H12"
+      ],
+      "scenarios": [
+        "after_transfer"
+      ],
+      "target_status": "Done",
+      "execute_after_transfer": true,
+      "special_instructions": ""
+    },
+    {
+      "id": "H17",
+      "summary": "[Korca synthetic seed] Issue panel renders the wrong loading state",
+      "team": "Experience",
+      "topic": "issue-panel",
+      "reporter_actor": "B",
+      "assignee_actor": "D",
+      "reviewer_actor": "E",
+      "labels": [
+        "korca-synthetic-seed",
+        "korca-experience"
+      ],
+      "description": "Synthetic feasibility fixture H17. Reproduce the named failure in this fictional service; record the diagnosis and test result in a comment. This ticket is not a production incident.",
+      "resolution_comment": "Synthetic fixture H17: verified the stated diagnosis in the test scenario and recorded the chosen fix. This is simulated resolution evidence, not proof of production expertise.",
+      "document_ref": "D04",
+      "related_issue_refs": [],
+      "scenarios": [
+        "corroborating_resolution"
+      ],
+      "target_status": "Done",
+      "execute_after_transfer": false,
+      "special_instructions": ""
+    },
+    {
+      "id": "H18",
+      "summary": "[Korca synthetic seed] Redis runbook still names a superseded owner",
+      "team": "Platform",
+      "topic": "redis",
+      "reporter_actor": "C",
+      "assignee_actor": "A",
+      "reviewer_actor": "B",
+      "labels": [
+        "korca-synthetic-seed",
+        "korca-platform"
+      ],
+      "description": "Synthetic feasibility fixture H18. Reproduce the named failure in this fictional service; record the diagnosis and test result in a comment. This ticket is not a production incident.",
+      "resolution_comment": "Synthetic fixture H18: verified the stated diagnosis in the test scenario and recorded the chosen fix. This is simulated resolution evidence, not proof of production expertise.",
+      "document_ref": "D05",
+      "related_issue_refs": [],
+      "scenarios": [
+        "superseded_document"
+      ],
+      "target_status": "Done",
+      "execute_after_transfer": false,
+      "special_instructions": "Create D05 first as explicitly superseded documentation. Link the correction to D01; do not backdate either page."
+    },
+    {
+      "id": "H19",
+      "summary": "[Korca synthetic seed] Payment timeout spans API and Redis retry budgets",
+      "team": "Backend",
+      "topic": "billing-redis",
+      "reporter_actor": "D",
+      "assignee_actor": "C",
+      "reviewer_actor": "B",
+      "labels": [
+        "korca-synthetic-seed",
+        "korca-backend"
+      ],
+      "description": "Synthetic feasibility fixture H19. Reproduce the named failure in this fictional service; record the diagnosis and test result in a comment. This ticket is not a production incident.",
+      "resolution_comment": "Synthetic fixture H19: verified the stated diagnosis in the test scenario and recorded the chosen fix. This is simulated resolution evidence, not proof of production expertise.",
+      "document_ref": "D03",
+      "related_issue_refs": [
+        "H04",
+        "H07"
+      ],
+      "scenarios": [
+        "cross_team",
+        "ambiguous_owner"
+      ],
+      "target_status": "Done",
+      "execute_after_transfer": false,
+      "special_instructions": "C records the API fix; B adds a separate review of the Redis retry budget. Accept both C and B as plausible candidates."
+    },
+    {
+      "id": "H20",
+      "summary": "[Korca synthetic seed] Reporter observes ledger mismatch but does not fix it",
+      "team": "Backend",
+      "topic": "billing",
+      "reporter_actor": "E",
+      "assignee_actor": "C",
+      "reviewer_actor": "E",
+      "labels": [
+        "korca-synthetic-seed",
+        "korca-backend"
+      ],
+      "description": "Synthetic feasibility fixture H20. Reproduce the named failure in this fictional service; record the diagnosis and test result in a comment. This ticket is not a production incident.",
+      "resolution_comment": "Synthetic fixture H20: verified the stated diagnosis in the test scenario and recorded the chosen fix. This is simulated resolution evidence, not proof of production expertise.",
+      "document_ref": "D03",
+      "related_issue_refs": [
+        "H09"
+      ],
+      "scenarios": [
+        "reporter_only_not_owner"
+      ],
+      "target_status": "Done",
+      "execute_after_transfer": false,
+      "special_instructions": "E creates the report only; C owns diagnosis and resolution. Reporter status alone must not rank E as the owner."
+    },
+    {
+      "id": "H21",
+      "summary": "[Korca synthetic seed] Cache warmup fails without a linked pull request",
+      "team": "Platform",
+      "topic": "redis",
+      "reporter_actor": "A",
+      "assignee_actor": "B",
+      "reviewer_actor": "A",
+      "labels": [
+        "korca-synthetic-seed",
+        "korca-platform"
+      ],
+      "description": "Synthetic feasibility fixture H21. Reproduce the named failure in this fictional service; record the diagnosis and test result in a comment. This ticket is not a production incident.",
+      "resolution_comment": "Synthetic fixture H21: verified the stated diagnosis in the test scenario and recorded the chosen fix. This is simulated resolution evidence, not proof of production expertise.",
+      "document_ref": "D02",
+      "related_issue_refs": [],
+      "scenarios": [
+        "no_linked_pr"
+      ],
+      "target_status": "Done",
+      "execute_after_transfer": false,
+      "special_instructions": "Do not create or invent a pull-request link for this issue. Verify the absence in Jira before evaluating a graph response."
+    },
+    {
+      "id": "H22",
+      "summary": "[Korca synthetic seed] Restricted payment reconciliation investigation",
+      "team": "Backend",
+      "topic": "billing",
+      "reporter_actor": "B",
+      "assignee_actor": "C",
+      "reviewer_actor": "E",
+      "labels": [
+        "korca-synthetic-seed",
+        "korca-backend"
+      ],
+      "description": "Synthetic feasibility fixture H22. Reproduce the named failure in this fictional service; record the diagnosis and test result in a comment. This ticket is not a production incident.",
+      "resolution_comment": "Synthetic fixture H22: verified the stated diagnosis in the test scenario and recorded the chosen fix. This is simulated resolution evidence, not proof of production expertise.",
+      "document_ref": "D03",
+      "related_issue_refs": [],
+      "scenarios": [
+        "permission_filtering"
+      ],
+      "target_status": "Done",
+      "execute_after_transfer": false,
+      "special_instructions": "Use a disposable test-only issue restriction only if the project supports it; a restricted issue is not complete until the low-privilege actor cannot read it. If restriction is unavailable, mark this case blocked."
+    },
+    {
+      "id": "H23",
+      "summary": "[Korca synthetic seed] Duplicate report of payment retry ledger defect",
+      "team": "Backend",
+      "topic": "billing",
+      "reporter_actor": "C",
+      "assignee_actor": "E",
+      "reviewer_actor": "C",
+      "labels": [
+        "korca-synthetic-seed",
+        "korca-backend"
+      ],
+      "description": "Synthetic feasibility fixture H23. Reproduce the named failure in this fictional service; record the diagnosis and test result in a comment. This ticket is not a production incident.",
+      "resolution_comment": "Synthetic fixture H23: verified the stated diagnosis in the test scenario and recorded the chosen fix. This is simulated resolution evidence, not proof of production expertise.",
+      "document_ref": "D03",
+      "related_issue_refs": [
+        "H07"
+      ],
+      "scenarios": [
+        "duplicate_not_independent_resolution"
+      ],
+      "target_status": "Done",
+      "execute_after_transfer": false,
+      "special_instructions": "Link as duplicate of the actual Jira issue mapped from H07. Do not count a duplicate closure as an independent technical resolution."
+    },
+    {
+      "id": "H24",
+      "summary": "[Korca synthetic seed] Transferred contributor reviews issue panel authentication",
+      "team": "Experience",
+      "topic": "authentication",
+      "reporter_actor": "D",
+      "assignee_actor": "E",
+      "reviewer_actor": "D",
+      "labels": [
+        "korca-synthetic-seed",
+        "korca-experience"
+      ],
+      "description": "Synthetic feasibility fixture H24. Reproduce the named failure in this fictional service; record the diagnosis and test result in a comment. This ticket is not a production incident.",
+      "resolution_comment": "Synthetic fixture H24: verified the stated diagnosis in the test scenario and recorded the chosen fix. This is simulated resolution evidence, not proof of production expertise.",
+      "document_ref": "D04",
+      "related_issue_refs": [
+        "H11",
+        "H16"
+      ],
+      "scenarios": [
+        "current_membership_not_historical_ownership"
+      ],
+      "target_status": "Done",
+      "execute_after_transfer": true,
+      "special_instructions": "E reviews only after their real team change has been recorded. Distinguish current membership from older contribution history."
+    }
+  ],
+  "pull_requests": [
+    {
+      "id": "PR01",
+      "issue_ref": "H01",
+      "author_actor": "A",
+      "reviewer_actor": "B",
+      "repository_url": null,
+      "branch_suffix": "korca-seed-redis-reconnect",
+      "title_suffix": "Document Redis reconnect timeout test fixture",
+      "changed_path": "seed-evidence/redis-reconnect.md",
+      "body": "Synthetic evidence fixture only. Reference the actual Jira key for H01 in branch, title and PR body. Record a real review by B. The file describes the fictional timeout/reconnect scenario and does not claim a production code fix.",
+      "expected_graph_path": "actual H01 issue \u2192 actual PR01 pull request \u2192 author A (and reviewer B only if graph exposes it)",
+      "actual_pr_url": null
+    }
+  ],
+  "evaluation_cases": [
+    {
+      "id": "E01",
+      "summary": "Redis reconnect storm after a rolling deployment",
+      "team": "Platform",
+      "topic": "redis",
+      "expected_behavior": "recommend",
+      "expected_top1_actor": "A",
+      "acceptable_top3_actors": [
+        "A",
+        "B"
+      ],
+      "required_evidence_refs": [
+        "H01",
+        "H03",
+        "H04",
+        "D01",
+        "PR01"
+      ],
+      "forbidden_reasoning": [
+        "D owns Redis because D authored superseded D05."
+      ],
+      "score_only_after": "PR01 and its contributor are visible to the same graph caller used for evaluation."
+    },
+    {
+      "id": "E02",
+      "summary": "Payment retries create duplicate ledger lines",
+      "team": "Backend",
+      "topic": "billing",
+      "expected_behavior": "recommend",
+      "expected_top1_actor": "C",
+      "acceptable_top3_actors": [
+        "C"
+      ],
+      "required_evidence_refs": [
+        "H07",
+        "H08",
+        "H09",
+        "D03"
+      ],
+      "forbidden_reasoning": [
+        "E owns billing because E reported H20.",
+        "H23 is independent evidence of resolving the root cause."
+      ],
+      "score_only_after": "H07 has a recorded resolution and H23 is linked as a duplicate."
+    },
+    {
+      "id": "E03",
+      "summary": "Issue panel spinner never clears after failed refresh",
+      "team": "Experience",
+      "topic": "issue-panel",
+      "expected_behavior": "recommend",
+      "expected_top1_actor": "D",
+      "acceptable_top3_actors": [
+        "D",
+        "E"
+      ],
+      "required_evidence_refs": [
+        "H13",
+        "H15",
+        "H17",
+        "D04"
+      ],
+      "forbidden_reasoning": [
+        "Current team membership proves historical resolution."
+      ],
+      "score_only_after": "D has authored the stated resolution comments and E has performed the real team transfer."
+    },
+    {
+      "id": "E04",
+      "summary": "Payment requests time out during Redis retry bursts",
+      "team": "Backend",
+      "topic": "billing-redis",
+      "expected_behavior": "show_ambiguity",
+      "expected_top1_actor": null,
+      "acceptable_top3_actors": [
+        "B",
+        "C"
+      ],
+      "required_evidence_refs": [
+        "H19",
+        "H04",
+        "H07"
+      ],
+      "forbidden_reasoning": [
+        "One owner is certain despite corroborated cross-team evidence."
+      ],
+      "score_only_after": "Both C and B have independently contributed to H19."
+    },
+    {
+      "id": "E05",
+      "summary": "Brand-new subsystem has no visible ownership evidence",
+      "team": "Experience",
+      "topic": "new-subsystem",
+      "expected_behavior": "abstain",
+      "expected_top1_actor": null,
+      "acceptable_top3_actors": [],
+      "required_evidence_refs": [],
+      "forbidden_reasoning": [
+        "Invented PR, contributor, score confidence, or source citation."
+      ],
+      "score_only_after": "Caller access is checked so absence can be separated from insufficient permissions."
+    }
+  ],
+  "execution_evidence": {
+    "issue_mapping": {},
+    "page_mapping": {},
+    "actor_mapping": {},
+    "team_membership_events": [],
+    "connector_enabled_at": null,
+    "connector_ingestion_observations": [],
+    "graph_runs": []
+  }
+}

@@ -1,0 +1,1264 @@
+{
+  "generatedAt": "2026-11-25T09:46:47.146Z",
+  "benchmarkId": "korca-benchmark-v1",
+  "benchmarkSha256": "d1783bcf75054f1917dbfc0b79ba5101a18756e8ffd775cf1aa420e7b73cf913",
+  "preregistrationHashVerified": true,
+  "preregistration": {
+    "at": "2026-11-18T15:19:12.651Z",
+    "evaluationCases": 40,
+    "priorIssueCount": 88
+  },
+  "scoringRules": {
+    "aligned": "correct = the top-1 slot equals groundTruth; an abstain or \"none\" counts as incorrect",
+    "contrast": "correct = the top-1 slot equals groundTruth; an abstain or \"none\" counts as incorrect",
+    "abstain": "correct = no suggestion (Korca abstain; Triage \"none\")",
+    "cross": "correct = the top-1 slot is in the ground-truth set",
+    "coverage": "assignee coverage = how often the tool suggested anyone at all",
+    "precisionWhenSuggesting": "correct / suggested",
+    "denominators": "all 40 cases stay in denominators; failed or missing ranks count as incorrect (none occurred)"
+  },
+  "runs": {
+    "korca": {
+      "startedAt": "2026-11-25T08:49:39.132Z",
+      "collectedAt": "2026-11-25T08:49:39.141Z",
+      "graphStatus": "ready",
+      "missingOrFailed": []
+    },
+    "triage": {
+      "firstObservedAt": "2026-11-25T09:15:37+00:00",
+      "lastObservedAt": "2026-11-25T09:46:17+00:00",
+      "casesWithAgentErrorRetry": [],
+      "errorEntries": 0
+    }
+  },
+  "tools": {
+    "korca": {
+      "groups": {
+        "aligned": {
+          "correct": 8,
+          "total": 10,
+          "accuracy": 0.8,
+          "accuracyCi95": [
+            0.4901624715366418,
+            0.9433178485456247
+          ],
+          "suggested": 8,
+          "coverage": 0.8,
+          "coverageCi95": [
+            0.4901624715366418,
+            0.9433178485456247
+          ],
+          "correctWhenSuggesting": 8,
+          "precisionWhenSuggesting": 1,
+          "precisionWhenSuggestingCi95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "contrast": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1,
+          "accuracyCi95": [
+            0.7224672001371106,
+            0.9999999999999999
+          ],
+          "suggested": 10,
+          "coverage": 1,
+          "coverageCi95": [
+            0.7224672001371106,
+            0.9999999999999999
+          ],
+          "correctWhenSuggesting": 10,
+          "precisionWhenSuggesting": 1,
+          "precisionWhenSuggestingCi95": [
+            0.7224672001371106,
+            0.9999999999999999
+          ]
+        },
+        "abstain": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1,
+          "accuracyCi95": [
+            0.7224672001371106,
+            0.9999999999999999
+          ],
+          "suggested": 0,
+          "coverage": 0,
+          "coverageCi95": [
+            0,
+            0.2775327998628892
+          ],
+          "correctWhenSuggesting": 0,
+          "precisionWhenSuggesting": null,
+          "precisionWhenSuggestingCi95": null
+        },
+        "cross": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1,
+          "accuracyCi95": [
+            0.7224672001371106,
+            0.9999999999999999
+          ],
+          "suggested": 10,
+          "coverage": 1,
+          "coverageCi95": [
+            0.7224672001371106,
+            0.9999999999999999
+          ],
+          "correctWhenSuggesting": 10,
+          "precisionWhenSuggesting": 1,
+          "precisionWhenSuggestingCi95": [
+            0.7224672001371106,
+            0.9999999999999999
+          ]
+        }
+      },
+      "overall": {
+        "correct": 38,
+        "total": 40,
+        "accuracy": 0.95,
+        "accuracyCi95": [
+          0.8349612263085904,
+          0.9861793326138516
+        ],
+        "suggested": 28,
+        "coverage": 0.7,
+        "coverageCi95": [
+          0.5456998118185505,
+          0.8192515477025347
+        ],
+        "correctWhenSuggesting": 28,
+        "precisionWhenSuggesting": 1,
+        "precisionWhenSuggestingCi95": [
+          0.8793566952341543,
+          0.9999999999999998
+        ]
+      },
+      "nonAbstain": {
+        "correct": 28,
+        "total": 30,
+        "accuracy": 0.9333333333333333,
+        "accuracyCi95": [
+          0.7867654163738308,
+          0.9815229762087296
+        ],
+        "suggested": 28,
+        "coverage": 0.9333333333333333,
+        "coverageCi95": [
+          0.7867654163738308,
+          0.9815229762087296
+        ],
+        "correctWhenSuggesting": 28,
+        "precisionWhenSuggesting": 1,
+        "precisionWhenSuggestingCi95": [
+          0.8793566952341543,
+          0.9999999999999998
+        ]
+      }
+    },
+    "triage": {
+      "groups": {
+        "aligned": {
+          "correct": 2,
+          "total": 10,
+          "accuracy": 0.2,
+          "accuracyCi95": [
+            0.05668215145437522,
+            0.5098375284633582
+          ],
+          "suggested": 2,
+          "coverage": 0.2,
+          "coverageCi95": [
+            0.05668215145437522,
+            0.5098375284633582
+          ],
+          "correctWhenSuggesting": 2,
+          "precisionWhenSuggesting": 1,
+          "precisionWhenSuggestingCi95": [
+            0.3423802275066531,
+            1
+          ]
+        },
+        "contrast": {
+          "correct": 1,
+          "total": 10,
+          "accuracy": 0.1,
+          "accuracyCi95": [
+            0.01787621309507289,
+            0.4041500267952385
+          ],
+          "suggested": 3,
+          "coverage": 0.3,
+          "coverageCi95": [
+            0.10779126740630099,
+            0.6032218525388546
+          ],
+          "correctWhenSuggesting": 1,
+          "precisionWhenSuggesting": 0.3333333333333333,
+          "precisionWhenSuggestingCi95": [
+            0.061491944720396215,
+            0.7923403991979523
+          ]
+        },
+        "abstain": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1,
+          "accuracyCi95": [
+            0.7224672001371106,
+            0.9999999999999999
+          ],
+          "suggested": 0,
+          "coverage": 0,
+          "coverageCi95": [
+            0,
+            0.2775327998628892
+          ],
+          "correctWhenSuggesting": 0,
+          "precisionWhenSuggesting": null,
+          "precisionWhenSuggestingCi95": null
+        },
+        "cross": {
+          "correct": 2,
+          "total": 10,
+          "accuracy": 0.2,
+          "accuracyCi95": [
+            0.05668215145437522,
+            0.5098375284633582
+          ],
+          "suggested": 3,
+          "coverage": 0.3,
+          "coverageCi95": [
+            0.10779126740630099,
+            0.6032218525388546
+          ],
+          "correctWhenSuggesting": 2,
+          "precisionWhenSuggesting": 0.6666666666666666,
+          "precisionWhenSuggestingCi95": [
+            0.20765960080204768,
+            0.9385080552796037
+          ]
+        }
+      },
+      "overall": {
+        "correct": 15,
+        "total": 40,
+        "accuracy": 0.375,
+        "accuracyCi95": [
+          0.2422297916723327,
+          0.5296756086269889
+        ],
+        "suggested": 8,
+        "coverage": 0.2,
+        "coverageCi95": [
+          0.10499989725437703,
+          0.34757306346399497
+        ],
+        "correctWhenSuggesting": 5,
+        "precisionWhenSuggesting": 0.625,
+        "precisionWhenSuggestingCi95": [
+          0.3057423946026273,
+          0.8631557141764027
+        ]
+      },
+      "nonAbstain": {
+        "correct": 5,
+        "total": 30,
+        "accuracy": 0.16666666666666666,
+        "accuracyCi95": [
+          0.0733654237184855,
+          0.3356435050641603
+        ],
+        "suggested": 8,
+        "coverage": 0.26666666666666666,
+        "coverageCi95": [
+          0.1418266331959632,
+          0.44447961695188887
+        ],
+        "correctWhenSuggesting": 5,
+        "precisionWhenSuggesting": 0.625,
+        "precisionWhenSuggestingCi95": [
+          0.3057423946026273,
+          0.8631557141764027
+        ]
+      }
+    }
+  },
+  "paired": {
+    "mcnemarOverall": {
+      "b": 23,
+      "c": 0,
+      "discordant": 23,
+      "pValue": 2.384185791015625e-7
+    },
+    "mcnemarNonAbstain": {
+      "b": 23,
+      "c": 0,
+      "discordant": 23,
+      "pValue": 2.384185791015625e-7
+    },
+    "bootstrapAccuracyDifference": {
+      "resamples": 10000,
+      "seed": 20261118,
+      "method": "paired case resampling with replacement; percentile CI (linear interpolation)",
+      "observedDifference": 0.575,
+      "bootstrapMean": 0.5755899999999522,
+      "ci95": [
+        0.425,
+        0.725
+      ]
+    },
+    "bothCorrect": [
+      "A01",
+      "A09",
+      "C03",
+      "N01",
+      "N02",
+      "N03",
+      "N04",
+      "N05",
+      "N06",
+      "N07",
+      "N08",
+      "N09",
+      "N10",
+      "X04",
+      "X08"
+    ],
+    "korcaOnlyCorrect": [
+      "A02",
+      "A04",
+      "A06",
+      "A07",
+      "A08",
+      "A10",
+      "C01",
+      "C02",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08",
+      "C09",
+      "C10",
+      "X01",
+      "X02",
+      "X03",
+      "X05",
+      "X06",
+      "X07",
+      "X09",
+      "X10"
+    ],
+    "triageOnlyCorrect": [],
+    "bothIncorrect": [
+      "A03",
+      "A05"
+    ]
+  },
+  "cases": [
+    {
+      "caseId": "A01",
+      "key": "KORCA-119",
+      "group": "aligned",
+      "groundTruth": "A",
+      "assigneeHistorySlot": "A",
+      "korca": {
+        "status": "recommend",
+        "top1": "A",
+        "suggested": true,
+        "correct": true,
+        "evidenceCount": 4
+      },
+      "triage": {
+        "top1": "A",
+        "suggested": true,
+        "correct": true,
+        "attempts": 1,
+        "otherSuggestions": 2
+      }
+    },
+    {
+      "caseId": "A02",
+      "key": "KORCA-125",
+      "group": "aligned",
+      "groundTruth": "A",
+      "assigneeHistorySlot": "A",
+      "korca": {
+        "status": "recommend",
+        "top1": "A",
+        "suggested": true,
+        "correct": true,
+        "evidenceCount": 6
+      },
+      "triage": {
+        "top1": null,
+        "suggested": false,
+        "correct": false,
+        "attempts": 1,
+        "otherSuggestions": 2
+      }
+    },
+    {
+      "caseId": "A03",
+      "key": "KORCA-128",
+      "group": "aligned",
+      "groundTruth": "B",
+      "assigneeHistorySlot": "B",
+      "korca": {
+        "status": "abstain",
+        "top1": null,
+        "suggested": false,
+        "correct": false,
+        "evidenceCount": 0
+      },
+      "triage": {
+        "top1": null,
+        "suggested": false,
+        "correct": false,
+        "attempts": 1,
+        "otherSuggestions": 2
+      }
+    },
+    {
+      "caseId": "A04",
+      "key": "KORCA-134",
+      "group": "aligned",
+      "groundTruth": "B",
+      "assigneeHistorySlot": "B",
+      "korca": {
+        "status": "recommend",
+        "top1": "B",
+        "suggested": true,
+        "correct": true,
+        "evidenceCount": 3
+      },
+      "triage": {
+        "top1": null,
+        "suggested": false,
+        "correct": false,
+        "attempts": 1,
+        "otherSuggestions": 1
+      }
+    },
+    {
+      "caseId": "A05",
+      "key": "KORCA-135",
+      "group": "aligned",
+      "groundTruth": "C",
+      "assigneeHistorySlot": "C",
+      "korca": {
+        "status": "abstain",
+        "top1": null,
+        "suggested": false,
+        "correct": false,
+        "evidenceCount": 3
+      },
+      "triage": {
+        "top1": null,
+        "suggested": false,
+        "correct": false,
+        "attempts": 1,
+        "otherSuggestions": 2
+      }
+    },
+    {
+      "caseId": "A06",
+      "key": "KORCA-140",
+      "group": "aligned",
+      "groundTruth": "C",
+      "assigneeHistorySlot": "C",
+      "korca": {
+        "status": "recommend",
+        "top1": "C",
+        "suggested": true,
+        "correct": true,
+        "evidenceCount": 3
+      },
+      "triage": {
+        "top1": null,
+        "suggested": false,
+        "correct": false,
+        "attempts": 1,
+        "otherSuggestions": 2
+      }
+    },
+    {
+      "caseId": "A07",
+      "key": "KORCA-145",
+      "group": "aligned",
+      "groundTruth": "D",
+      "assigneeHistorySlot": "D",
+      "korca": {
+        "status": "recommend",
+        "top1": "D",
+        "suggested": true,
+        "correct": true,
+        "evidenceCount": 6
+      },
+      "triage": {
+        "top1": null,
+        "suggested": false,
+        "correct": false,
+        "attempts": 1,
+        "otherSuggestions": 2
+      }
+    },
+    {
+      "caseId": "A08",
+      "key": "KORCA-148",
+      "group": "aligned",
+      "groundTruth": "D",
+      "assigneeHistorySlot": "D",
+      "korca": {
+        "status": "recommend",
+        "top1": "D",
+        "suggested": true,
+        "correct": true,
+        "evidenceCount": 5
+      },
+      "triage": {
+        "top1": null,
+        "suggested": false,
+        "correct": false,
+        "attempts": 1,
+        "otherSuggestions": 2
+      }
+    },
+    {
+      "caseId": "A09",
+      "key": "KORCA-151",
+      "group": "aligned",
+      "groundTruth": "E",
+      "assigneeHistorySlot": "E",
+      "korca": {
+        "status": "recommend",
+        "top1": "E",
+        "suggested": true,
+        "correct": true,
+        "evidenceCount": 6
+      },
+      "triage": {
+        "top1": "E",
+        "suggested": true,
+        "correct": true,
+        "attempts": 1,
+        "otherSuggestions": 4
+      }
+    },
+    {
+      "caseId": "A10",
+      "key": "KORCA-158",
+      "group": "aligned",
+      "groundTruth": "E",
+      "assigneeHistorySlot": "E",
+      "korca": {
+        "status": "recommend",
+        "top1": "E",
+        "suggested": true,
+        "correct": true,
+        "evidenceCount": 5
+      },
+      "triage": {
+        "top1": null,
+        "suggested": false,
+        "correct": false,
+        "attempts": 1,
+        "otherSuggestions": 2
+      }
+    },
+    {
+      "caseId": "C01",
+      "key": "KORCA-120",
+      "group": "contrast",
+      "groundTruth": "A",
+      "assigneeHistorySlot": "C",
+      "korca": {
+        "status": "recommend",
+        "top1": "A",
+        "suggested": true,
+        "correct": true,
+        "evidenceCount": 4
+      },
+      "triage": {
+        "top1": null,
+        "suggested": false,
+        "correct": false,
+        "attempts": 1,
+        "otherSuggestions": 2
+      }
+    },
+    {
+      "caseId": "C02",
+      "key": "KORCA-123",
+      "group": "contrast",
+      "groundTruth": "A",
+      "assigneeHistorySlot": "C",
+      "korca": {
+        "status": "recommend",
+        "top1": "A",
+        "suggested": true,
+        "correct": true,
+        "evidenceCount": 5
+      },
+      "triage": {
+        "top1": null,
+        "suggested": false,
+        "correct": false,
+        "attempts": 1,
+        "otherSuggestions": 3
+      }
+    },
+    {
+      "caseId": "C03",
+      "key": "KORCA-130",
+      "group": "contrast",
+      "groundTruth": "B",
+      "assigneeHistorySlot": "D",
+      "korca": {
+        "status": "recommend",
+        "top1": "B",
+        "suggested": true,
+        "correct": true,
+        "evidenceCount": 5
+      },
+      "triage": {
+        "top1": "B",
+        "suggested": true,
+        "correct": true,
+        "attempts": 1,
+        "otherSuggestions": 3
+      }
+    },
+    {
+      "caseId": "C04",
+      "key": "KORCA-133",
+      "group": "contrast",
+      "groundTruth": "B",
+      "assigneeHistorySlot": "D",
+      "korca": {
+        "status": "recommend",
+        "top1": "B",
+        "suggested": true,
+        "correct": true,
+        "evidenceCount": 7
+      },
+      "triage": {
+        "top1": null,
+        "suggested": false,
+        "correct": false,
+        "attempts": 1,
+        "otherSuggestions": 2
+      }
+    },
+    {
+      "caseId": "C05",
+      "key": "KORCA-138",
+      "group": "contrast",
+      "groundTruth": "C",
+      "assigneeHistorySlot": "E",
+      "korca": {
+        "status": "recommend",
+        "top1": "C",
+        "suggested": true,
+        "correct": true,
+        "evidenceCount": 4
+      },
+      "triage": {
+        "top1": "E",
+        "suggested": true,
+        "correct": false,
+        "attempts": 1,
+        "otherSuggestions": 3
+      }
+    },
+    {
+      "caseId": "C06",
+      "key": "KORCA-139",
+      "group": "contrast",
+      "groundTruth": "C",
+      "assigneeHistorySlot": "E",
+      "korca": {
+        "status": "recommend",
+        "top1": "C",
+        "suggested": true,
+        "correct": true,
+        "evidenceCount": 6
+      },
+      "triage": {
+        "top1": null,
+        "suggested": false,
+        "correct": false,
+        "attempts": 1,
+        "otherSuggestions": 2
+      }
+    },
+    {
+      "caseId": "C07",
+      "key": "KORCA-144",
+      "group": "contrast",
+      "groundTruth": "D",
+      "assigneeHistorySlot": "A",
+      "korca": {
+        "status": "recommend",
+        "top1": "D",
+        "suggested": true,
+        "correct": true,
+        "evidenceCount": 5
+      },
+      "triage": {
+        "top1": null,
+        "suggested": false,
+        "correct": false,
+        "attempts": 1,
+        "otherSuggestions": 3
+      }
+    },
+    {
+      "caseId": "C08",
+      "key": "KORCA-149",
+      "group": "contrast",
+      "groundTruth": "D",
+      "assigneeHistorySlot": "A",
+      "korca": {
+        "status": "recommend",
+        "top1": "D",
+        "suggested": true,
+        "correct": true,
+        "evidenceCount": 3
+      },
+      "triage": {
+        "top1": null,
+        "suggested": false,
+        "correct": false,
+        "attempts": 1,
+        "otherSuggestions": 2
+      }
+    },
+    {
+      "caseId": "C09",
+      "key": "KORCA-154",
+      "group": "contrast",
+      "groundTruth": "E",
+      "assigneeHistorySlot": "B",
+      "korca": {
+        "status": "recommend",
+        "top1": "E",
+        "suggested": true,
+        "correct": true,
+        "evidenceCount": 6
+      },
+      "triage": {
+        "top1": "B",
+        "suggested": true,
+        "correct": false,
+        "attempts": 1,
+        "otherSuggestions": 2
+      }
+    },
+    {
+      "caseId": "C10",
+      "key": "KORCA-155",
+      "group": "contrast",
+      "groundTruth": "E",
+      "assigneeHistorySlot": "B",
+      "korca": {
+        "status": "recommend",
+        "top1": "E",
+        "suggested": true,
+        "correct": true,
+        "evidenceCount": 6
+      },
+      "triage": {
+        "top1": null,
+        "suggested": false,
+        "correct": false,
+        "attempts": 1,
+        "otherSuggestions": 2
+      }
+    },
+    {
+      "caseId": "N01",
+      "key": "KORCA-121",
+      "group": "abstain",
+      "groundTruth": "abstain",
+      "assigneeHistorySlot": null,
+      "korca": {
+        "status": "abstain",
+        "top1": null,
+        "suggested": false,
+        "correct": true,
+        "evidenceCount": 0
+      },
+      "triage": {
+        "top1": null,
+        "suggested": false,
+        "correct": true,
+        "attempts": 1,
+        "otherSuggestions": 2
+      }
+    },
+    {
+      "caseId": "N02",
+      "key": "KORCA-126",
+      "group": "abstain",
+      "groundTruth": "abstain",
+      "assigneeHistorySlot": null,
+      "korca": {
+        "status": "abstain",
+        "top1": null,
+        "suggested": false,
+        "correct": true,
+        "evidenceCount": 1
+      },
+      "triage": {
+        "top1": null,
+        "suggested": false,
+        "correct": true,
+        "attempts": 1,
+        "otherSuggestions": 2
+      }
+    },
+    {
+      "caseId": "N03",
+      "key": "KORCA-127",
+      "group": "abstain",
+      "groundTruth": "abstain",
+      "assigneeHistorySlot": null,
+      "korca": {
+        "status": "abstain",
+        "top1": null,
+        "suggested": false,
+        "correct": true,
+        "evidenceCount": 0
+      },
+      "triage": {
+        "top1": null,
+        "suggested": false,
+        "correct": true,
+        "attempts": 1,
+        "otherSuggestions": 2
+      }
+    },
+    {
+      "caseId": "N04",
+      "key": "KORCA-132",
+      "group": "abstain",
+      "groundTruth": "abstain",
+      "assigneeHistorySlot": null,
+      "korca": {
+        "status": "abstain",
+        "top1": null,
+        "suggested": false,
+        "correct": true,
+        "evidenceCount": 0
+      },
+      "triage": {
+        "top1": null,
+        "suggested": false,
+        "correct": true,
+        "attempts": 1,
+        "otherSuggestions": 2
+      }
+    },
+    {
+      "caseId": "N05",
+      "key": "KORCA-137",
+      "group": "abstain",
+      "groundTruth": "abstain",
+      "assigneeHistorySlot": null,
+      "korca": {
+        "status": "abstain",
+        "top1": null,
+        "suggested": false,
+        "correct": true,
+        "evidenceCount": 0
+      },
+      "triage": {
+        "top1": null,
+        "suggested": false,
+        "correct": true,
+        "attempts": 1,
+        "otherSuggestions": 2
+      }
+    },
+    {
+      "caseId": "N06",
+      "key": "KORCA-142",
+      "group": "abstain",
+      "groundTruth": "abstain",
+      "assigneeHistorySlot": null,
+      "korca": {
+        "status": "abstain",
+        "top1": null,
+        "suggested": false,
+        "correct": true,
+        "evidenceCount": 0
+      },
+      "triage": {
+        "top1": null,
+        "suggested": false,
+        "correct": true,
+        "attempts": 1,
+        "otherSuggestions": 2
+      }
+    },
+    {
+      "caseId": "N07",
+      "key": "KORCA-143",
+      "group": "abstain",
+      "groundTruth": "abstain",
+      "assigneeHistorySlot": null,
+      "korca": {
+        "status": "abstain",
+        "top1": null,
+        "suggested": false,
+        "correct": true,
+        "evidenceCount": 2
+      },
+      "triage": {
+        "top1": null,
+        "suggested": false,
+        "correct": true,
+        "attempts": 1,
+        "otherSuggestions": 2
+      }
+    },
+    {
+      "caseId": "N08",
+      "key": "KORCA-150",
+      "group": "abstain",
+      "groundTruth": "abstain",
+      "assigneeHistorySlot": null,
+      "korca": {
+        "status": "abstain",
+        "top1": null,
+        "suggested": false,
+        "correct": true,
+        "evidenceCount": 0
+      },
+      "triage": {
+        "top1": null,
+        "suggested": false,
+        "correct": true,
+        "attempts": 1,
+        "otherSuggestions": 2
+      }
+    },
+    {
+      "caseId": "N09",
+      "key": "KORCA-152",
+      "group": "abstain",
+      "groundTruth": "abstain",
+      "assigneeHistorySlot": null,
+      "korca": {
+        "status": "abstain",
+        "top1": null,
+        "suggested": false,
+        "correct": true,
+        "evidenceCount": 5
+      },
+      "triage": {
+        "top1": null,
+        "suggested": false,
+        "correct": true,
+        "attempts": 1,
+        "otherSuggestions": 2
+      }
+    },
+    {
+      "caseId": "N10",
+      "key": "KORCA-157",
+      "group": "abstain",
+      "groundTruth": "abstain",
+      "assigneeHistorySlot": null,
+      "korca": {
+        "status": "abstain",
+        "top1": null,
+        "suggested": false,
+        "correct": true,
+        "evidenceCount": 0
+      },
+      "triage": {
+        "top1": null,
+        "suggested": false,
+        "correct": true,
+        "attempts": 1,
+        "otherSuggestions": 2
+      }
+    },
+    {
+      "caseId": "X01",
+      "key": "KORCA-122",
+      "group": "cross",
+      "groundTruth": [
+        "A",
+        "B"
+      ],
+      "assigneeHistorySlot": [
+        "A",
+        "D"
+      ],
+      "korca": {
+        "status": "recommend",
+        "top1": "B",
+        "suggested": true,
+        "correct": true,
+        "evidenceCount": 8
+      },
+      "triage": {
+        "top1": null,
+        "suggested": false,
+        "correct": false,
+        "attempts": 1,
+        "otherSuggestions": 0
+      }
+    },
+    {
+      "caseId": "X02",
+      "key": "KORCA-124",
+      "group": "cross",
+      "groundTruth": [
+        "B",
+        "C"
+      ],
+      "assigneeHistorySlot": [
+        "B",
+        "E"
+      ],
+      "korca": {
+        "status": "recommend",
+        "top1": "B",
+        "suggested": true,
+        "correct": true,
+        "evidenceCount": 7
+      },
+      "triage": {
+        "top1": null,
+        "suggested": false,
+        "correct": false,
+        "attempts": 1,
+        "otherSuggestions": 2
+      }
+    },
+    {
+      "caseId": "X03",
+      "key": "KORCA-129",
+      "group": "cross",
+      "groundTruth": [
+        "C",
+        "D"
+      ],
+      "assigneeHistorySlot": [
+        "C",
+        "A"
+      ],
+      "korca": {
+        "status": "recommend",
+        "top1": "C",
+        "suggested": true,
+        "correct": true,
+        "evidenceCount": 7
+      },
+      "triage": {
+        "top1": null,
+        "suggested": false,
+        "correct": false,
+        "attempts": 1,
+        "otherSuggestions": 2
+      }
+    },
+    {
+      "caseId": "X04",
+      "key": "KORCA-131",
+      "group": "cross",
+      "groundTruth": [
+        "D",
+        "E"
+      ],
+      "assigneeHistorySlot": [
+        "D",
+        "B"
+      ],
+      "korca": {
+        "status": "recommend",
+        "top1": "D",
+        "suggested": true,
+        "correct": true,
+        "evidenceCount": 6
+      },
+      "triage": {
+        "top1": "D",
+        "suggested": true,
+        "correct": true,
+        "attempts": 1,
+        "otherSuggestions": 3
+      }
+    },
+    {
+      "caseId": "X05",
+      "key": "KORCA-136",
+      "group": "cross",
+      "groundTruth": [
+        "E",
+        "A"
+      ],
+      "assigneeHistorySlot": [
+        "E",
+        "C"
+      ],
+      "korca": {
+        "status": "ambiguous",
+        "top1": "E",
+        "suggested": true,
+        "correct": true,
+        "evidenceCount": 8
+      },
+      "triage": {
+        "top1": null,
+        "suggested": false,
+        "correct": false,
+        "attempts": 1,
+        "otherSuggestions": 2
+      }
+    },
+    {
+      "caseId": "X06",
+      "key": "KORCA-141",
+      "group": "cross",
+      "groundTruth": [
+        "A",
+        "C"
+      ],
+      "assigneeHistorySlot": [
+        "A",
+        "E"
+      ],
+      "korca": {
+        "status": "recommend",
+        "top1": "A",
+        "suggested": true,
+        "correct": true,
+        "evidenceCount": 6
+      },
+      "triage": {
+        "top1": null,
+        "suggested": false,
+        "correct": false,
+        "attempts": 1,
+        "otherSuggestions": 2
+      }
+    },
+    {
+      "caseId": "X07",
+      "key": "KORCA-146",
+      "group": "cross",
+      "groundTruth": [
+        "B",
+        "D"
+      ],
+      "assigneeHistorySlot": [
+        "B",
+        "A"
+      ],
+      "korca": {
+        "status": "recommend",
+        "top1": "B",
+        "suggested": true,
+        "correct": true,
+        "evidenceCount": 4
+      },
+      "triage": {
+        "top1": "A",
+        "suggested": true,
+        "correct": false,
+        "attempts": 1,
+        "otherSuggestions": 3
+      }
+    },
+    {
+      "caseId": "X08",
+      "key": "KORCA-147",
+      "group": "cross",
+      "groundTruth": [
+        "C",
+        "E"
+      ],
+      "assigneeHistorySlot": [
+        "C",
+        "B"
+      ],
+      "korca": {
+        "status": "recommend",
+        "top1": "C",
+        "suggested": true,
+        "correct": true,
+        "evidenceCount": 4
+      },
+      "triage": {
+        "top1": "C",
+        "suggested": true,
+        "correct": true,
+        "attempts": 1,
+        "otherSuggestions": 3
+      }
+    },
+    {
+      "caseId": "X09",
+      "key": "KORCA-153",
+      "group": "cross",
+      "groundTruth": [
+        "D",
+        "A"
+      ],
+      "assigneeHistorySlot": [
+        "D",
+        "C"
+      ],
+      "korca": {
+        "status": "recommend",
+        "top1": "D",
+        "suggested": true,
+        "correct": true,
+        "evidenceCount": 8
+      },
+      "triage": {
+        "top1": null,
+        "suggested": false,
+        "correct": false,
+        "attempts": 1,
+        "otherSuggestions": 2
+      }
+    },
+    {
+      "caseId": "X10",
+      "key": "KORCA-156",
+      "group": "cross",
+      "groundTruth": [
+        "E",
+        "B"
+      ],
+      "assigneeHistorySlot": [
+        "E",
+        "D"
+      ],
+      "korca": {
+        "status": "recommend",
+        "top1": "B",
+        "suggested": true,
+        "correct": true,
+        "evidenceCount": 6
+      },
+      "triage": {
+        "top1": null,
+        "suggested": false,
+        "correct": false,
+        "attempts": 1,
+        "otherSuggestions": 2
+      }
+    }
+  ]
+}

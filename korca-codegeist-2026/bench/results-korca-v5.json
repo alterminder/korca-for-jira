@@ -1,0 +1,1092 @@
+{
+  "benchmarkId": "korca-benchmark-v1",
+  "benchmarkSha256": "d1783bcf75054f1917dbfc0b79ba5101a18756e8ffd775cf1aa420e7b73cf913",
+  "mode": "replay",
+  "startedAt": "2026-11-25T08:49:39.132Z",
+  "collectedAt": "2026-11-25T08:49:39.141Z",
+  "runPath": "korca-codegeist-2026/bench/seed-run.json",
+  "polls": 1,
+  "graphStatus": "ready",
+  "evidencePath": "korca-codegeist-2026/bench/korca-log-evidence-v5.json",
+  "logReadErrors": [],
+  "summary": {
+    "groups": {
+      "aligned": {
+        "correct": 8,
+        "total": 10
+      },
+      "contrast": {
+        "correct": 10,
+        "total": 10
+      },
+      "abstain": {
+        "correct": 10,
+        "total": 10
+      },
+      "cross": {
+        "correct": 10,
+        "total": 10
+      }
+    },
+    "overall": {
+      "correct": 38,
+      "total": 40
+    },
+    "missingOrFailed": [],
+    "missingExplanations": [],
+    "unavailableExplanations": []
+  },
+  "results": [
+    {
+      "caseId": "A01",
+      "key": "KORCA-119",
+      "group": "aligned",
+      "groundTruth": "A",
+      "korcaStatus": "recommend",
+      "korcaTop1Slot": "A",
+      "korcaTop3Slots": [
+        "A",
+        "B",
+        "C"
+      ],
+      "correct": true,
+      "explanationStatus": "AVAILABLE",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:06.321Z",
+      "explanationAt": "2026-11-25T08:46:08.281Z",
+      "rankCount": 1,
+      "candidates": [
+        {
+          "slot": "A",
+          "score": 1.189703302587866
+        },
+        {
+          "slot": "B",
+          "score": 0.02924444776540472
+        },
+        {
+          "slot": "C",
+          "score": 0.029244415152681925
+        }
+      ],
+      "evidenceCount": 4,
+      "truncated": false
+    },
+    {
+      "caseId": "A02",
+      "key": "KORCA-125",
+      "group": "aligned",
+      "groundTruth": "A",
+      "korcaStatus": "recommend",
+      "korcaTop1Slot": "A",
+      "korcaTop3Slots": [
+        "A",
+        "C"
+      ],
+      "correct": true,
+      "explanationStatus": "AVAILABLE",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:10.402Z",
+      "explanationAt": "2026-11-25T08:46:12.367Z",
+      "rankCount": 1,
+      "candidates": [
+        {
+          "slot": "A",
+          "score": 1.1702067477465188
+        },
+        {
+          "slot": "C",
+          "score": 0.04874068305575443
+        }
+      ],
+      "evidenceCount": 6,
+      "truncated": false
+    },
+    {
+      "caseId": "A03",
+      "key": "KORCA-128",
+      "group": "aligned",
+      "groundTruth": "B",
+      "korcaStatus": "abstain",
+      "korcaTop1Slot": null,
+      "korcaTop3Slots": [],
+      "correct": false,
+      "explanationStatus": "NOT_NEEDED",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:07.119Z",
+      "explanationAt": "2026-11-25T08:46:07.465Z",
+      "rankCount": 1,
+      "candidates": [],
+      "evidenceCount": 0,
+      "truncated": false
+    },
+    {
+      "caseId": "A04",
+      "key": "KORCA-134",
+      "group": "aligned",
+      "groundTruth": "B",
+      "korcaStatus": "recommend",
+      "korcaTop1Slot": "B",
+      "korcaTop3Slots": [
+        "B"
+      ],
+      "correct": true,
+      "explanationStatus": "AVAILABLE",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:15.483Z",
+      "explanationAt": "2026-11-25T08:46:17.401Z",
+      "rankCount": 1,
+      "candidates": [
+        {
+          "slot": "B",
+          "score": 0.9354943312896864
+        }
+      ],
+      "evidenceCount": 3,
+      "truncated": false
+    },
+    {
+      "caseId": "A05",
+      "key": "KORCA-135",
+      "group": "aligned",
+      "groundTruth": "C",
+      "korcaStatus": "abstain",
+      "korcaTop1Slot": null,
+      "korcaTop3Slots": [],
+      "correct": false,
+      "explanationStatus": "NOT_NEEDED",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:20.304Z",
+      "explanationAt": "2026-11-25T08:46:20.547Z",
+      "rankCount": 1,
+      "candidates": [],
+      "evidenceCount": 3,
+      "truncated": false
+    },
+    {
+      "caseId": "A06",
+      "key": "KORCA-140",
+      "group": "aligned",
+      "groundTruth": "C",
+      "korcaStatus": "recommend",
+      "korcaTop1Slot": "C",
+      "korcaTop3Slots": [
+        "C"
+      ],
+      "correct": true,
+      "explanationStatus": "AVAILABLE",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:20.159Z",
+      "explanationAt": "2026-11-25T08:46:22.220Z",
+      "rankCount": 1,
+      "candidates": [
+        {
+          "slot": "C",
+          "score": 0.6431587749233949
+        }
+      ],
+      "evidenceCount": 3,
+      "truncated": false
+    },
+    {
+      "caseId": "A07",
+      "key": "KORCA-145",
+      "group": "aligned",
+      "groundTruth": "D",
+      "korcaStatus": "recommend",
+      "korcaTop1Slot": "D",
+      "korcaTop3Slots": [
+        "D"
+      ],
+      "correct": true,
+      "explanationStatus": "AVAILABLE",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:25.985Z",
+      "explanationAt": "2026-11-25T08:46:27.629Z",
+      "rankCount": 1,
+      "candidates": [
+        {
+          "slot": "D",
+          "score": 1.0809622663855314
+        }
+      ],
+      "evidenceCount": 6,
+      "truncated": false
+    },
+    {
+      "caseId": "A08",
+      "key": "KORCA-148",
+      "group": "aligned",
+      "groundTruth": "D",
+      "korcaStatus": "recommend",
+      "korcaTop1Slot": "D",
+      "korcaTop3Slots": [
+        "D"
+      ],
+      "correct": true,
+      "explanationStatus": "AVAILABLE",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:30.168Z",
+      "explanationAt": "2026-11-25T08:46:31.777Z",
+      "rankCount": 1,
+      "candidates": [
+        {
+          "slot": "D",
+          "score": 0.838878588430359
+        }
+      ],
+      "evidenceCount": 5,
+      "truncated": false
+    },
+    {
+      "caseId": "A09",
+      "key": "KORCA-151",
+      "group": "aligned",
+      "groundTruth": "E",
+      "korcaStatus": "recommend",
+      "korcaTop1Slot": "E",
+      "korcaTop3Slots": [
+        "E",
+        "D"
+      ],
+      "correct": true,
+      "explanationStatus": "AVAILABLE",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:35.626Z",
+      "explanationAt": "2026-11-25T08:46:38.376Z",
+      "rankCount": 1,
+      "candidates": [
+        {
+          "slot": "E",
+          "score": 1.0407963132271056
+        },
+        {
+          "slot": "D",
+          "score": 0.05848877549164589
+        }
+      ],
+      "evidenceCount": 6,
+      "truncated": false
+    },
+    {
+      "caseId": "A10",
+      "key": "KORCA-158",
+      "group": "aligned",
+      "groundTruth": "E",
+      "korcaStatus": "recommend",
+      "korcaTop1Slot": "E",
+      "korcaTop3Slots": [
+        "E"
+      ],
+      "correct": true,
+      "explanationStatus": "AVAILABLE",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:41.789Z",
+      "explanationAt": "2026-11-25T08:46:43.328Z",
+      "rankCount": 1,
+      "candidates": [
+        {
+          "slot": "E",
+          "score": 0.1948902094562668
+        }
+      ],
+      "evidenceCount": 5,
+      "truncated": false
+    },
+    {
+      "caseId": "C01",
+      "key": "KORCA-120",
+      "group": "contrast",
+      "groundTruth": "A",
+      "korcaStatus": "recommend",
+      "korcaTop1Slot": "A",
+      "korcaTop3Slots": [
+        "A",
+        "C"
+      ],
+      "correct": true,
+      "explanationStatus": "AVAILABLE",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:08.567Z",
+      "explanationAt": "2026-11-25T08:46:10.631Z",
+      "rankCount": 1,
+      "candidates": [
+        {
+          "slot": "A",
+          "score": 0.8770053021659622
+        },
+        {
+          "slot": "C",
+          "score": 0.05848885250510368
+        }
+      ],
+      "evidenceCount": 4,
+      "truncated": false
+    },
+    {
+      "caseId": "C02",
+      "key": "KORCA-123",
+      "group": "contrast",
+      "groundTruth": "A",
+      "korcaStatus": "recommend",
+      "korcaTop1Slot": "A",
+      "korcaTop3Slots": [
+        "A",
+        "C"
+      ],
+      "correct": true,
+      "explanationStatus": "AVAILABLE",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:10.846Z",
+      "explanationAt": "2026-11-25T08:46:12.840Z",
+      "rankCount": 1,
+      "candidates": [
+        {
+          "slot": "A",
+          "score": 1.0718948082461464
+        },
+        {
+          "slot": "C",
+          "score": 0.05848884656414383
+        }
+      ],
+      "evidenceCount": 5,
+      "truncated": false
+    },
+    {
+      "caseId": "C03",
+      "key": "KORCA-130",
+      "group": "contrast",
+      "groundTruth": "B",
+      "korcaStatus": "recommend",
+      "korcaTop1Slot": "B",
+      "korcaTop3Slots": [
+        "B",
+        "A",
+        "D"
+      ],
+      "correct": true,
+      "explanationStatus": "AVAILABLE",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:18.643Z",
+      "explanationAt": "2026-11-25T08:46:21.165Z",
+      "rankCount": 1,
+      "candidates": [
+        {
+          "slot": "B",
+          "score": 0.6139135390367186
+        },
+        {
+          "slot": "A",
+          "score": 0.05848886340946465
+        },
+        {
+          "slot": "D",
+          "score": 0.058488831658306886
+        }
+      ],
+      "evidenceCount": 5,
+      "truncated": false
+    },
+    {
+      "caseId": "C04",
+      "key": "KORCA-133",
+      "group": "contrast",
+      "groundTruth": "B",
+      "korcaStatus": "recommend",
+      "korcaTop1Slot": "B",
+      "korcaTop3Slots": [
+        "B",
+        "A",
+        "D"
+      ],
+      "correct": true,
+      "explanationStatus": "AVAILABLE",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:20.975Z",
+      "explanationAt": "2026-11-25T08:46:22.835Z",
+      "rankCount": 1,
+      "candidates": [
+        {
+          "slot": "B",
+          "score": 0.6139134752013836
+        },
+        {
+          "slot": "A",
+          "score": 0.05848885732773498
+        },
+        {
+          "slot": "D",
+          "score": 0.05848882557658052
+        }
+      ],
+      "evidenceCount": 7,
+      "truncated": false
+    },
+    {
+      "caseId": "C05",
+      "key": "KORCA-138",
+      "group": "contrast",
+      "groundTruth": "C",
+      "korcaStatus": "recommend",
+      "korcaTop1Slot": "C",
+      "korcaTop3Slots": [
+        "C"
+      ],
+      "correct": true,
+      "explanationStatus": "AVAILABLE",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:23.212Z",
+      "explanationAt": "2026-11-25T08:46:24.913Z",
+      "rankCount": 1,
+      "candidates": [
+        {
+          "slot": "C",
+          "score": 0.7145971736067593
+        }
+      ],
+      "evidenceCount": 4,
+      "truncated": false
+    },
+    {
+      "caseId": "C06",
+      "key": "KORCA-139",
+      "group": "contrast",
+      "groundTruth": "C",
+      "korcaStatus": "recommend",
+      "korcaTop1Slot": "C",
+      "korcaTop3Slots": [
+        "C",
+        "E"
+      ],
+      "correct": true,
+      "explanationStatus": "AVAILABLE",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:20.472Z",
+      "explanationAt": "2026-11-25T08:46:22.104Z",
+      "rankCount": 1,
+      "candidates": [
+        {
+          "slot": "C",
+          "score": 0.5846708307506876
+        },
+        {
+          "slot": "E",
+          "score": 0.06498759151639659
+        }
+      ],
+      "evidenceCount": 6,
+      "truncated": false
+    },
+    {
+      "caseId": "C07",
+      "key": "KORCA-144",
+      "group": "contrast",
+      "groundTruth": "D",
+      "korcaStatus": "recommend",
+      "korcaTop1Slot": "D",
+      "korcaTop3Slots": [
+        "D"
+      ],
+      "correct": true,
+      "explanationStatus": "AVAILABLE",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:27.654Z",
+      "explanationAt": "2026-11-25T08:46:29.359Z",
+      "rankCount": 1,
+      "candidates": [
+        {
+          "slot": "D",
+          "score": 0.7145970860332805
+        }
+      ],
+      "evidenceCount": 5,
+      "truncated": false
+    },
+    {
+      "caseId": "C08",
+      "key": "KORCA-149",
+      "group": "contrast",
+      "groundTruth": "D",
+      "korcaStatus": "recommend",
+      "korcaTop1Slot": "D",
+      "korcaTop3Slots": [
+        "D"
+      ],
+      "correct": true,
+      "explanationStatus": "AVAILABLE",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:28.635Z",
+      "explanationAt": "2026-11-25T08:46:30.244Z",
+      "rankCount": 1,
+      "candidates": [
+        {
+          "slot": "D",
+          "score": 0.5846702180629695
+        }
+      ],
+      "evidenceCount": 3,
+      "truncated": false
+    },
+    {
+      "caseId": "C09",
+      "key": "KORCA-154",
+      "group": "contrast",
+      "groundTruth": "E",
+      "korcaStatus": "recommend",
+      "korcaTop1Slot": "E",
+      "korcaTop3Slots": [
+        "E",
+        "B"
+      ],
+      "correct": true,
+      "explanationStatus": "AVAILABLE",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:34.769Z",
+      "explanationAt": "2026-11-25T08:46:36.432Z",
+      "rankCount": 1,
+      "candidates": [
+        {
+          "slot": "E",
+          "score": 0.7145958151746635
+        },
+        {
+          "slot": "B",
+          "score": 0.05848880188835361
+        }
+      ],
+      "evidenceCount": 6,
+      "truncated": false
+    },
+    {
+      "caseId": "C10",
+      "key": "KORCA-155",
+      "group": "contrast",
+      "groundTruth": "E",
+      "korcaStatus": "recommend",
+      "korcaTop1Slot": "E",
+      "korcaTop3Slots": [
+        "E",
+        "B"
+      ],
+      "correct": true,
+      "explanationStatus": "AVAILABLE",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:36.626Z",
+      "explanationAt": "2026-11-25T08:46:38.393Z",
+      "rankCount": 1,
+      "candidates": [
+        {
+          "slot": "E",
+          "score": 0.5846693294396343
+        },
+        {
+          "slot": "B",
+          "score": 0.0584887970474791
+        }
+      ],
+      "evidenceCount": 6,
+      "truncated": false
+    },
+    {
+      "caseId": "N01",
+      "key": "KORCA-121",
+      "group": "abstain",
+      "groundTruth": "abstain",
+      "korcaStatus": "abstain",
+      "korcaTop1Slot": null,
+      "korcaTop3Slots": [],
+      "correct": true,
+      "explanationStatus": "NOT_NEEDED",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:45:57.341Z",
+      "explanationAt": "2026-11-25T08:45:57.636Z",
+      "rankCount": 1,
+      "candidates": [],
+      "evidenceCount": 0,
+      "truncated": false
+    },
+    {
+      "caseId": "N02",
+      "key": "KORCA-126",
+      "group": "abstain",
+      "groundTruth": "abstain",
+      "korcaStatus": "abstain",
+      "korcaTop1Slot": null,
+      "korcaTop3Slots": [],
+      "correct": true,
+      "explanationStatus": "NOT_NEEDED",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:07.161Z",
+      "explanationAt": "2026-11-25T08:46:07.467Z",
+      "rankCount": 1,
+      "candidates": [],
+      "evidenceCount": 1,
+      "truncated": false
+    },
+    {
+      "caseId": "N03",
+      "key": "KORCA-127",
+      "group": "abstain",
+      "groundTruth": "abstain",
+      "korcaStatus": "abstain",
+      "korcaTop1Slot": null,
+      "korcaTop3Slots": [],
+      "correct": true,
+      "explanationStatus": "NOT_NEEDED",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:06.941Z",
+      "explanationAt": "2026-11-25T08:46:07.242Z",
+      "rankCount": 1,
+      "candidates": [],
+      "evidenceCount": 0,
+      "truncated": false
+    },
+    {
+      "caseId": "N04",
+      "key": "KORCA-132",
+      "group": "abstain",
+      "groundTruth": "abstain",
+      "korcaStatus": "abstain",
+      "korcaTop1Slot": null,
+      "korcaTop3Slots": [],
+      "correct": true,
+      "explanationStatus": "NOT_NEEDED",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:13.351Z",
+      "explanationAt": "2026-11-25T08:46:13.651Z",
+      "rankCount": 1,
+      "candidates": [],
+      "evidenceCount": 0,
+      "truncated": false
+    },
+    {
+      "caseId": "N05",
+      "key": "KORCA-137",
+      "group": "abstain",
+      "groundTruth": "abstain",
+      "korcaStatus": "abstain",
+      "korcaTop1Slot": null,
+      "korcaTop3Slots": [],
+      "correct": true,
+      "explanationStatus": "NOT_NEEDED",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:14.026Z",
+      "explanationAt": "2026-11-25T08:46:14.279Z",
+      "rankCount": 1,
+      "candidates": [],
+      "evidenceCount": 0,
+      "truncated": false
+    },
+    {
+      "caseId": "N06",
+      "key": "KORCA-142",
+      "group": "abstain",
+      "groundTruth": "abstain",
+      "korcaStatus": "abstain",
+      "korcaTop1Slot": null,
+      "korcaTop3Slots": [],
+      "correct": true,
+      "explanationStatus": "NOT_NEEDED",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:17.776Z",
+      "explanationAt": "2026-11-25T08:46:17.996Z",
+      "rankCount": 1,
+      "candidates": [],
+      "evidenceCount": 0,
+      "truncated": false
+    },
+    {
+      "caseId": "N07",
+      "key": "KORCA-143",
+      "group": "abstain",
+      "groundTruth": "abstain",
+      "korcaStatus": "abstain",
+      "korcaTop1Slot": null,
+      "korcaTop3Slots": [],
+      "correct": true,
+      "explanationStatus": "NOT_NEEDED",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:23.618Z",
+      "explanationAt": "2026-11-25T08:46:23.832Z",
+      "rankCount": 1,
+      "candidates": [],
+      "evidenceCount": 2,
+      "truncated": false
+    },
+    {
+      "caseId": "N08",
+      "key": "KORCA-150",
+      "group": "abstain",
+      "groundTruth": "abstain",
+      "korcaStatus": "abstain",
+      "korcaTop1Slot": null,
+      "korcaTop3Slots": [],
+      "correct": true,
+      "explanationStatus": "NOT_NEEDED",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:28.308Z",
+      "explanationAt": "2026-11-25T08:46:28.562Z",
+      "rankCount": 1,
+      "candidates": [],
+      "evidenceCount": 0,
+      "truncated": false
+    },
+    {
+      "caseId": "N09",
+      "key": "KORCA-152",
+      "group": "abstain",
+      "groundTruth": "abstain",
+      "korcaStatus": "abstain",
+      "korcaTop1Slot": null,
+      "korcaTop3Slots": [],
+      "correct": true,
+      "explanationStatus": "NOT_NEEDED",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:35.956Z",
+      "explanationAt": "2026-11-25T08:46:36.246Z",
+      "rankCount": 1,
+      "candidates": [],
+      "evidenceCount": 5,
+      "truncated": false
+    },
+    {
+      "caseId": "N10",
+      "key": "KORCA-157",
+      "group": "abstain",
+      "groundTruth": "abstain",
+      "korcaStatus": "abstain",
+      "korcaTop1Slot": null,
+      "korcaTop3Slots": [],
+      "correct": true,
+      "explanationStatus": "NOT_NEEDED",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:34.858Z",
+      "explanationAt": "2026-11-25T08:46:35.096Z",
+      "rankCount": 1,
+      "candidates": [],
+      "evidenceCount": 0,
+      "truncated": false
+    },
+    {
+      "caseId": "X01",
+      "key": "KORCA-122",
+      "group": "cross",
+      "groundTruth": [
+        "A",
+        "B"
+      ],
+      "korcaStatus": "recommend",
+      "korcaTop1Slot": "B",
+      "korcaTop3Slots": [
+        "B",
+        "E",
+        "A"
+      ],
+      "correct": true,
+      "explanationStatus": "AVAILABLE",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:12.211Z",
+      "explanationAt": "2026-11-25T08:46:14.489Z",
+      "rankCount": 1,
+      "candidates": [
+        {
+          "slot": "B",
+          "score": 0.906248352498686
+        },
+        {
+          "slot": "E",
+          "score": 0.291490740544541
+        },
+        {
+          "slot": "A",
+          "score": 0.058488880176585455
+        }
+      ],
+      "evidenceCount": 8,
+      "truncated": false
+    },
+    {
+      "caseId": "X02",
+      "key": "KORCA-124",
+      "group": "cross",
+      "groundTruth": [
+        "B",
+        "C"
+      ],
+      "korcaStatus": "recommend",
+      "korcaTop1Slot": "B",
+      "korcaTop3Slots": [
+        "B"
+      ],
+      "correct": true,
+      "explanationStatus": "AVAILABLE",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:15.134Z",
+      "explanationAt": "2026-11-25T08:46:17.063Z",
+      "rankCount": 1,
+      "candidates": [
+        {
+          "slot": "B",
+          "score": 0.9354943458411207
+        }
+      ],
+      "evidenceCount": 7,
+      "truncated": false
+    },
+    {
+      "caseId": "X03",
+      "key": "KORCA-129",
+      "group": "cross",
+      "groundTruth": [
+        "C",
+        "D"
+      ],
+      "korcaStatus": "recommend",
+      "korcaTop1Slot": "C",
+      "korcaTop3Slots": [
+        "C"
+      ],
+      "correct": true,
+      "explanationStatus": "AVAILABLE",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:16.047Z",
+      "explanationAt": "2026-11-25T08:46:17.888Z",
+      "rankCount": 1,
+      "candidates": [
+        {
+          "slot": "C",
+          "score": 0.9354939318412999
+        }
+      ],
+      "evidenceCount": 7,
+      "truncated": false
+    },
+    {
+      "caseId": "X04",
+      "key": "KORCA-131",
+      "group": "cross",
+      "groundTruth": [
+        "D",
+        "E"
+      ],
+      "korcaStatus": "recommend",
+      "korcaTop1Slot": "D",
+      "korcaTop3Slots": [
+        "D"
+      ],
+      "correct": true,
+      "explanationStatus": "AVAILABLE",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:18.837Z",
+      "explanationAt": "2026-11-25T08:46:21.003Z",
+      "rankCount": 1,
+      "candidates": [
+        {
+          "slot": "D",
+          "score": 1.4565841936092876
+        }
+      ],
+      "evidenceCount": 6,
+      "truncated": false
+    },
+    {
+      "caseId": "X05",
+      "key": "KORCA-136",
+      "group": "cross",
+      "groundTruth": [
+        "E",
+        "A"
+      ],
+      "korcaStatus": "ambiguous",
+      "korcaTop1Slot": "E",
+      "korcaTop3Slots": [
+        "E",
+        "A",
+        "C"
+      ],
+      "correct": true,
+      "explanationStatus": "AVAILABLE",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:23.278Z",
+      "explanationAt": "2026-11-25T08:46:25.478Z",
+      "rankCount": 1,
+      "candidates": [
+        {
+          "slot": "E",
+          "score": 0.8778720234291835
+        },
+        {
+          "slot": "A",
+          "score": 0.7633371302909858
+        },
+        {
+          "slot": "C",
+          "score": 0.09748135692679179
+        }
+      ],
+      "evidenceCount": 8,
+      "truncated": false
+    },
+    {
+      "caseId": "X06",
+      "key": "KORCA-141",
+      "group": "cross",
+      "groundTruth": [
+        "A",
+        "C"
+      ],
+      "korcaStatus": "recommend",
+      "korcaTop1Slot": "A",
+      "korcaTop3Slots": [
+        "A"
+      ],
+      "correct": true,
+      "explanationStatus": "AVAILABLE",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:22.927Z",
+      "explanationAt": "2026-11-25T08:46:26.753Z",
+      "rankCount": 1,
+      "candidates": [
+        {
+          "slot": "A",
+          "score": 0.9103169103388383
+        }
+      ],
+      "evidenceCount": 6,
+      "truncated": false
+    },
+    {
+      "caseId": "X07",
+      "key": "KORCA-146",
+      "group": "cross",
+      "groundTruth": [
+        "B",
+        "D"
+      ],
+      "korcaStatus": "recommend",
+      "korcaTop1Slot": "B",
+      "korcaTop3Slots": [
+        "B"
+      ],
+      "correct": true,
+      "explanationStatus": "AVAILABLE",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:24.617Z",
+      "explanationAt": "2026-11-25T08:46:26.393Z",
+      "rankCount": 1,
+      "candidates": [
+        {
+          "slot": "B",
+          "score": 0.643158895652908
+        }
+      ],
+      "evidenceCount": 4,
+      "truncated": false
+    },
+    {
+      "caseId": "X08",
+      "key": "KORCA-147",
+      "group": "cross",
+      "groundTruth": [
+        "C",
+        "E"
+      ],
+      "korcaStatus": "recommend",
+      "korcaTop1Slot": "C",
+      "korcaTop3Slots": [
+        "C"
+      ],
+      "correct": true,
+      "explanationStatus": "AVAILABLE",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:30.787Z",
+      "explanationAt": "2026-11-25T08:46:32.558Z",
+      "rankCount": 1,
+      "candidates": [
+        {
+          "slot": "C",
+          "score": 0.7730854303409758
+        }
+      ],
+      "evidenceCount": 4,
+      "truncated": false
+    },
+    {
+      "caseId": "X09",
+      "key": "KORCA-153",
+      "group": "cross",
+      "groundTruth": [
+        "D",
+        "A"
+      ],
+      "korcaStatus": "recommend",
+      "korcaTop1Slot": "D",
+      "korcaTop3Slots": [
+        "D",
+        "A",
+        "C"
+      ],
+      "correct": true,
+      "explanationStatus": "AVAILABLE",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:33.073Z",
+      "explanationAt": "2026-11-25T08:46:37.264Z",
+      "rankCount": 1,
+      "candidates": [
+        {
+          "slot": "D",
+          "score": 0.9688055126768833
+        },
+        {
+          "slot": "A",
+          "score": 0.7145958309163485
+        },
+        {
+          "slot": "C",
+          "score": 0.058488788622220816
+        }
+      ],
+      "evidenceCount": 8,
+      "truncated": false
+    },
+    {
+      "caseId": "X10",
+      "key": "KORCA-156",
+      "group": "cross",
+      "groundTruth": [
+        "E",
+        "B"
+      ],
+      "korcaStatus": "recommend",
+      "korcaTop1Slot": "B",
+      "korcaTop3Slots": [
+        "B",
+        "A",
+        "D"
+      ],
+      "correct": true,
+      "explanationStatus": "AVAILABLE",
+      "jobFailed": false,
+      "rankAt": "2026-11-25T08:46:39.224Z",
+      "explanationAt": "2026-11-25T08:46:40.957Z",
+      "rankCount": 1,
+      "candidates": [
+        {
+          "slot": "B",
+          "score": 0.6139129758741262
+        },
+        {
+          "slot": "A",
+          "score": 0.0584888097557531
+        },
+        {
+          "slot": "D",
+          "score": 0.05848877800462446
+        }
+      ],
+      "evidenceCount": 6,
+      "truncated": false
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "id": "korca-benchmark-v1",
+  "synthetic": true,
+  "site": "https://korca.atlassian.net",
+  "project": "KORCA",
+  "method": {
+    "groundTruth": "ground truth = the persona who resolved (Done transition) and authored PRs for that topic's history, by construction",
+    "aligned": "Historical assignee, Done-transition actor and PR author are the same persona; correct means top-1 equals that persona.",
+    "contrast": "Historical assignee X differs from fixer Y; Y performs the Done transition and authors the PR; correct means top-1 is Y.",
+    "abstain": "The evaluation topic has no related history in the project; correct means an explicit abstain status and no candidate suggestion, not a failed or missing job.",
+    "cross": "Each issue spans two topics with different fixers; correct means top-1 is either member of the two-person ground-truth set.",
+    "balance": "Aligned and contrast each contain two cases per slot A-E (20%). Cross contains four memberships per slot in twenty memberships (20%); the coordinator approved this interpretation because ten two-person sets cannot each slot appear in at most three cases.",
+    "novelty": "Ten new history topics were checked against all 88 pre-existing KORCA summaries captured in prior-issues.json. Every evaluation summary is unique, with a different defect from every history issue and from the other evaluation on its topic. Summaries contain no synthetic prefix or answer hints.",
+    "controls": "Five aligned topics and five contrast topics, three histories per topic. Same project, reporter slot D, unassigned open evaluation issues, one run, fixed cases and ground truth before seeding, no post-result fixture or ranking changes. Native Jira Triage Agent is not run by this benchmark script.",
+    "ordering": "History creation follows topic order, but resolutions and PR creation follow the preregistered interleaved resolutionOrder. Evaluation order interleaves the four groups at approximately five-second intervals.",
+    "graphReadiness": "Record PR author counts before mutations, then query each author's total and benchmark-specific counts after PR creation for at most ten minutes. If counts remain incomplete, record the coverage gap and continue without changing the cases.",
+    "scoring": "Keep all forty cases in denominators, including failed or missing ranks as incorrect. Record explanation availability separately; an unavailable explanation does not change a valid rank's top-1 correctness. Report per-group correct/10 and total correct/40, plus missing or failed jobs.",
+    "limitations": "Synthetic construction tests these mechanisms, not general production accuracy. PR count readiness is a proxy for graph ingestion, not proof that every Jira-to-PR edge is visible. Similarity-based duplicate suggestions remain a measurable baseline behavior despite deliberately distinct defects. Results apply to this single frozen run."
+  },
+  "topics": [
+    {"id":"dns-zone","group":"aligned","fixerSlot":"A","assigneeSlot":"A","history":[
+      "DNS zone publisher omits TXT records when a zone contains a wildcard",
+      "DNS zone publisher sends a stale serial number to secondary servers",
+      "DNS zone publisher refuses a valid IPv6 glue record"
+    ]},
+    {"id":"image-transcoder","group":"aligned","fixerSlot":"B","assigneeSlot":"B","history":[
+      "Image transcoder rotates portrait thumbnails twice when EXIF orientation is present",
+      "Image transcoder removes transparency from WebP previews",
+      "Image transcoder selects the wrong colour profile for CMYK photographs"
+    ]},
+    {"id":"mail-router","group":"aligned","fixerSlot":"C","assigneeSlot":"C","history":[
+      "Mail router follows an alias loop instead of rejecting the recipient",
+      "Mail router strips the plus tag from destination addresses",
+      "Mail router sends delivery failures to the envelope sender of another message"
+    ]},
+    {"id":"package-mirror","group":"aligned","fixerSlot":"D","assigneeSlot":"D","history":[
+      "Package mirror serves a checksum from the preceding artifact version",
+      "Package mirror fails to retain tarball permissions during synchronization",
+      "Package mirror advertises a release before all dependency archives arrive"
+    ]},
+    {"id":"time-scheduler","group":"aligned","fixerSlot":"E","assigneeSlot":"E","history":[
+      "Time scheduler omits the last occurrence of a monthly calendar rule",
+      "Time scheduler interprets a leap day recurrence as March first",
+      "Time scheduler moves a paused appointment when the timezone is edited"
+    ]},
+    {"id":"archive-vault","group":"contrast","fixerSlot":"A","assigneeSlot":"C","history":[
+      "Archive vault applies the wrong retention class to a sealed object",
+      "Archive vault restores multipart segments in an inconsistent order",
+      "Archive vault loses the legal hold marker during cold storage migration"
+    ]},
+    {"id":"map-tiles","group":"contrast","fixerSlot":"B","assigneeSlot":"D","history":[
+      "Map tiles show a seam where adjacent elevation rasters meet",
+      "Map tiles reverse polygon winding along the international date line",
+      "Map tiles select an incorrect level of detail near the poles"
+    ]},
+    {"id":"telemetry-sampler","group":"contrast","fixerSlot":"C","assigneeSlot":"E","history":[
+      "Telemetry sampler discards the root span of a retained trace",
+      "Telemetry sampler applies a sampling fraction twice to histogram weights",
+      "Telemetry sampler mixes exemplars from separate instrumentation scopes"
+    ]},
+    {"id":"quota-meter","group":"contrast","fixerSlot":"D","assigneeSlot":"A","history":[
+      "Quota meter counts compressed bytes instead of logical storage consumption",
+      "Quota meter releases reserved capacity before an upload is finalized",
+      "Quota meter attributes shared workspace usage to the wrong organization"
+    ]},
+    {"id":"feature-gates","group":"contrast","fixerSlot":"E","assigneeSlot":"B","history":[
+      "Feature gates assign a user to different cohorts across evaluation nodes",
+      "Feature gates ignore an explicit exclusion segment in a rollout rule",
+      "Feature gates use an outdated percentage after a staged rollout is paused"
+    ]}
+  ],
+  "resolutionOrder": [
+    "map-tiles:2","dns-zone:3","quota-meter:1","image-transcoder:2","feature-gates:3",
+    "mail-router:1","archive-vault:2","time-scheduler:3","telemetry-sampler:1","package-mirror:2",
+    "feature-gates:1","image-transcoder:3","archive-vault:1","mail-router:2","map-tiles:3",
+    "package-mirror:1","telemetry-sampler:3","dns-zone:2","quota-meter:2","time-scheduler:1",
+    "archive-vault:3","mail-router:3","feature-gates:2","package-mirror:3","map-tiles:1",
+    "time-scheduler:2","quota-meter:3","dns-zone:1","telemetry-sampler:2","image-transcoder:1"
+  ],
+  "cases": [
+    {"id":"A01","group":"aligned","topicIds":["dns-zone"],"summary":"Delegating a child domain makes the DNS zone publisher remove its parent MX records","groundTruth":"A","assigneeHistorySlot":"A"},
+    {"id":"A02","group":"aligned","topicIds":["dns-zone"],"summary":"DNS zone publication leaves a deleted CAA policy active on one authoritative server","groundTruth":"A","assigneeHistorySlot":"A"},
+    {"id":"A03","group":"aligned","topicIds":["image-transcoder"],"summary":"An animated GIF becomes a single frozen frame after image transcoding","groundTruth":"B","assigneeHistorySlot":"B"},
+    {"id":"A04","group":"aligned","topicIds":["image-transcoder"],"summary":"The image transcoder allocates gigabytes for a tiny photograph with malformed dimensions","groundTruth":"B","assigneeHistorySlot":"B"},
+    {"id":"A05","group":"aligned","topicIds":["mail-router"],"summary":"Outbound mail routing chooses a disabled relay for recipients in a newly added domain","groundTruth":"C","assigneeHistorySlot":"C"},
+    {"id":"A06","group":"aligned","topicIds":["mail-router"],"summary":"Mail router splits an attachment boundary when forwarding a multipart message","groundTruth":"C","assigneeHistorySlot":"C"},
+    {"id":"A07","group":"aligned","topicIds":["package-mirror"],"summary":"Removing a yanked release from the package mirror also removes a supported older version","groundTruth":"D","assigneeHistorySlot":"D"},
+    {"id":"A08","group":"aligned","topicIds":["package-mirror"],"summary":"The package mirror cannot resume a partially fetched archive after the upstream connection closes","groundTruth":"D","assigneeHistorySlot":"D"},
+    {"id":"A09","group":"aligned","topicIds":["time-scheduler"],"summary":"Time scheduler runs a weekly appointment twice when daylight saving time ends","groundTruth":"E","assigneeHistorySlot":"E"},
+    {"id":"A10","group":"aligned","topicIds":["time-scheduler"],"summary":"A cancelled calendar occurrence still wakes the time scheduler after its rule is replaced","groundTruth":"E","assigneeHistorySlot":"E"},
+    {"id":"C01","group":"contrast","topicIds":["archive-vault"],"summary":"Archive vault retrieval cannot decrypt an older object after its wrapping key changes","groundTruth":"A","assigneeHistorySlot":"C"},
+    {"id":"C02","group":"contrast","topicIds":["archive-vault"],"summary":"Cancelling an archive vault restoration leaves a temporary extraction directory consuming disk","groundTruth":"A","assigneeHistorySlot":"C"},
+    {"id":"C03","group":"contrast","topicIds":["map-tiles"],"summary":"Street labels vanish from map tiles when a viewer rotates the viewport beyond ninety degrees","groundTruth":"B","assigneeHistorySlot":"D"},
+    {"id":"C04","group":"contrast","topicIds":["map-tiles"],"summary":"A map tile request for an ocean-only region returns land from the neighbouring square","groundTruth":"B","assigneeHistorySlot":"D"},
+    {"id":"C05","group":"contrast","topicIds":["telemetry-sampler"],"summary":"Telemetry sampler retains every health-check span when the configured probability is zero","groundTruth":"C","assigneeHistorySlot":"E"},
+    {"id":"C06","group":"contrast","topicIds":["telemetry-sampler"],"summary":"A telemetry sampler shutdown drops the final batch of trace decisions before flushing","groundTruth":"C","assigneeHistorySlot":"E"},
+    {"id":"C07","group":"contrast","topicIds":["quota-meter"],"summary":"Quota meter reports negative remaining capacity when a workspace is downgraded below current usage","groundTruth":"D","assigneeHistorySlot":"A"},
+    {"id":"C08","group":"contrast","topicIds":["quota-meter"],"summary":"Cloning a folder bypasses the quota meter even though every copied object consumes space","groundTruth":"D","assigneeHistorySlot":"A"},
+    {"id":"C09","group":"contrast","topicIds":["feature-gates"],"summary":"Feature gates treat a missing numeric user attribute as zero instead of using the default variation","groundTruth":"E","assigneeHistorySlot":"B"},
+    {"id":"C10","group":"contrast","topicIds":["feature-gates"],"summary":"Deleting a prerequisite leaves dependent feature gates enabled until the evaluator restarts","groundTruth":"E","assigneeHistorySlot":"B"},
+    {"id":"N01","group":"abstain","topicIds":[],"summary":"Warehouse forklift lidar mistakes a glass partition for an open aisle","groundTruth":"abstain","assigneeHistorySlot":null},
+    {"id":"N02","group":"abstain","topicIds":[],"summary":"Braille embosser punches the sixth dot into the following character cell","groundTruth":"abstain","assigneeHistorySlot":null},
+    {"id":"N03","group":"abstain","topicIds":[],"summary":"DNA sequence aligner scores a terminal gap as a nucleotide substitution","groundTruth":"abstain","assigneeHistorySlot":null},
+    {"id":"N04","group":"abstain","topicIds":[],"summary":"Tidal turbine controller feathers its blades against the incoming current","groundTruth":"abstain","assigneeHistorySlot":null},
+    {"id":"N05","group":"abstain","topicIds":[],"summary":"Chess engine accepts castling through a square attacked by a bishop","groundTruth":"abstain","assigneeHistorySlot":null},
+    {"id":"N06","group":"abstain","topicIds":[],"summary":"Acoustic beamformer steers the microphone lobe away from the speaker","groundTruth":"abstain","assigneeHistorySlot":null},
+    {"id":"N07","group":"abstain","topicIds":[],"summary":"Textile loom skips a warp thread at the boundary of a jacquard motif","groundTruth":"abstain","assigneeHistorySlot":null},
+    {"id":"N08","group":"abstain","topicIds":[],"summary":"Spectrometer calibration places the reference emission peak at the wrong wavelength","groundTruth":"abstain","assigneeHistorySlot":null},
+    {"id":"N09","group":"abstain","topicIds":[],"summary":"An irrigation soil probe reports saturated ground when its electrodes are dry","groundTruth":"abstain","assigneeHistorySlot":null},
+    {"id":"N10","group":"abstain","topicIds":[],"summary":"A tactile robot gripper tightens its jaws after detecting a fragile surface","groundTruth":"abstain","assigneeHistorySlot":null},
+    {"id":"X01","group":"cross","topicIds":["dns-zone","map-tiles"],"summary":"Regional map tile traffic follows the wrong endpoint after DNS zone delegation changes","groundTruth":["A","B"],"assigneeHistorySlot":["A","D"]},
+    {"id":"X02","group":"cross","topicIds":["image-transcoder","telemetry-sampler"],"summary":"Image transcoder spans lose their parent relationship when the telemetry sampler groups parallel conversions","groundTruth":["B","C"],"assigneeHistorySlot":["B","E"]},
+    {"id":"X03","group":"cross","topicIds":["mail-router","quota-meter"],"summary":"Mail router keeps dispatching large attachments after the quota meter withdraws the mailbox allowance","groundTruth":["C","D"],"assigneeHistorySlot":["C","A"]},
+    {"id":"X04","group":"cross","topicIds":["package-mirror","feature-gates"],"summary":"The package mirror exposes prerelease artifacts to users excluded by feature gates","groundTruth":["D","E"],"assigneeHistorySlot":["D","B"]},
+    {"id":"X05","group":"cross","topicIds":["time-scheduler","archive-vault"],"summary":"Time scheduler expires an archive vault retention window before the local calendar deadline","groundTruth":["E","A"],"assigneeHistorySlot":["E","C"]},
+    {"id":"X06","group":"cross","topicIds":["dns-zone","telemetry-sampler"],"summary":"DNS zone health measurements lose their record-type dimensions in the telemetry sampler","groundTruth":["A","C"],"assigneeHistorySlot":["A","E"]},
+    {"id":"X07","group":"cross","topicIds":["image-transcoder","quota-meter"],"summary":"Image transcoder temporary renditions consume capacity that the quota meter never releases","groundTruth":["B","D"],"assigneeHistorySlot":["B","A"]},
+    {"id":"X08","group":"cross","topicIds":["mail-router","feature-gates"],"summary":"Mail router enables digest delivery for recipients whose feature gates select individual messages","groundTruth":["C","E"],"assigneeHistorySlot":["C","B"]},
+    {"id":"X09","group":"cross","topicIds":["package-mirror","archive-vault"],"summary":"Restoring a package mirror from the archive vault leaves artifact manifests pointing at missing blobs","groundTruth":["D","A"],"assigneeHistorySlot":["D","C"]},
+    {"id":"X10","group":"cross","topicIds":["time-scheduler","map-tiles"],"summary":"Map tiles retain yesterday's road closures because the time scheduler rebuilds the wrong regional layer","groundTruth":["E","B"],"assigneeHistorySlot":["E","D"]}
+  ],
+  "evaluationOrder": [
+    "A01","C01","N01","X01","C02","X02","A02","N02","N03","A03","X03","C03",
+    "X04","N04","C04","A04","A05","X05","N05","C05","C06","A06","X06","N06",
+    "N07","C07","A07","X07","X08","A08","C08","N08","A09","N09","X09","C09",
+    "C10","X10","N10","A10"
+  ]
+}

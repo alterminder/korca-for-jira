@@ -1,0 +1,201 @@
+modules:
+  jira:issuePanel:
+    - key: korca-owner-issue-panel
+      resource: owner-panel
+      resolver:
+        function: resolver
+      render: native
+      title: 'Korca: suggested experts'
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  jira:projectPage:
+    - key: korca-expertise-map
+      resource: expertise-map
+      resolver:
+        function: resolver
+      render: native
+      title: Expertise map
+      # basic drops the native page header (the big title Jira renders from
+      # the module title); the tab label still shows "Expertise map".
+      layout: basic
+  # Admin settings (ADR-027): appears under Jira settings > Apps. The resolver
+  # verifies the Jira ADMINISTER permission on every read and save.
+  jira:adminPage:
+    - key: korca-admin-settings
+      resource: admin-settings
+      resolver:
+        function: resolver
+      render: native
+      title: Korca settings
+  trigger:
+    - key: issue-created-trigger
+      function: onIssueCreated
+      events:
+        - avi:jira:created:issue
+    # Outcome feedback loop (ADR-026): only Done-category status changes are
+    # resolutions. The filter drops every other update before invocation; a
+    # non-Boolean or erroring expression also drops the event, which is the
+    # desired fail-closed behaviour. The handler re-checks the changelog anyway.
+    - key: issue-resolved-trigger
+      function: onIssueResolved
+      events:
+        - avi:jira:updated:issue
+      filter:
+        expression: "event.issue.fields?.status.statusCategory.key == 'done' && event.changelog?.items?.filter(i => i.field == 'status').length > 0"
+    # ADR-028 T7: event-driven raw index maintenance. Fires only when the
+    # changelog touches fields the index uses (status for reopens/Done, labels
+    # for topics and korca-area-*, components for areas, project/Key for moves,
+    # summary for evidence titles). ignoreSelf drops Korca's own Assign writes.
+    - key: issue-index-updated-trigger
+      function: onIssueIndexUpdated
+      events:
+        - avi:jira:updated:issue
+      filter:
+        ignoreSelf: true
+        expression: "event.changelog?.items?.filter(i => i.field == 'status' || i.field == 'labels' || i.field == 'Component' || i.field == 'components' || i.field == 'project' || i.field == 'Key' || i.field == 'key' || i.field == 'summary').length > 0"
+    # ADR-028 T7: remove deleted issues from the raw index immediately rather
+    # than waiting for the weekly full sweep. Uses read:jira-work (already granted).
+    - key: issue-deleted-trigger
+      function: onIssueDeleted
+      events:
+        - avi:jira:deleted:issue
+      filter:
+        ignoreSelf: true
+    # ADR-028 T9: build the expertise map automatically on install and on a
+    # major-version upgrade. The handler enumerates the site's projects asApp
+    # under the existing read:jira-work scope and queues a capped first build
+    # for projects with Done issues; lifecycle events need no scope of their own.
+    - key: app-lifecycle-trigger
+      function: onAppLifecycle
+      events:
+        - avi:forge:installed:app
+        - avi:forge:upgraded:app
+  # ADR-028 slice T3: hourly budgeted refresh/backfill of the raw expertise
+  # index (04 §6). The trigger holds no viewer, so it only enumerates known
+  # projects and queues index jobs; the per-installation SQL admission lease
+  # (src/product/sqlAdmission.js) keeps the sweep under the shared budget.
+  scheduledTrigger:
+    - key: expertise-index-tick
+      interval: hour
+      function: onHourlyIndexTick
+  rovo:agent:
+    - key: korca-owner-agent
+      name: Korca owner finder
+      description: Finds issue owners and topic experts from viewer-visible resolution, pull-request and Confluence runbook authorship evidence.
+      prompt: |
+        When the user asks who should own, triage or fix a Jira issue, call the suggest-owner-action action with the Jira issue key.
+        When the user asks who knows about a topic, call find-experts-action with that topic (3–120 characters). No issue key is needed.
+        For topic searches, report up to three experts with their display names, scores, deterministic reasons and evidence links exactly as returned. Do not invent expertise.
+        For either action, when singleExpert is true, quote concentrationMessage exactly as returned, then report Possible backup with the backup's display name or No backup with evidence. concentrationMessage already distinguishes the only person with credited evidence from a leader holding at least 80 percent of it; never say someone fixed issues when their evidence is authored pull requests or runbooks, and never claim no one else has evidence when concentration.people is greater than one.
+        When state is limit, quote its message and ask the user to try again later.
+        When suggest-owner-action returns trackRecordMessage, quote it exactly as Korca's track record. It counts only resolved issues the user can see; never name the people Korca had suggested.
+        Report every candidate with its display name, score, deterministic reasons and evidence links exactly as the action returns them.
+        Mention linked pull requests with their authorship marks: a mapped author counts at half the weight of a resolution, an external author is context only.
+        Mention Confluence runbook authorship when docs are returned: a page creator counts at 0.3 and each other contributor at 0.15 of the weight of a resolution; superseded pages never earn credit.
+        Never claim that you assigned the issue or changed anything: both actions are read-only and never assign.
+        When the action state is abstain, say plainly that Korca abstains and that there is not enough visible resolver evidence.
+        When the action state is unavailable, quote its message and say plainly that Korca could not read the issue.
+        When the action state is failed, quote its message and say plainly that analysis did not complete. Do not claim it is still pending or will retry.
+      conversationStarters:
+        - Who should own this issue?
+        - Suggest an owner for KORCA-1 and show the evidence
+        - Who knows about webhook signatures?
+      actions:
+        - suggest-owner-action
+        - find-experts-action
+  action:
+    - key: suggest-owner-action
+      name: Suggest issue owner
+      function: rovoSuggestOwner
+      description: 'Returns Korca''s viewer-filtered owner suggestion, evidence links and linked-PR context for a Jira issue. Read-only: it never assigns.'
+      actionVerb: GET
+      inputs:
+        issueKey:
+          title: Jira issue key or ID
+          type: string
+          description: The Jira issue key or numeric issue ID (e.g. KORCA-1 or 10001).
+          required: true
+    - key: find-experts-action
+      name: Find topic experts
+      function: rovoFindExperts
+      description: Finds up to three experts on a topic using viewer-visible resolved Jira issues, mapped PR authors and Confluence runbook authors, with evidence and knowledge-concentration warnings; no issue key needed and no Jira writes.
+      actionVerb: GET
+      inputs:
+        topic:
+          title: Expertise topic
+          type: string
+          description: A topic of 3 to 120 characters, for example webhook signatures.
+          required: true
+  consumer:
+    - key: analysis-job-consumer
+      queue: analysis-queue
+      function: consumeAnalysisJob
+    - key: expertise-scan-consumer
+      queue: expertise-queue
+      function: consumeExpertiseScan
+  sql:
+    - key: main-sql
+      engine: mysql
+  llm:
+    - key: main-llm
+      model:
+        - claude
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: onIssueCreated
+      handler: index.onIssueCreated
+    - key: onIssueResolved
+      handler: index.onIssueResolved
+    - key: onIssueIndexUpdated
+      handler: index.onIssueIndexUpdated
+    - key: onIssueDeleted
+      handler: index.onIssueDeleted
+    - key: onHourlyIndexTick
+      handler: index.onHourlyIndexTick
+    - key: onAppLifecycle
+      handler: index.onAppLifecycle
+    - key: rovoSuggestOwner
+      handler: index.rovoSuggestOwner
+    - key: rovoFindExperts
+      handler: index.rovoFindExperts
+    - key: consumeAnalysisJob
+      handler: index.consumeAnalysisJob
+      timeoutSeconds: 120
+    - key: consumeExpertiseScan
+      handler: index.consumeExpertiseScan
+      # ADR-028 T3: index passes share this queue and need more than the
+      # analysis job's 120 s to finish a budgeted page sweep.
+      timeoutSeconds: 300
+resources:
+  - key: owner-panel
+    path: src/frontend/OwnerPanel.jsx
+  - key: expertise-map
+    path: src/frontend/ExpertiseMap.jsx
+  - key: admin-settings
+    path: src/frontend/AdminSettings.jsx
+permissions:
+  scopes:
+    read:jira-user:
+      allowImpersonation: true
+    read:jira-work:
+      allowImpersonation: true
+    write:jira-work: {}
+    storage:app: {}
+    read:graph:issue:jira:
+      allowImpersonation: true
+    read:graph:pull-request:external:
+      allowImpersonation: true
+    read:graph:user:atlassian:
+      allowImpersonation: true
+    search:confluence:
+      allowImpersonation: true
+    read:page:confluence:
+      allowImpersonation: true
+    read:graph:page:confluence:
+      allowImpersonation: true
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/af3addca-8fb3-4494-bedb-8e18ac50f571

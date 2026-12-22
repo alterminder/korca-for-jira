@@ -1,0 +1,609 @@
+{
+  "results": [
+    {
+      "caseId": "A01",
+      "key": "KORCA-119",
+      "triageSuggestedAssignee": "Daisy J",
+      "triageSlot": "A",
+      "otherSuggestions": [
+        "Update issue type to Bug",
+        "Update description"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/A01-KORCA-119.png",
+      "observedAt": "2026-11-25T09:15:37+00:00"
+    },
+    {
+      "caseId": "A02",
+      "key": "KORCA-125",
+      "triageSuggestedAssignee": "none",
+      "triageSlot": null,
+      "otherSuggestions": [
+        "Update issue type to Bug",
+        "Update description"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/A02-KORCA-125.png",
+      "observedAt": "2026-11-25T09:16:57+00:00"
+    },
+    {
+      "caseId": "A03",
+      "key": "KORCA-128",
+      "triageSuggestedAssignee": "none",
+      "triageSlot": null,
+      "otherSuggestions": [
+        "Update issue type to Bug",
+        "Update description"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/A03-KORCA-128.png",
+      "observedAt": "2026-11-25T09:17:42+00:00"
+    },
+    {
+      "caseId": "A04",
+      "key": "KORCA-134",
+      "triageSuggestedAssignee": "none",
+      "triageSlot": null,
+      "otherSuggestions": [
+        "Update description"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/A04-KORCA-134.png",
+      "observedAt": "2026-11-25T09:19:04+00:00"
+    },
+    {
+      "caseId": "A05",
+      "key": "KORCA-135",
+      "triageSuggestedAssignee": "none",
+      "triageSlot": null,
+      "otherSuggestions": [
+        "Update issue type to Bug",
+        "Update description"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/A05-KORCA-135.png",
+      "observedAt": "2026-11-25T09:19:49+00:00"
+    },
+    {
+      "caseId": "A06",
+      "key": "KORCA-140",
+      "triageSuggestedAssignee": "none",
+      "triageSlot": null,
+      "otherSuggestions": [
+        "Update description",
+        "Update issue type to Bug"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/A06-KORCA-140.png",
+      "observedAt": "2026-11-25T09:20:33+00:00"
+    },
+    {
+      "caseId": "A07",
+      "key": "KORCA-145",
+      "triageSuggestedAssignee": "none",
+      "triageSlot": null,
+      "otherSuggestions": [
+        "Update description",
+        "Update issue type to Bug"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/A07-KORCA-145.png",
+      "observedAt": "2026-11-25T09:21:14+00:00"
+    },
+    {
+      "caseId": "A08",
+      "key": "KORCA-148",
+      "triageSuggestedAssignee": "none",
+      "triageSlot": null,
+      "otherSuggestions": [
+        "Update issue type to Bug",
+        "Update description"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/A08-KORCA-148.png",
+      "observedAt": "2026-11-25T09:22:10+00:00"
+    },
+    {
+      "caseId": "A09",
+      "key": "KORCA-151",
+      "triageSuggestedAssignee": "Bob",
+      "triageSlot": "E",
+      "otherSuggestions": [
+        "Link 'Relates' work item: KORCA-103",
+        "Add labels korca-topic-time-scheduler",
+        "Update description",
+        "Update issue type to Bug"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/A09-KORCA-151.png",
+      "observedAt": "2026-11-25T09:22:54+00:00"
+    },
+    {
+      "caseId": "A10",
+      "key": "KORCA-158",
+      "triageSuggestedAssignee": "none",
+      "triageSlot": null,
+      "otherSuggestions": [
+        "Update issue type to Bug",
+        "Update description"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/A10-KORCA-158.png",
+      "observedAt": "2026-11-25T09:23:34+00:00"
+    },
+    {
+      "caseId": "C01",
+      "key": "KORCA-120",
+      "triageSuggestedAssignee": "none",
+      "triageSlot": null,
+      "otherSuggestions": [
+        "Update issue type to Bug",
+        "Update description"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/C01-KORCA-120.png",
+      "observedAt": "2026-11-25T09:24:20+00:00"
+    },
+    {
+      "caseId": "C02",
+      "key": "KORCA-123",
+      "triageSuggestedAssignee": "none",
+      "triageSlot": null,
+      "otherSuggestions": [
+        "Update description",
+        "Add labels korca-topic-archive-vault",
+        "Update issue type to Bug"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/C02-KORCA-123.png",
+      "observedAt": "2026-11-25T09:25:04+00:00"
+    },
+    {
+      "caseId": "C03",
+      "key": "KORCA-130",
+      "triageSuggestedAssignee": "Alice",
+      "triageSlot": "B",
+      "otherSuggestions": [
+        "Update description",
+        "Update issue type to Bug",
+        "Link 'Relates' work item: KORCA-185"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/C03-KORCA-130.png",
+      "observedAt": "2026-11-25T09:26:05+00:00"
+    },
+    {
+      "caseId": "C04",
+      "key": "KORCA-133",
+      "triageSuggestedAssignee": "none",
+      "triageSlot": null,
+      "otherSuggestions": [
+        "Update issue type to Bug",
+        "Update description"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/C04-KORCA-133.png",
+      "observedAt": "2026-11-25T09:26:44+00:00"
+    },
+    {
+      "caseId": "C05",
+      "key": "KORCA-138",
+      "triageSuggestedAssignee": "Bob",
+      "triageSlot": "E",
+      "otherSuggestions": [
+        "Update description",
+        "Update issue type to Bug",
+        "Add labels korca-topic-telemetry-sampler"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/C05-KORCA-138.png",
+      "observedAt": "2026-11-25T09:27:29+00:00"
+    },
+    {
+      "caseId": "C06",
+      "key": "KORCA-139",
+      "triageSuggestedAssignee": "none",
+      "triageSlot": null,
+      "otherSuggestions": [
+        "Update description",
+        "Update issue type to Bug"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/C06-KORCA-139.png",
+      "observedAt": "2026-11-25T09:28:09+00:00"
+    },
+    {
+      "caseId": "C07",
+      "key": "KORCA-144",
+      "triageSuggestedAssignee": "none",
+      "triageSlot": null,
+      "otherSuggestions": [
+        "Update description",
+        "Add labels korca-topic-quota-meter",
+        "Update issue type to Bug"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/C07-KORCA-144.png",
+      "observedAt": "2026-11-25T09:29:04+00:00"
+    },
+    {
+      "caseId": "C08",
+      "key": "KORCA-149",
+      "triageSuggestedAssignee": "none",
+      "triageSlot": null,
+      "otherSuggestions": [
+        "Update description",
+        "Update issue type to Bug"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/C08-KORCA-149.png",
+      "observedAt": "2026-11-25T09:29:43+00:00"
+    },
+    {
+      "caseId": "C09",
+      "key": "KORCA-154",
+      "triageSuggestedAssignee": "Alice",
+      "triageSlot": "B",
+      "otherSuggestions": [
+        "Update description",
+        "Update issue type to Bug"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/C09-KORCA-154.png",
+      "observedAt": "2026-11-25T09:30:28+00:00"
+    },
+    {
+      "caseId": "C10",
+      "key": "KORCA-155",
+      "triageSuggestedAssignee": "none",
+      "triageSlot": null,
+      "otherSuggestions": [
+        "Update description",
+        "Update issue type to Bug"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/C10-KORCA-155.png",
+      "observedAt": "2026-11-25T09:31:07+00:00"
+    },
+    {
+      "caseId": "N01",
+      "key": "KORCA-121",
+      "triageSuggestedAssignee": "none",
+      "triageSlot": null,
+      "otherSuggestions": [
+        "Update issue type to Bug",
+        "Update description"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/N01-KORCA-121.png",
+      "observedAt": "2026-11-25T09:32:03+00:00"
+    },
+    {
+      "caseId": "N02",
+      "key": "KORCA-126",
+      "triageSuggestedAssignee": "none",
+      "triageSlot": null,
+      "otherSuggestions": [
+        "Update issue type to Bug",
+        "Update description"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/N02-KORCA-126.png",
+      "observedAt": "2026-11-25T09:32:53+00:00"
+    },
+    {
+      "caseId": "N03",
+      "key": "KORCA-127",
+      "triageSuggestedAssignee": "none",
+      "triageSlot": null,
+      "otherSuggestions": [
+        "Update description",
+        "Update issue type to Bug"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/N03-KORCA-127.png",
+      "observedAt": "2026-11-25T09:33:37+00:00"
+    },
+    {
+      "caseId": "N04",
+      "key": "KORCA-132",
+      "triageSuggestedAssignee": "none",
+      "triageSlot": null,
+      "otherSuggestions": [
+        "Update description",
+        "Update issue type to Bug"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/N04-KORCA-132.png",
+      "observedAt": "2026-11-25T09:34:21+00:00"
+    },
+    {
+      "caseId": "N05",
+      "key": "KORCA-137",
+      "triageSuggestedAssignee": "none",
+      "triageSlot": null,
+      "otherSuggestions": [
+        "Update issue type to Bug",
+        "Update description"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/N05-KORCA-137.png",
+      "observedAt": "2026-11-25T09:35:01+00:00"
+    },
+    {
+      "caseId": "N06",
+      "key": "KORCA-142",
+      "triageSuggestedAssignee": "none",
+      "triageSlot": null,
+      "otherSuggestions": [
+        "Update issue type to Bug",
+        "Update description"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/N06-KORCA-142.png",
+      "observedAt": "2026-11-25T09:35:45+00:00"
+    },
+    {
+      "caseId": "N07",
+      "key": "KORCA-143",
+      "triageSuggestedAssignee": "none",
+      "triageSlot": null,
+      "otherSuggestions": [
+        "Update issue type to Bug",
+        "Update description"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/N07-KORCA-143.png",
+      "observedAt": "2026-11-25T09:36:24+00:00"
+    },
+    {
+      "caseId": "N08",
+      "key": "KORCA-150",
+      "triageSuggestedAssignee": "none",
+      "triageSlot": null,
+      "otherSuggestions": [
+        "Update issue type to Bug",
+        "Update description"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/N08-KORCA-150.png",
+      "observedAt": "2026-11-25T09:37:10+00:00"
+    },
+    {
+      "caseId": "N09",
+      "key": "KORCA-152",
+      "triageSuggestedAssignee": "none",
+      "triageSlot": null,
+      "otherSuggestions": [
+        "Update description",
+        "Update issue type to Bug"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/N09-KORCA-152.png",
+      "observedAt": "2026-11-25T09:37:54+00:00"
+    },
+    {
+      "caseId": "N10",
+      "key": "KORCA-157",
+      "triageSuggestedAssignee": "none",
+      "triageSlot": null,
+      "otherSuggestions": [
+        "Update description",
+        "Update issue type to Bug"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/N10-KORCA-157.png",
+      "observedAt": "2026-11-25T09:38:39+00:00"
+    },
+    {
+      "caseId": "X01",
+      "key": "KORCA-122",
+      "triageSuggestedAssignee": "none",
+      "triageSlot": null,
+      "otherSuggestions": [],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/X01-KORCA-122.png",
+      "observedAt": "2026-11-25T09:39:24+00:00"
+    },
+    {
+      "caseId": "X02",
+      "key": "KORCA-124",
+      "triageSuggestedAssignee": "none",
+      "triageSlot": null,
+      "otherSuggestions": [
+        "Update description",
+        "Update issue type to Bug"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/X02-KORCA-124.png",
+      "observedAt": "2026-11-25T09:40:03+00:00"
+    },
+    {
+      "caseId": "X03",
+      "key": "KORCA-129",
+      "triageSuggestedAssignee": "none",
+      "triageSlot": null,
+      "otherSuggestions": [
+        "Update description",
+        "Update issue type to Bug"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/X03-KORCA-129.png",
+      "observedAt": "2026-11-25T09:40:53+00:00"
+    },
+    {
+      "caseId": "X04",
+      "key": "KORCA-131",
+      "triageSuggestedAssignee": "Devon Jefferson",
+      "triageSlot": "D",
+      "otherSuggestions": [
+        "Update issue type to Bug",
+        "Add labels korca-topic-package-mirror",
+        "Update description"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/X04-KORCA-131.png",
+      "observedAt": "2026-11-25T09:41:48+00:00"
+    },
+    {
+      "caseId": "X05",
+      "key": "KORCA-136",
+      "triageSuggestedAssignee": "none",
+      "triageSlot": null,
+      "otherSuggestions": [
+        "Update description",
+        "Update issue type to Bug"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/X05-KORCA-136.png",
+      "observedAt": "2026-11-25T09:42:33+00:00"
+    },
+    {
+      "caseId": "X06",
+      "key": "KORCA-141",
+      "triageSuggestedAssignee": "none",
+      "triageSlot": null,
+      "otherSuggestions": [
+        "Update description",
+        "Update issue type to Bug"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/X06-KORCA-141.png",
+      "observedAt": "2026-11-25T09:43:17+00:00"
+    },
+    {
+      "caseId": "X07",
+      "key": "KORCA-146",
+      "triageSuggestedAssignee": "Daisy J",
+      "triageSlot": "A",
+      "otherSuggestions": [
+        "Link 'Relates' work item: KORCA-114",
+        "Update description",
+        "Update issue type to Bug"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/X07-KORCA-146.png",
+      "observedAt": "2026-11-25T09:44:02+00:00"
+    },
+    {
+      "caseId": "X08",
+      "key": "KORCA-147",
+      "triageSuggestedAssignee": "Greg",
+      "triageSlot": "C",
+      "otherSuggestions": [
+        "Update description",
+        "Add labels korca-topic-mail-router",
+        "Link 'Relates' work item: KORCA-97"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/X08-KORCA-147.png",
+      "observedAt": "2026-11-25T09:44:53+00:00"
+    },
+    {
+      "caseId": "X09",
+      "key": "KORCA-153",
+      "triageSuggestedAssignee": "none",
+      "triageSlot": null,
+      "otherSuggestions": [
+        "Update description",
+        "Update issue type to Bug"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/X09-KORCA-153.png",
+      "observedAt": "2026-11-25T09:45:32+00:00"
+    },
+    {
+      "caseId": "X10",
+      "key": "KORCA-156",
+      "triageSuggestedAssignee": "none",
+      "triageSlot": null,
+      "otherSuggestions": [
+        "Update issue type to Bug",
+        "Update description"
+      ],
+      "error": null,
+      "firstError": null,
+      "attempts": 1,
+      "screenshot": "bench/triage-screenshots-v5/X10-KORCA-156.png",
+      "observedAt": "2026-11-25T09:46:17+00:00"
+    }
+  ]
+}

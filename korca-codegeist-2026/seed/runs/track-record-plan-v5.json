@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "id": "korca-track-record-v5",
+  "writtenAt": "2026-11-25T08:52:00.000Z",
+  "rankingVersion": "rank-v5",
+  "purpose": "Pre-registered batch of 10 new issues (TR11..TR20) to measure Korca's suggestion accuracy (track record) on the deployed rank-v5 ranker. Every fixer slot below was chosen ONLY from the seeded fixtures / benchmark ground truth, BEFORE any issue was created and BEFORE any Korca analysis ran. No fixer was chosen by looking at a Korca suggestion.",
+  "site": "https://korca.atlassian.net",
+  "project": "KORCA",
+  "synthetic": true,
+  "honesty_rule": "The Done transition of each issue is performed by the designated fixer slot listed here, using that persona's own token via seed/track-record.mjs. Assignee and reporter do not affect the outcome; only the Done actor counts.",
+  "fixer_sources": {
+    "benchmark": "korca-codegeist-2026/bench/benchmark-v1.json topics[].fixerSlot",
+    "contrast": "korca-codegeist-2026/seed/contrast-fixtures.json topics[].expert_slot",
+    "seed": "korca-codegeist-2026/seed/fixtures.json historical_issues[].assignee_actor (the fixture resolver) and evaluation_cases[].expected_top1_actor"
+  },
+  "label_scheme": "Each issue gets korca-topic-<slug> (the same topic label the seeded history issues carry), plus korca-track-record and an idempotency label korca-track-<id>. Benchmark, contrast, KORCA-160..163 and TR01..TR10 issues are never touched.",
+  "reporter_rule": "Reporter is the next slot after the fixer in the cycle A->B->C->D->E->A, fixed here in advance; reporter status earns no resolver credit (fixture H20 scenario).",
+  "track_record_before": {
+    "top1": "11 of 13",
+    "top3": "12 of 13",
+    "card": "85% — #1 suggestion resolved 11 of 13 issues · top 3: 12 of 13",
+    "source": "Verified on Korca Expertise map (development) at 2026-11-25T08:51Z before creating TR11..TR20 (all 13 prior outcomes are rank-v4)."
+  },
+  "issues": [
+    {
+      "id": "TR11",
+      "topic": "image-transcoder",
+      "fixerSlot": "B",
+      "reporterSlot": "C",
+      "shared_knowledge": false,
+      "fixer_rationale": "bench/benchmark-v1.json topic image-transcoder fixerSlot B (aligned group); B resolved all three seeded image-transcoder history issues (KORCA-92..94), authored their PRs, and authored runbook CF13.",
+      "title": "Image transcoder strips ICC metadata when resizing PNG uploads",
+      "description": "Synthetic track-record fixture TR11 (test data only, not a production incident). Resizing uploaded PNG images with embedded ICC metadata drops the profile from the output rendition, causing shifted colours in downstream viewers. Reproduce the resize in the test environment, record the diagnosis and the test result in a comment."
+    },
+    {
+      "id": "TR12",
+      "topic": "mail-router",
+      "fixerSlot": "C",
+      "reporterSlot": "D",
+      "shared_knowledge": false,
+      "fixer_rationale": "bench/benchmark-v1.json topic mail-router fixerSlot C (aligned group); C resolved all three seeded mail-router history issues (KORCA-95..97), authored their PRs, and authored runbook CF14.",
+      "title": "Mail router retries permanently bounced recipients until the queue expires",
+      "description": "Synthetic track-record fixture TR12 (test data only, not a production incident). When an upstream MX server responds with a permanent 550 bounce code, the mail router still schedules repeated delivery attempts until the queue TTL runs out instead of failing fast. Reproduce the 550 bounce in the test environment, record the diagnosis and the test result in a comment."
+    },
+    {
+      "id": "TR13",
+      "topic": "archive-vault",
+      "fixerSlot": "A",
+      "reporterSlot": "B",
+      "shared_knowledge": false,
+      "fixer_rationale": "bench/benchmark-v1.json topic archive-vault fixerSlot A (contrast group; C is historical assignee and noise-author CF17, while A resolved KORCA-104..106 and authored their PRs).",
+      "title": "Archive vault fails checksum verification after cold tier restore",
+      "description": "Synthetic track-record fixture TR13 (test data only, not a production incident). Objects restored from the cold storage tier fail post-restore checksum verification because the vault hashes the encrypted envelope instead of the decoded payload. Reproduce the restore in the test environment, record the diagnosis and the test result in a comment."
+    },
+    {
+      "id": "TR14",
+      "topic": "map-tiles",
+      "fixerSlot": "B",
+      "reporterSlot": "C",
+      "shared_knowledge": false,
+      "fixer_rationale": "bench/benchmark-v1.json topic map-tiles fixerSlot B (contrast group; D is historical assignee and noise-author CF18, while B resolved KORCA-107..109 and authored their PRs).",
+      "title": "Map tiles clip highway labels along horizontal tile boundaries",
+      "description": "Synthetic track-record fixture TR14 (test data only, not a production incident). Highway labels that cross the top or bottom edge of a rendered map tile are clipped off instead of being padded into the neighbouring tile buffer. Reproduce the boundary render in the test environment, record the diagnosis and the test result in a comment."
+    },
+    {
+      "id": "TR15",
+      "topic": "telemetry-sampler",
+      "fixerSlot": "C",
+      "reporterSlot": "D",
+      "shared_knowledge": false,
+      "fixer_rationale": "bench/benchmark-v1.json topic telemetry-sampler fixerSlot C (contrast group; E is historical assignee and noise-author CF19, while C resolved KORCA-110..112 and authored their PRs).",
+      "title": "Telemetry sampler drops error traces during burst traffic spikes",
+      "description": "Synthetic track-record fixture TR15 (test data only, not a production incident). During sudden traffic spikes, the telemetry sampler applies head-based dropping before checking span status codes, discarding traces that carry unhandled errors. Reproduce the spike in the test environment, record the diagnosis and the test result in a comment."
+    },
+    {
+      "id": "TR16",
+      "topic": "quota-meter",
+      "fixerSlot": "D",
+      "reporterSlot": "E",
+      "shared_knowledge": false,
+      "fixer_rationale": "bench/benchmark-v1.json topic quota-meter fixerSlot D (contrast group; A is historical assignee, while D resolved KORCA-113..115 and authored their PRs).",
+      "title": "Quota meter double-counts renamed objects after workspace transfer",
+      "description": "Synthetic track-record fixture TR16 (test data only, not a production incident). Transferring a workspace that contains recently renamed objects leaves both the old and new paths counted in the quota meter until a manual recount runs. Reproduce the transfer in the test environment, record the diagnosis and the test result in a comment."
+    },
+    {
+      "id": "TR17",
+      "topic": "feature-gates",
+      "fixerSlot": "E",
+      "reporterSlot": "A",
+      "shared_knowledge": false,
+      "fixer_rationale": "bench/benchmark-v1.json topic feature-gates fixerSlot E (contrast group; B is historical assignee and noise-author CF20, while E resolved KORCA-116..118 and authored their PRs).",
+      "title": "Feature gates cache stale rollout percentages after an emergency kill switch",
+      "description": "Synthetic track-record fixture TR17 (test data only, not a production incident). Toggling the emergency kill switch on a staged rollout leaves edge evaluators serving the cached rollout percentage until their periodic polling interval expires. Reproduce the kill switch in the test environment, record the diagnosis and the test result in a comment."
+    },
+    {
+      "id": "TR18",
+      "topic": "csv-export",
+      "fixerSlot": "E",
+      "reporterSlot": "A",
+      "shared_knowledge": false,
+      "fixer_rationale": "seed/contrast-fixtures.json topic T3 (csv-export) expert_slot E (D is busy assignee, C authored superseded CF25, while E resolved the csv-export history, authored their PRs, and authored runbook CF11).",
+      "title": "CSV export escapes quotes inconsistently for multiline customer notes",
+      "description": "Synthetic track-record fixture TR18 (test data only, not a production incident). Exporting customer records whose notes contain embedded line breaks and double quotes produces unescaped delimiters that break spreadsheet column parsing. Reproduce the multiline export in the test environment, record the diagnosis and the test result in a comment."
+    },
+    {
+      "id": "TR19",
+      "topic": "redis",
+      "fixerSlot": "A",
+      "reporterSlot": "B",
+      "shared_knowledge": true,
+      "fixer_rationale": "fixtures.json E01 expected_top1_actor A; A is the designated primary resolver of redis reconnect/config history (H01/H03/H04/H18, TR01) and author of runbooks D01 and CF01 (shared with backup B).",
+      "title": "Redis client reconnect loop ignores backoff cap after broker restart",
+      "description": "Synthetic track-record fixture TR19 (test data only, not a production incident). When a Redis broker restarts under load, the client's exponential reconnect loop resets its retry counter on transient socket closes and never hits the configured backoff cap. Reproduce the broker restart in the test environment, record the diagnosis and the test result in a comment."
+    },
+    {
+      "id": "TR20",
+      "topic": "issue-panel",
+      "fixerSlot": "D",
+      "reporterSlot": "E",
+      "shared_knowledge": true,
+      "fixer_rationale": "fixtures.json E03 expected_top1_actor D; D is the designated primary resolver of issue-panel rendering history (H13/H15/H17, TR04) and author of runbooks D04 and CF05 (shared with E).",
+      "title": "Issue panel fails to clear previous error banner after a retry succeeds",
+      "description": "Synthetic track-record fixture TR20 (test data only, not a production incident). After a transient resolver timeout displays an error banner on the issue panel, clicking retry loads fresh recommendations underneath without dismissing the old error banner. Reproduce the transient failure and retry in the test environment, record the diagnosis and the test result in a comment."
+    }
+  ]
+}

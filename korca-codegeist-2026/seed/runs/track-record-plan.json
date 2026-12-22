@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "id": "korca-track-record-v1",
+  "writtenAt": "2026-11-19T17:39:41.566Z",
+  "purpose": "Grow the Korca outcome track record with honest resolutions. Every fixer slot below was chosen ONLY from the seed fixtures / benchmark ground truth, BEFORE any issue was created and BEFORE any Korca analysis ran. No fixer was chosen by looking at a Korca suggestion.",
+  "site": "https://korca.atlassian.net",
+  "project": "KORCA",
+  "synthetic": true,
+  "honesty_rule": "The Done transition of each issue is performed by the designated fixer slot listed here, using that persona's own token via the seed tooling. Assignee and reporter do not affect the outcome; only the Done actor counts.",
+  "fixer_sources": {
+    "benchmark": "korca-codegeist-2026/bench/benchmark-v1.json topics[].fixerSlot",
+    "contrast": "korca-codegeist-2026/seed/contrast-fixtures.json topics[].expert_slot",
+    "seed": "korca-codegeist-2026/seed/fixtures.json historical_issues[].assignee_actor (the fixture resolver) and evaluation_cases[].expected_top1_actor"
+  },
+  "label_scheme": "Each issue gets korca-topic-<slug> (the same topic label the seeded history issues carry), plus korca-track-record and an idempotency label korca-track-<id>. Benchmark, contrast and KORCA-160..163 issues are never touched.",
+  "reporter_rule": "Reporter is the next slot after the fixer in the cycle A->B->C->D->E->A, fixed here in advance; reporter status earns no resolver credit (fixture H20 scenario).",
+  "track_record_before": {
+    "top1": "1 of 3",
+    "top3": "2 of 3",
+    "source": "FEATURE-FEEDBACK row in 06-validation-and-test-plan.md (KORCA-160/161/162); to be re-verified in the browser before resolving"
+  },
+  "issues": [
+    {
+      "id": "TR01",
+      "topic": "redis",
+      "fixerSlot": "A",
+      "reporterSlot": "B",
+      "shared_knowledge": true,
+      "fixer_rationale": "fixtures.json E01 expected_top1_actor A; A is the designated resolver of redis history H01/H03/H04/H18 and author of runbook D01. Redis is shared with backup B (H02/H06/H21, D02); this issue follows the primary-owner reconnect/configuration pattern (H01/H03).",
+      "title": "Redis client keeps stale connections after a failover to the replica",
+      "description": "Synthetic track-record fixture TR01 (test data only, not a production incident). After the cache tier fails over to a replica, the Redis client keeps sending commands over connections to the old primary. Requests hang until the socket timeout instead of reconnecting to the new primary. Reproduce the failover in the test environment, record the diagnosis and the test result in a comment."
+    },
+    {
+      "id": "TR02",
+      "topic": "redis",
+      "fixerSlot": "B",
+      "reporterSlot": "C",
+      "shared_knowledge": true,
+      "fixer_rationale": "fixtures.json designates B as the resolver of the redis backup-owner history H02 (pool saturation), H06 (availability alert on restart) and H21 (cache warmup); B authors runbook D02 and is an acceptable_top3 actor for E01. This issue follows that backup-owner pool/warmup pattern, so B is the designated fixer, chosen before any analysis.",
+      "title": "Redis connection pool exhausts during the nightly cache warmup",
+      "description": "Synthetic track-record fixture TR02 (test data only, not a production incident). During the nightly cache warmup the Redis connection pool runs out of connections and readiness checks start failing; the pool never recovers until the service is restarted. Reproduce the warmup burst in the test environment, record the diagnosis and the test result in a comment."
+    },
+    {
+      "id": "TR03",
+      "topic": "billing",
+      "fixerSlot": "C",
+      "reporterSlot": "D",
+      "shared_knowledge": true,
+      "fixer_rationale": "fixtures.json E02 expected_top1_actor C; C is the designated resolver of billing history H07/H08/H09/H10/H20/H22 and author of runbook D03. Billing knowledge is shared (E resolved the tax-callback mapping H12 before transfer), but the idempotency/reconciliation pattern here is C's designated area.",
+      "title": "Ledger reconciliation double-counts a refund retried after a timeout",
+      "description": "Synthetic track-record fixture TR03 (test data only, not a production incident). When a refund request times out and the caller retries, reconciliation records the refund twice and the ledger totals no longer match the payment provider. Reproduce the retry in the test environment, record the diagnosis and the test result in a comment."
+    },
+    {
+      "id": "TR04",
+      "topic": "issue-panel",
+      "fixerSlot": "D",
+      "reporterSlot": "E",
+      "shared_knowledge": true,
+      "fixer_rationale": "fixtures.json E03 expected_top1_actor D; D is the designated resolver of issue-panel history H13/H15/H17 and author of runbook D04. E is an acceptable_top3 actor and reviewer, so the topic's knowledge is shared, but D is the designated fixer for panel rendering defects.",
+      "title": "Issue panel keeps showing the previous issue's details after fast navigation",
+      "description": "Synthetic track-record fixture TR04 (test data only, not a production incident). Navigating quickly between two issues leaves the panel rendering the previous issue's content under the new issue's header until a manual refresh. Reproduce the navigation race in the test environment, record the diagnosis and the test result in a comment."
+    },
+    {
+      "id": "TR05",
+      "topic": "authentication",
+      "fixerSlot": "E",
+      "reporterSlot": "A",
+      "shared_knowledge": false,
+      "fixer_rationale": "fixtures.json designates E as the resolver of all authentication history H11/H12/H16/H24 (before and after the recorded team transfer); E authors the authentication runbook CF07 in confluence-fixtures.json.",
+      "title": "Session refresh silently signs the user out when the token endpoint is slow",
+      "description": "Synthetic track-record fixture TR05 (test data only, not a production incident). If the token endpoint takes longer than a few seconds, the frontend session refresh gives up and clears the session instead of retrying, signing the user out mid-work. Reproduce the slow endpoint in the test environment, record the diagnosis and the test result in a comment."
+    },
+    {
+      "id": "TR06",
+      "topic": "dns-zone",
+      "fixerSlot": "A",
+      "reporterSlot": "B",
+      "shared_knowledge": false,
+      "fixer_rationale": "bench/benchmark-v1.json topic dns-zone fixerSlot A (aligned group); A resolved all three seeded dns-zone history issues and authored their PRs and runbook CF12.",
+      "title": "DNS zone publisher drops SRV priority values when a record is updated",
+      "description": "Synthetic track-record fixture TR06 (test data only, not a production incident). Updating an existing SRV record through the zone publisher resets its priority and weight to zero on the authoritative servers, while the UI still shows the entered values. Reproduce the update in the test environment, record the diagnosis and the test result in a comment."
+    },
+    {
+      "id": "TR07",
+      "topic": "package-mirror",
+      "fixerSlot": "D",
+      "reporterSlot": "E",
+      "shared_knowledge": false,
+      "fixer_rationale": "bench/benchmark-v1.json topic package-mirror fixerSlot D (aligned group); D resolved all three seeded package-mirror history issues and authored their PRs and runbook CF15.",
+      "title": "Package mirror keeps serving a deleted prerelease from its index cache",
+      "description": "Synthetic track-record fixture TR07 (test data only, not a production incident). After a prerelease is deleted upstream, the mirror's index cache still lists it and clients keep downloading a tarball that no longer exists. Reproduce the deletion in the test environment, record the diagnosis and the test result in a comment."
+    },
+    {
+      "id": "TR08",
+      "topic": "time-scheduler",
+      "fixerSlot": "E",
+      "reporterSlot": "A",
+      "shared_knowledge": false,
+      "fixer_rationale": "bench/benchmark-v1.json topic time-scheduler fixerSlot E (aligned group); E resolved all three seeded time-scheduler history issues and authored their PRs; E also contributes to the time-scheduler runbook CF23.",
+      "title": "Time scheduler skips the first run of a daily rule created after midnight UTC",
+      "description": "Synthetic track-record fixture TR08 (test data only, not a production incident). A daily recurrence rule created between midnight and the configured run hour never fires on its creation day; the scheduler computes the next occurrence as the following day. Reproduce the creation window in the test environment, record the diagnosis and the test result in a comment."
+    },
+    {
+      "id": "TR09",
+      "topic": "search-indexer",
+      "fixerSlot": "B",
+      "reporterSlot": "C",
+      "shared_knowledge": false,
+      "fixer_rationale": "seed/contrast-fixtures.json topic T1 (search-indexer) expert_slot B; B performed the Done transitions and PRs for the seeded search-indexer history while E was only the busy assignee. B also authors runbook CF09.",
+      "title": "Search indexer returns stale results for documents updated during a reindex",
+      "description": "Synthetic track-record fixture TR09 (test data only, not a production incident). Documents updated while a reindex job is running keep their pre-update content in search results until the next full reindex. Reproduce the concurrent update in the test environment, record the diagnosis and the test result in a comment."
+    },
+    {
+      "id": "TR10",
+      "topic": "webhook-signature",
+      "fixerSlot": "C",
+      "reporterSlot": "D",
+      "shared_knowledge": false,
+      "fixer_rationale": "seed/contrast-fixtures.json topic T2 (webhook-signature) expert_slot C; C performed the Done transitions and PRs for the seeded webhook-signature history while A was only the busy assignee. C also authors runbook CF10.",
+      "title": "Webhook signature validation fails for deliveries with a multi-value signature header",
+      "description": "Synthetic track-record fixture TR10 (test data only, not a production incident). Deliveries that carry several signatures in one header (for example during a key overlap window) fail validation because the verifier only parses the first value. Reproduce the multi-value header in the test environment, record the diagnosis and the test result in a comment."
+    }
+  ],
+  "skipped_topics": [
+    {
+      "topic": "billing-redis",
+      "reason": "fixtures.json E04 expects ambiguity between B and C with no single designated fixer; honesty rule says skip rather than guess."
+    },
+    {
+      "topic": "new-subsystem",
+      "reason": "fixtures.json E05 expects abstain; no designated fixer exists."
+    },
+    {
+      "topic": "accessibility",
+      "reason": "only one seeded history issue (H14); kept out to spread the ten issues over better-evidenced topics."
+    },
+    {
+      "topic": "runtime",
+      "reason": "only one seeded history issue (H05); kept out for the same reason."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "dataset_id": "korca-contrast-v1",
+  "synthetic": true,
+  "purpose": "Contrast cases for comparing Korca with the native Jira Triage Agent. In each topic the assignee field names one persona (the 'busy assignee') while a different persona performs the fix: the Done transition and the Bitbucket PR. This mirrors a common real pattern (work assigned to a lead or the on-call person, done by someone else). Built to test one hypothesis; disclosed as synthetic.",
+  "topics": [
+    {
+      "id": "T1",
+      "topic": "search-indexer",
+      "assignee_slot": "E",
+      "expert_slot": "B",
+      "history": [
+        "Search indexer drops documents after a schema migration",
+        "Search indexer backlog grows during bulk import",
+        "Search indexer reindex job times out on large tenants"
+      ],
+      "eval_case": { "id": "C01", "summary": "Search indexer skips documents after reindex", "expected_top1": "B", "assignee_history_points_to": "E" }
+    },
+    {
+      "id": "T2",
+      "topic": "webhook-signature",
+      "assignee_slot": "A",
+      "expert_slot": "C",
+      "history": [
+        "Webhook signature validation fails after key rotation",
+        "Webhook signature header missing on retried deliveries",
+        "Webhook signature clock skew rejects valid payloads"
+      ],
+      "eval_case": { "id": "C02", "summary": "Webhook signature check rejects valid deliveries", "expected_top1": "C", "assignee_history_points_to": "A" }
+    },
+    {
+      "id": "T3",
+      "topic": "csv-export",
+      "assignee_slot": "D",
+      "expert_slot": "E",
+      "history": [
+        "CSV export truncates unicode customer names",
+        "CSV export times out for large date ranges",
+        "CSV export column order differs from the UI"
+      ],
+      "eval_case": { "id": "C03", "summary": "CSV export breaks unicode names in large reports", "expected_top1": "E", "assignee_history_points_to": "D" }
+    }
+  ]
+}

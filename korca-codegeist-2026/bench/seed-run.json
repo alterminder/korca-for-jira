@@ -1,0 +1,1076 @@
+{
+  "startedAt": "2026-11-18T15:21:03.923Z",
+  "benchmarkSha256": "d1783bcf75054f1917dbfc0b79ba5101a18756e8ffd775cf1aa420e7b73cf913",
+  "site": "https://korca.atlassian.net",
+  "project": "KORCA",
+  "history": [
+    {
+      "topicId": "dns-zone",
+      "index": 1,
+      "summary": "DNS zone publisher omits TXT records when a zone contains a wildcard",
+      "label": "korca-bench-dns-zone-1",
+      "assigneeSlot": "A",
+      "fixerSlot": "A",
+      "key": "KORCA-89",
+      "issueId": "10088",
+      "createdAt": "2026-11-18T15:21:15.999Z",
+      "reused": false,
+      "status": "done",
+      "doneAt": "2026-11-18T16:29:36.691+0100",
+      "doneStatusId": "10004",
+      "doneActorVerified": true,
+      "prCreated": true,
+      "pr": 63,
+      "branch": "KORCA-89-bench-dns-zone-1",
+      "prAuthorVerified": true
+    },
+    {
+      "topicId": "dns-zone",
+      "index": 2,
+      "summary": "DNS zone publisher sends a stale serial number to secondary servers",
+      "label": "korca-bench-dns-zone-2",
+      "assigneeSlot": "A",
+      "fixerSlot": "A",
+      "key": "KORCA-90",
+      "issueId": "10089",
+      "createdAt": "2026-11-18T15:21:22.517Z",
+      "reused": false,
+      "status": "done",
+      "doneAt": "2026-11-18T16:28:19.623+0100",
+      "doneStatusId": "10004",
+      "doneActorVerified": true,
+      "prCreated": true,
+      "pr": 53,
+      "branch": "KORCA-90-bench-dns-zone-2",
+      "prAuthorVerified": true
+    },
+    {
+      "topicId": "dns-zone",
+      "index": 3,
+      "summary": "DNS zone publisher refuses a valid IPv6 glue record",
+      "label": "korca-bench-dns-zone-3",
+      "assigneeSlot": "A",
+      "fixerSlot": "A",
+      "key": "KORCA-91",
+      "issueId": "10090",
+      "createdAt": "2026-11-18T15:21:28.956Z",
+      "reused": false,
+      "status": "done",
+      "doneAt": "2026-11-18T16:26:13.622+0100",
+      "doneStatusId": "10004",
+      "doneActorVerified": true,
+      "prCreated": true,
+      "pr": 37,
+      "branch": "KORCA-91-bench-dns-zone-3",
+      "prAuthorVerified": true
+    },
+    {
+      "topicId": "image-transcoder",
+      "index": 1,
+      "summary": "Image transcoder rotates portrait thumbnails twice when EXIF orientation is present",
+      "label": "korca-bench-image-transcoder-1",
+      "assigneeSlot": "B",
+      "fixerSlot": "B",
+      "key": "KORCA-92",
+      "issueId": "10091",
+      "createdAt": "2026-11-18T15:21:35.970Z",
+      "reused": false,
+      "status": "done",
+      "doneAt": "2026-11-18T16:29:51.804+0100",
+      "doneStatusId": "10004",
+      "doneActorVerified": true,
+      "prCreated": true,
+      "pr": 65,
+      "branch": "KORCA-92-bench-image-transcoder-1",
+      "prAuthorVerified": true
+    },
+    {
+      "topicId": "image-transcoder",
+      "index": 2,
+      "summary": "Image transcoder removes transparency from WebP previews",
+      "label": "korca-bench-image-transcoder-2",
+      "assigneeSlot": "B",
+      "fixerSlot": "B",
+      "key": "KORCA-93",
+      "issueId": "10092",
+      "createdAt": "2026-11-18T15:21:42.546Z",
+      "reused": false,
+      "status": "done",
+      "doneAt": "2026-11-18T16:26:30.371+0100",
+      "doneStatusId": "10004",
+      "doneActorVerified": true,
+      "prCreated": true,
+      "pr": 39,
+      "branch": "KORCA-93-bench-image-transcoder-2",
+      "prAuthorVerified": true
+    },
+    {
+      "topicId": "image-transcoder",
+      "index": 3,
+      "summary": "Image transcoder selects the wrong colour profile for CMYK photographs",
+      "label": "korca-bench-image-transcoder-3",
+      "assigneeSlot": "B",
+      "fixerSlot": "B",
+      "key": "KORCA-94",
+      "issueId": "10093",
+      "createdAt": "2026-11-18T15:21:49.659Z",
+      "reused": false,
+      "status": "done",
+      "doneAt": "2026-11-18T16:27:32.340+0100",
+      "doneStatusId": "10004",
+      "doneActorVerified": true,
+      "prCreated": true,
+      "pr": 47,
+      "branch": "KORCA-94-bench-image-transcoder-3",
+      "prAuthorVerified": true
+    },
+    {
+      "topicId": "mail-router",
+      "index": 1,
+      "summary": "Mail router follows an alias loop instead of rejecting the recipient",
+      "label": "korca-bench-mail-router-1",
+      "assigneeSlot": "C",
+      "fixerSlot": "C",
+      "key": "KORCA-95",
+      "issueId": "10094",
+      "createdAt": "2026-11-18T15:21:56.413Z",
+      "reused": false,
+      "status": "done",
+      "doneAt": "2026-11-18T16:26:45.839+0100",
+      "doneStatusId": "10004",
+      "doneActorVerified": true,
+      "prCreated": true,
+      "pr": 41,
+      "branch": "KORCA-95-bench-mail-router-1",
+      "prAuthorVerified": true
+    },
+    {
+      "topicId": "mail-router",
+      "index": 2,
+      "summary": "Mail router strips the plus tag from destination addresses",
+      "label": "korca-bench-mail-router-2",
+      "assigneeSlot": "C",
+      "fixerSlot": "C",
+      "key": "KORCA-96",
+      "issueId": "10095",
+      "createdAt": "2026-11-18T15:22:02.913Z",
+      "reused": false,
+      "status": "done",
+      "doneAt": "2026-11-18T16:27:48.540+0100",
+      "doneStatusId": "10004",
+      "doneActorVerified": true,
+      "prCreated": true,
+      "pr": 49,
+      "branch": "KORCA-96-bench-mail-router-2",
+      "prAuthorVerified": true
+    },
+    {
+      "topicId": "mail-router",
+      "index": 3,
+      "summary": "Mail router sends delivery failures to the envelope sender of another message",
+      "label": "korca-bench-mail-router-3",
+      "assigneeSlot": "C",
+      "fixerSlot": "C",
+      "key": "KORCA-97",
+      "issueId": "10096",
+      "createdAt": "2026-11-18T15:22:09.506Z",
+      "reused": false,
+      "status": "done",
+      "doneAt": "2026-11-18T16:28:50.806+0100",
+      "doneStatusId": "10004",
+      "doneActorVerified": true,
+      "prCreated": true,
+      "pr": 57,
+      "branch": "KORCA-97-bench-mail-router-3",
+      "prAuthorVerified": true
+    },
+    {
+      "topicId": "package-mirror",
+      "index": 1,
+      "summary": "Package mirror serves a checksum from the preceding artifact version",
+      "label": "korca-bench-package-mirror-1",
+      "assigneeSlot": "D",
+      "fixerSlot": "D",
+      "key": "KORCA-98",
+      "issueId": "10097",
+      "createdAt": "2026-11-18T15:22:16.117Z",
+      "reused": false,
+      "status": "done",
+      "doneAt": "2026-11-18T16:28:04.139+0100",
+      "doneStatusId": "10004",
+      "doneActorVerified": true,
+      "prCreated": true,
+      "pr": 51,
+      "branch": "KORCA-98-bench-package-mirror-1",
+      "prAuthorVerified": true
+    },
+    {
+      "topicId": "package-mirror",
+      "index": 2,
+      "summary": "Package mirror fails to retain tarball permissions during synchronization",
+      "label": "korca-bench-package-mirror-2",
+      "assigneeSlot": "D",
+      "fixerSlot": "D",
+      "key": "KORCA-99",
+      "issueId": "10098",
+      "createdAt": "2026-11-18T15:22:22.859Z",
+      "reused": false,
+      "status": "done",
+      "doneAt": "2026-11-18T16:27:16.819+0100",
+      "doneStatusId": "10004",
+      "doneActorVerified": true,
+      "prCreated": true,
+      "pr": 45,
+      "branch": "KORCA-99-bench-package-mirror-2",
+      "prAuthorVerified": true
+    },
+    {
+      "topicId": "package-mirror",
+      "index": 3,
+      "summary": "Package mirror advertises a release before all dependency archives arrive",
+      "label": "korca-bench-package-mirror-3",
+      "assigneeSlot": "D",
+      "fixerSlot": "D",
+      "key": "KORCA-100",
+      "issueId": "10099",
+      "createdAt": "2026-11-18T15:22:29.691Z",
+      "reused": false,
+      "status": "done",
+      "doneAt": "2026-11-18T16:29:05.655+0100",
+      "doneStatusId": "10004",
+      "doneActorVerified": true,
+      "prCreated": true,
+      "pr": 59,
+      "branch": "KORCA-100-bench-package-mirror-3",
+      "prAuthorVerified": true
+    },
+    {
+      "topicId": "time-scheduler",
+      "index": 1,
+      "summary": "Time scheduler omits the last occurrence of a monthly calendar rule",
+      "label": "korca-bench-time-scheduler-1",
+      "assigneeSlot": "E",
+      "fixerSlot": "E",
+      "key": "KORCA-101",
+      "issueId": "10100",
+      "createdAt": "2026-11-18T15:22:36.358Z",
+      "reused": false,
+      "status": "done",
+      "doneAt": "2026-11-18T16:28:35.254+0100",
+      "doneStatusId": "10004",
+      "doneActorVerified": true,
+      "prCreated": true,
+      "pr": 55,
+      "branch": "KORCA-101-bench-time-scheduler-1",
+      "prAuthorVerified": true
+    },
+    {
+      "topicId": "time-scheduler",
+      "index": 2,
+      "summary": "Time scheduler interprets a leap day recurrence as March first",
+      "label": "korca-bench-time-scheduler-2",
+      "assigneeSlot": "E",
+      "fixerSlot": "E",
+      "key": "KORCA-102",
+      "issueId": "10101",
+      "createdAt": "2026-11-18T15:22:42.954Z",
+      "reused": false,
+      "status": "done",
+      "doneAt": "2026-11-18T16:29:21.602+0100",
+      "doneStatusId": "10004",
+      "doneActorVerified": true,
+      "prCreated": true,
+      "pr": 61,
+      "branch": "KORCA-102-bench-time-scheduler-2",
+      "prAuthorVerified": true
+    },
+    {
+      "topicId": "time-scheduler",
+      "index": 3,
+      "summary": "Time scheduler moves a paused appointment when the timezone is edited",
+      "label": "korca-bench-time-scheduler-3",
+      "assigneeSlot": "E",
+      "fixerSlot": "E",
+      "key": "KORCA-103",
+      "issueId": "10102",
+      "createdAt": "2026-11-18T15:22:49.498Z",
+      "reused": false,
+      "status": "done",
+      "doneAt": "2026-11-18T16:27:01.080+0100",
+      "doneStatusId": "10004",
+      "doneActorVerified": true,
+      "prCreated": true,
+      "pr": 43,
+      "branch": "KORCA-103-bench-time-scheduler-3",
+      "prAuthorVerified": true
+    },
+    {
+      "topicId": "archive-vault",
+      "index": 1,
+      "summary": "Archive vault applies the wrong retention class to a sealed object",
+      "label": "korca-bench-archive-vault-1",
+      "assigneeSlot": "C",
+      "fixerSlot": "A",
+      "key": "KORCA-104",
+      "issueId": "10103",
+      "createdAt": "2026-11-18T15:22:56.382Z",
+      "reused": false,
+      "status": "done",
+      "doneAt": "2026-11-18T16:27:40.239+0100",
+      "doneStatusId": "10004",
+      "doneActorVerified": true,
+      "prCreated": true,
+      "pr": 48,
+      "branch": "KORCA-104-bench-archive-vault-1",
+      "prAuthorVerified": true
+    },
+    {
+      "topicId": "archive-vault",
+      "index": 2,
+      "summary": "Archive vault restores multipart segments in an inconsistent order",
+      "label": "korca-bench-archive-vault-2",
+      "assigneeSlot": "C",
+      "fixerSlot": "A",
+      "key": "KORCA-105",
+      "issueId": "10104",
+      "createdAt": "2026-11-18T15:23:03.124Z",
+      "reused": false,
+      "status": "done",
+      "doneAt": "2026-11-18T16:26:53.590+0100",
+      "doneStatusId": "10004",
+      "doneActorVerified": true,
+      "prCreated": true,
+      "pr": 42,
+      "branch": "KORCA-105-bench-archive-vault-2",
+      "prAuthorVerified": true
+    },
+    {
+      "topicId": "archive-vault",
+      "index": 3,
+      "summary": "Archive vault loses the legal hold marker during cold storage migration",
+      "label": "korca-bench-archive-vault-3",
+      "assigneeSlot": "C",
+      "fixerSlot": "A",
+      "key": "KORCA-106",
+      "issueId": "10105",
+      "createdAt": "2026-11-18T15:23:09.618Z",
+      "reused": false,
+      "status": "done",
+      "doneAt": "2026-11-18T16:28:43.117+0100",
+      "doneStatusId": "10004",
+      "doneActorVerified": true,
+      "prCreated": true,
+      "pr": 56,
+      "branch": "KORCA-106-bench-archive-vault-3",
+      "prAuthorVerified": true
+    },
+    {
+      "topicId": "map-tiles",
+      "index": 1,
+      "summary": "Map tiles show a seam where adjacent elevation rasters meet",
+      "label": "korca-bench-map-tiles-1",
+      "assigneeSlot": "D",
+      "fixerSlot": "B",
+      "key": "KORCA-107",
+      "issueId": "10106",
+      "createdAt": "2026-11-18T15:23:15.969Z",
+      "reused": false,
+      "status": "done",
+      "doneAt": "2026-11-18T16:29:14.143+0100",
+      "doneStatusId": "10004",
+      "doneActorVerified": true,
+      "prCreated": true,
+      "pr": 60,
+      "branch": "KORCA-107-bench-map-tiles-1",
+      "prAuthorVerified": true
+    },
+    {
+      "topicId": "map-tiles",
+      "index": 2,
+      "summary": "Map tiles reverse polygon winding along the international date line",
+      "label": "korca-bench-map-tiles-2",
+      "assigneeSlot": "D",
+      "fixerSlot": "B",
+      "key": "KORCA-108",
+      "issueId": "10107",
+      "createdAt": "2026-11-18T15:23:22.494Z",
+      "reused": false,
+      "status": "done",
+      "doneAt": "2026-11-18T16:24:30.583+0100",
+      "doneStatusId": "10004",
+      "doneActorVerified": true,
+      "prCreated": true,
+      "pr": 36,
+      "branch": "KORCA-108-bench-map-tiles-2",
+      "prAuthorVerified": true
+    },
+    {
+      "topicId": "map-tiles",
+      "index": 3,
+      "summary": "Map tiles select an incorrect level of detail near the poles",
+      "label": "korca-bench-map-tiles-3",
+      "assigneeSlot": "D",
+      "fixerSlot": "B",
+      "key": "KORCA-109",
+      "issueId": "10108",
+      "createdAt": "2026-11-18T15:23:29.021Z",
+      "reused": false,
+      "status": "done",
+      "doneAt": "2026-11-18T16:27:56.487+0100",
+      "doneStatusId": "10004",
+      "doneActorVerified": true,
+      "prCreated": true,
+      "pr": 50,
+      "branch": "KORCA-109-bench-map-tiles-3",
+      "prAuthorVerified": true
+    },
+    {
+      "topicId": "telemetry-sampler",
+      "index": 1,
+      "summary": "Telemetry sampler discards the root span of a retained trace",
+      "label": "korca-bench-telemetry-sampler-1",
+      "assigneeSlot": "E",
+      "fixerSlot": "C",
+      "key": "KORCA-110",
+      "issueId": "10109",
+      "createdAt": "2026-11-18T15:23:35.761Z",
+      "reused": false,
+      "status": "done",
+      "doneAt": "2026-11-18T16:27:08.975+0100",
+      "doneStatusId": "10004",
+      "doneActorVerified": true,
+      "prCreated": true,
+      "pr": 44,
+      "branch": "KORCA-110-bench-telemetry-sampler-1",
+      "prAuthorVerified": true
+    },
+    {
+      "topicId": "telemetry-sampler",
+      "index": 2,
+      "summary": "Telemetry sampler applies a sampling fraction twice to histogram weights",
+      "label": "korca-bench-telemetry-sampler-2",
+      "assigneeSlot": "E",
+      "fixerSlot": "C",
+      "key": "KORCA-111",
+      "issueId": "10110",
+      "createdAt": "2026-11-18T15:23:42.455Z",
+      "reused": false,
+      "status": "done",
+      "doneAt": "2026-11-18T16:29:44.003+0100",
+      "doneStatusId": "10004",
+      "doneActorVerified": true,
+      "prCreated": true,
+      "pr": 64,
+      "branch": "KORCA-111-bench-telemetry-sampler-2",
+      "prAuthorVerified": true
+    },
+    {
+      "topicId": "telemetry-sampler",
+      "index": 3,
+      "summary": "Telemetry sampler mixes exemplars from separate instrumentation scopes",
+      "label": "korca-bench-telemetry-sampler-3",
+      "assigneeSlot": "E",
+      "fixerSlot": "C",
+      "key": "KORCA-112",
+      "issueId": "10111",
+      "createdAt": "2026-11-18T15:23:49.166Z",
+      "reused": false,
+      "status": "done",
+      "doneAt": "2026-11-18T16:28:12.132+0100",
+      "doneStatusId": "10004",
+      "doneActorVerified": true,
+      "prCreated": true,
+      "pr": 52,
+      "branch": "KORCA-112-bench-telemetry-sampler-3",
+      "prAuthorVerified": true
+    },
+    {
+      "topicId": "quota-meter",
+      "index": 1,
+      "summary": "Quota meter counts compressed bytes instead of logical storage consumption",
+      "label": "korca-bench-quota-meter-1",
+      "assigneeSlot": "A",
+      "fixerSlot": "D",
+      "key": "KORCA-113",
+      "issueId": "10112",
+      "createdAt": "2026-11-18T15:23:55.847Z",
+      "reused": false,
+      "status": "done",
+      "doneAt": "2026-11-18T16:26:22.553+0100",
+      "doneStatusId": "10004",
+      "doneActorVerified": true,
+      "prCreated": true,
+      "pr": 38,
+      "branch": "KORCA-113-bench-quota-meter-1",
+      "prAuthorVerified": true
+    },
+    {
+      "topicId": "quota-meter",
+      "index": 2,
+      "summary": "Quota meter releases reserved capacity before an upload is finalized",
+      "label": "korca-bench-quota-meter-2",
+      "assigneeSlot": "A",
+      "fixerSlot": "D",
+      "key": "KORCA-114",
+      "issueId": "10113",
+      "createdAt": "2026-11-18T15:24:02.299Z",
+      "reused": false,
+      "status": "done",
+      "doneAt": "2026-11-18T16:28:27.359+0100",
+      "doneStatusId": "10004",
+      "doneActorVerified": true,
+      "prCreated": true,
+      "pr": 54,
+      "branch": "KORCA-114-bench-quota-meter-2",
+      "prAuthorVerified": true
+    },
+    {
+      "topicId": "quota-meter",
+      "index": 3,
+      "summary": "Quota meter attributes shared workspace usage to the wrong organization",
+      "label": "korca-bench-quota-meter-3",
+      "assigneeSlot": "A",
+      "fixerSlot": "D",
+      "key": "KORCA-115",
+      "issueId": "10114",
+      "createdAt": "2026-11-18T15:24:08.834Z",
+      "reused": false,
+      "status": "done",
+      "doneAt": "2026-11-18T16:29:29.151+0100",
+      "doneStatusId": "10004",
+      "doneActorVerified": true,
+      "prCreated": true,
+      "pr": 62,
+      "branch": "KORCA-115-bench-quota-meter-3",
+      "prAuthorVerified": true
+    },
+    {
+      "topicId": "feature-gates",
+      "index": 1,
+      "summary": "Feature gates assign a user to different cohorts across evaluation nodes",
+      "label": "korca-bench-feature-gates-1",
+      "assigneeSlot": "B",
+      "fixerSlot": "E",
+      "key": "KORCA-116",
+      "issueId": "10115",
+      "createdAt": "2026-11-18T15:24:15.469Z",
+      "reused": false,
+      "status": "done",
+      "doneAt": "2026-11-18T16:27:24.520+0100",
+      "doneStatusId": "10004",
+      "doneActorVerified": true,
+      "prCreated": true,
+      "pr": 46,
+      "branch": "KORCA-116-bench-feature-gates-1",
+      "prAuthorVerified": true
+    },
+    {
+      "topicId": "feature-gates",
+      "index": 2,
+      "summary": "Feature gates ignore an explicit exclusion segment in a rollout rule",
+      "label": "korca-bench-feature-gates-2",
+      "assigneeSlot": "B",
+      "fixerSlot": "E",
+      "key": "KORCA-117",
+      "issueId": "10116",
+      "createdAt": "2026-11-18T15:24:21.976Z",
+      "reused": false,
+      "status": "done",
+      "doneAt": "2026-11-18T16:28:58.270+0100",
+      "doneStatusId": "10004",
+      "doneActorVerified": true,
+      "prCreated": true,
+      "pr": 58,
+      "branch": "KORCA-117-bench-feature-gates-2",
+      "prAuthorVerified": true
+    },
+    {
+      "topicId": "feature-gates",
+      "index": 3,
+      "summary": "Feature gates use an outdated percentage after a staged rollout is paused",
+      "label": "korca-bench-feature-gates-3",
+      "assigneeSlot": "B",
+      "fixerSlot": "E",
+      "key": "KORCA-118",
+      "issueId": "10117",
+      "createdAt": "2026-11-18T15:24:28.690Z",
+      "reused": false,
+      "status": "done",
+      "doneAt": "2026-11-18T16:26:37.946+0100",
+      "doneStatusId": "10004",
+      "doneActorVerified": true,
+      "prCreated": true,
+      "pr": 40,
+      "branch": "KORCA-118-bench-feature-gates-3",
+      "prAuthorVerified": true
+    }
+  ],
+  "eval": [
+    {
+      "caseId": "A01",
+      "key": "KORCA-119",
+      "issueId": "10118",
+      "createdAt": "2026-11-18T15:33:09.973Z",
+      "reused": false
+    },
+    {
+      "caseId": "C01",
+      "key": "KORCA-120",
+      "issueId": "10119",
+      "createdAt": "2026-11-18T15:33:16.811Z",
+      "reused": false
+    },
+    {
+      "caseId": "N01",
+      "key": "KORCA-121",
+      "issueId": "10120",
+      "createdAt": "2026-11-18T15:33:23.366Z",
+      "reused": false
+    },
+    {
+      "caseId": "X01",
+      "key": "KORCA-122",
+      "issueId": "10121",
+      "createdAt": "2026-11-18T15:33:29.886Z",
+      "reused": false
+    },
+    {
+      "caseId": "C02",
+      "key": "KORCA-123",
+      "issueId": "10122",
+      "createdAt": "2026-11-18T15:33:36.504Z",
+      "reused": false
+    },
+    {
+      "caseId": "X02",
+      "key": "KORCA-124",
+      "issueId": "10123",
+      "createdAt": "2026-11-18T15:33:43.281Z",
+      "reused": false
+    },
+    {
+      "caseId": "A02",
+      "key": "KORCA-125",
+      "issueId": "10124",
+      "createdAt": "2026-11-18T15:33:50.052Z",
+      "reused": false
+    },
+    {
+      "caseId": "N02",
+      "key": "KORCA-126",
+      "issueId": "10125",
+      "createdAt": "2026-11-18T15:33:56.739Z",
+      "reused": false
+    },
+    {
+      "caseId": "N03",
+      "key": "KORCA-127",
+      "issueId": "10126",
+      "createdAt": "2026-11-18T15:34:03.175Z",
+      "reused": false
+    },
+    {
+      "caseId": "A03",
+      "key": "KORCA-128",
+      "issueId": "10127",
+      "createdAt": "2026-11-18T15:34:09.689Z",
+      "reused": false
+    },
+    {
+      "caseId": "X03",
+      "key": "KORCA-129",
+      "issueId": "10128",
+      "createdAt": "2026-11-18T15:34:16.325Z",
+      "reused": false
+    },
+    {
+      "caseId": "C03",
+      "key": "KORCA-130",
+      "issueId": "10129",
+      "createdAt": "2026-11-18T15:34:22.811Z",
+      "reused": false
+    },
+    {
+      "caseId": "X04",
+      "key": "KORCA-131",
+      "issueId": "10130",
+      "createdAt": "2026-11-18T15:34:29.279Z",
+      "reused": false
+    },
+    {
+      "caseId": "N04",
+      "key": "KORCA-132",
+      "issueId": "10131",
+      "createdAt": "2026-11-18T15:34:35.904Z",
+      "reused": false
+    },
+    {
+      "caseId": "C04",
+      "key": "KORCA-133",
+      "issueId": "10132",
+      "createdAt": "2026-11-18T15:34:42.616Z",
+      "reused": false
+    },
+    {
+      "caseId": "A04",
+      "key": "KORCA-134",
+      "issueId": "10133",
+      "createdAt": "2026-11-18T15:34:49.198Z",
+      "reused": false
+    },
+    {
+      "caseId": "A05",
+      "key": "KORCA-135",
+      "issueId": "10134",
+      "createdAt": "2026-11-18T15:34:55.946Z",
+      "reused": false
+    },
+    {
+      "caseId": "X05",
+      "key": "KORCA-136",
+      "issueId": "10135",
+      "createdAt": "2026-11-18T15:35:02.422Z",
+      "reused": false
+    },
+    {
+      "caseId": "N05",
+      "key": "KORCA-137",
+      "issueId": "10136",
+      "createdAt": "2026-11-18T15:35:09.001Z",
+      "reused": false
+    },
+    {
+      "caseId": "C05",
+      "key": "KORCA-138",
+      "issueId": "10137",
+      "createdAt": "2026-11-18T15:35:15.302Z",
+      "reused": false
+    },
+    {
+      "caseId": "C06",
+      "key": "KORCA-139",
+      "issueId": "10138",
+      "createdAt": "2026-11-18T15:35:21.703Z",
+      "reused": false
+    },
+    {
+      "caseId": "A06",
+      "key": "KORCA-140",
+      "issueId": "10139",
+      "createdAt": "2026-11-18T15:35:28.240Z",
+      "reused": false
+    },
+    {
+      "caseId": "X06",
+      "key": "KORCA-141",
+      "issueId": "10140",
+      "createdAt": "2026-11-18T15:35:34.804Z",
+      "reused": false
+    },
+    {
+      "caseId": "N06",
+      "key": "KORCA-142",
+      "issueId": "10141",
+      "createdAt": "2026-11-18T15:35:41.363Z",
+      "reused": false
+    },
+    {
+      "caseId": "N07",
+      "key": "KORCA-143",
+      "issueId": "10142",
+      "createdAt": "2026-11-18T15:35:48.024Z",
+      "reused": false
+    },
+    {
+      "caseId": "C07",
+      "key": "KORCA-144",
+      "issueId": "10143",
+      "createdAt": "2026-11-18T15:35:54.609Z",
+      "reused": false
+    },
+    {
+      "caseId": "A07",
+      "key": "KORCA-145",
+      "issueId": "10144",
+      "createdAt": "2026-11-18T15:36:01.236Z",
+      "reused": false
+    },
+    {
+      "caseId": "X07",
+      "key": "KORCA-146",
+      "issueId": "10145",
+      "createdAt": "2026-11-18T15:36:08.036Z",
+      "reused": false
+    },
+    {
+      "caseId": "X08",
+      "key": "KORCA-147",
+      "issueId": "10146",
+      "createdAt": "2026-11-18T15:36:14.539Z",
+      "reused": false
+    },
+    {
+      "caseId": "A08",
+      "key": "KORCA-148",
+      "issueId": "10147",
+      "createdAt": "2026-11-18T15:36:21.153Z",
+      "reused": false
+    },
+    {
+      "caseId": "C08",
+      "key": "KORCA-149",
+      "issueId": "10148",
+      "createdAt": "2026-11-18T15:36:27.590Z",
+      "reused": false
+    },
+    {
+      "caseId": "N08",
+      "key": "KORCA-150",
+      "issueId": "10149",
+      "createdAt": "2026-11-18T15:36:34.155Z",
+      "reused": false
+    },
+    {
+      "caseId": "A09",
+      "key": "KORCA-151",
+      "issueId": "10150",
+      "createdAt": "2026-11-18T15:36:40.330Z",
+      "reused": false
+    },
+    {
+      "caseId": "N09",
+      "key": "KORCA-152",
+      "issueId": "10151",
+      "createdAt": "2026-11-18T15:36:46.910Z",
+      "reused": false
+    },
+    {
+      "caseId": "X09",
+      "key": "KORCA-153",
+      "issueId": "10152",
+      "createdAt": "2026-11-18T15:36:53.583Z",
+      "reused": false
+    },
+    {
+      "caseId": "C09",
+      "key": "KORCA-154",
+      "issueId": "10153",
+      "createdAt": "2026-11-18T15:37:00.142Z",
+      "reused": false
+    },
+    {
+      "caseId": "C10",
+      "key": "KORCA-155",
+      "issueId": "10154",
+      "createdAt": "2026-11-18T15:37:06.753Z",
+      "reused": false
+    },
+    {
+      "caseId": "X10",
+      "key": "KORCA-156",
+      "issueId": "10155",
+      "createdAt": "2026-11-18T15:37:13.120Z",
+      "reused": false
+    },
+    {
+      "caseId": "N10",
+      "key": "KORCA-157",
+      "issueId": "10156",
+      "createdAt": "2026-11-18T15:37:19.382Z",
+      "reused": false
+    },
+    {
+      "caseId": "A10",
+      "key": "KORCA-158",
+      "issueId": "10157",
+      "createdAt": "2026-11-18T15:37:25.979Z",
+      "reused": false
+    }
+  ],
+  "graph": {
+    "baseline": {
+      "A": 4,
+      "B": 8,
+      "C": 10,
+      "D": 8,
+      "E": 8
+    },
+    "observations": [
+      {
+        "at": "2026-11-18T15:32:51.180Z",
+        "slots": {
+          "A": {
+            "total": 10,
+            "benchmarkCount": 6,
+            "expectedBenchmarkCount": 6,
+            "minimumTotal": 10
+          },
+          "B": {
+            "total": 14,
+            "benchmarkCount": 6,
+            "expectedBenchmarkCount": 6,
+            "minimumTotal": 14
+          },
+          "C": {
+            "total": 16,
+            "benchmarkCount": 6,
+            "expectedBenchmarkCount": 6,
+            "minimumTotal": 16
+          },
+          "D": {
+            "total": 14,
+            "benchmarkCount": 6,
+            "expectedBenchmarkCount": 6,
+            "minimumTotal": 14
+          },
+          "E": {
+            "total": 14,
+            "benchmarkCount": 6,
+            "expectedBenchmarkCount": 6,
+            "minimumTotal": 14
+          }
+        }
+      }
+    ],
+    "status": "ready",
+    "startedAt": "2026-11-18T15:29:57.437Z",
+    "benchmarkCountMethod": "Exact seeded PR URLs and Jira-key titles matched against hydrated author-scoped graph records; text-filtered only-counts is not exact",
+    "visiblePrs": {
+      "A": [
+        {
+          "key": "KORCA-89",
+          "pr": 63
+        },
+        {
+          "key": "KORCA-90",
+          "pr": 53
+        },
+        {
+          "key": "KORCA-91",
+          "pr": 37
+        },
+        {
+          "key": "KORCA-104",
+          "pr": 48
+        },
+        {
+          "key": "KORCA-105",
+          "pr": 42
+        },
+        {
+          "key": "KORCA-106",
+          "pr": 56
+        }
+      ],
+      "B": [
+        {
+          "key": "KORCA-92",
+          "pr": 65
+        },
+        {
+          "key": "KORCA-93",
+          "pr": 39
+        },
+        {
+          "key": "KORCA-94",
+          "pr": 47
+        },
+        {
+          "key": "KORCA-107",
+          "pr": 60
+        },
+        {
+          "key": "KORCA-108",
+          "pr": 36
+        },
+        {
+          "key": "KORCA-109",
+          "pr": 50
+        }
+      ],
+      "C": [
+        {
+          "key": "KORCA-95",
+          "pr": 41
+        },
+        {
+          "key": "KORCA-96",
+          "pr": 49
+        },
+        {
+          "key": "KORCA-97",
+          "pr": 57
+        },
+        {
+          "key": "KORCA-110",
+          "pr": 44
+        },
+        {
+          "key": "KORCA-111",
+          "pr": 64
+        },
+        {
+          "key": "KORCA-112",
+          "pr": 52
+        }
+      ],
+      "D": [
+        {
+          "key": "KORCA-98",
+          "pr": 51
+        },
+        {
+          "key": "KORCA-99",
+          "pr": 45
+        },
+        {
+          "key": "KORCA-100",
+          "pr": 59
+        },
+        {
+          "key": "KORCA-113",
+          "pr": 38
+        },
+        {
+          "key": "KORCA-114",
+          "pr": 54
+        },
+        {
+          "key": "KORCA-115",
+          "pr": 62
+        }
+      ],
+      "E": [
+        {
+          "key": "KORCA-101",
+          "pr": 55
+        },
+        {
+          "key": "KORCA-102",
+          "pr": 61
+        },
+        {
+          "key": "KORCA-103",
+          "pr": 43
+        },
+        {
+          "key": "KORCA-116",
+          "pr": 46
+        },
+        {
+          "key": "KORCA-117",
+          "pr": 58
+        },
+        {
+          "key": "KORCA-118",
+          "pr": 40
+        }
+      ]
+    },
+    "finishedAt": "2026-11-18T15:33:07.815Z"
+  },
+  "status": "complete",
+  "updatedAt": "2026-11-18T15:37:25.979Z",
+  "error": "TWG count query is incomplete for slot A",
+  "finishedAt": "2026-11-18T15:37:25.979Z"
+}

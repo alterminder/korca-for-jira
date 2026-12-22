@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "dataset_id": "korca-confluence-docs-v1",
+  "synthetic": true,
+  "purpose": "Synthetic Confluence SOPs and runbooks authored by the persona accounts as expertise evidence for Korca. Authors follow each topic's real fixer slot from fixtures.json, contrast-fixtures.json and benchmark-v1.json, with deliberate noise-author, cross-topic and superseded pages. All content is fictional demo data.",
+  "space": { "key": "KORCADOCS", "name": "Korca Engineering Docs", "adminSlot": "D" },
+  "labels": ["korca-synthetic-seed", "korca-sop"],
+  "footer": "<p><em>Synthetic Korca demo content</em></p>",
+  "pages": [
+    {
+      "id": "CF01",
+      "title": "Runbook: Redis reconnect storms after deploy",
+      "kind": "runbook",
+      "topics": ["redis"],
+      "authorSlot": "A",
+      "contributorSlot": "B",
+      "contributorNote": "Platform backup review: confirmed the retry-cap table matches the current client defaults, and added the rollback check for stale client configuration after a failed deploy.",
+      "body": "<p>This runbook covers reconnect storms in the Redis client tier immediately after a rolling deployment. Platform owns the client; the Platform primary investigates and the Platform backup reviews any change to retry behaviour.</p><h2>When to use</h2><p>Use this when connection churn spikes within ten minutes of a deploy, request latency climbs, and the Redis server itself reports healthy. Typical triggers are a changed timeout budget or a client configuration that survived a rollback.</p><h2>Steps</h2><ol><li>Confirm the storm is client-side: compare server connection counts with the client pool metrics for the same window.</li><li>Check the deployed retry budget against the request deadline; total retry time must stay under the caller timeout.</li><li>Inspect the client configuration hash on every pod; a rollback can leave stale settings on a subset of replicas.</li><li>Cap exponential backoff at the documented maximum and enable jitter before re-enabling traffic.</li><li>Drain and restart the worst offending pods one at a time, watching pool saturation between restarts.</li><li>Verify recovery with a synthetic burst load test before closing the incident.</li><li>Record the diagnosis and the chosen fix in the incident issue so ownership evidence stays accurate.</li></ol><h2>Escalation</h2><p>If the storm persists after backoff changes, escalate to the Platform primary and review the timeout budget jointly with Backend, because payment callers share this client.</p>"
+    },
+    {
+      "id": "CF02",
+      "title": "SOP: Redis connection pool sizing for burst load",
+      "kind": "sop",
+      "topics": ["redis"],
+      "authorSlot": "B",
+      "contributorSlot": null,
+      "body": "<p>Standard procedure for sizing and reviewing the Redis connection pool before expected burst load, such as a campaign launch or a bulk import. The Platform backup maintains this procedure and performs the sizing review.</p><h2>Scope</h2><p>Applies to every service that uses the shared Redis client. Changes to pool limits require a review by the Platform primary before they reach production.</p><h2>Checklist</h2><ol><li>Collect peak concurrent request counts from the last four weeks and identify the highest burst window.</li><li>Compute required connections as peak concurrency multiplied by average hold time, then add a twenty percent headroom.</li><li>Compare the result with the configured pool maximum and with the server-side connection limit per client.</li><li>Verify the queue timeout is shorter than the request deadline so saturated pools fail fast instead of stacking.</li><li>Run the burst replay test in staging and record pool saturation, wait time, and error rate.</li><li>Attach the test result to the change request and note the reviewer.</li><li>Schedule a follow-up check one week after the burst event to confirm the sizing held.</li></ol><h2>Records</h2><p>Store sizing calculations and replay results with the change request. Routine restart alerts during warmup are expected and should be annotated, not suppressed.</p>"
+    },
+    {
+      "id": "CF03",
+      "title": "Runbook: Duplicate ledger entries from payment retries",
+      "kind": "runbook",
+      "topics": ["billing"],
+      "authorSlot": "C",
+      "contributorSlot": "E",
+      "contributorNote": "Contributor review: verified the callback mapping section against the tax provider contract and corrected the customer identifier field used when matching retried invoice callbacks.",
+      "body": "<p>This runbook handles duplicate ledger entries created when a payment is retried after a timeout. Backend owns the billing service; the Backend primary is the usual fixer, with a second contributor reviewing callback mapping.</p><h2>When to use</h2><p>Use it when reconciliation reports two ledger lines for one payment intent, or when an invoice callback arrives more than once and both deliveries post amounts.</p><h2>Steps</h2><ol><li>Identify the payment intent key and list every ledger line that references it, including reversed lines.</li><li>Check the idempotency store for the intent key; a missing entry means the first attempt committed after its timeout.</li><li>Confirm the retry used the same idempotency key; a regenerated key is the most common root cause.</li><li>Inspect invoice callback deliveries and verify each carries the original delivery identifier.</li><li>Match callbacks by the provider customer identifier, not by the internal account alias.</li><li>Reverse the duplicate line with a compensating entry; never delete ledger history.</li><li>Re-run reconciliation for the affected window and confirm totals match the provider report.</li><li>Record the diagnosis in the incident issue and link any code fix pull request.</li></ol><h2>Escalation</h2><p>If duplicates span multiple providers, involve the Backend primary and the contributor who owns session and callback mapping before touching shared code.</p>"
+    },
+    {
+      "id": "CF04",
+      "title": "SOP: Ledger reconciliation after partial refunds",
+      "kind": "sop",
+      "topics": ["billing"],
+      "authorSlot": "C",
+      "contributorSlot": null,
+      "body": "<p>Procedure for reconciling ledger totals after a partial refund, including the checks that must pass before finance closes the day. The Backend primary owns this procedure and the reconciliation job.</p><h2>Scope</h2><p>Applies to all partial refunds processed through the billing service. Full refunds follow the simpler reversal path and are out of scope here.</p><h2>Checklist</h2><ol><li>Confirm the refund event carries the original payment intent key and the refunded amount in minor units.</li><li>Verify the reconciliation job ran for the refund window; failed or skipped jobs must be re-run before sign-off.</li><li>Compare the sum of ledger lines for the intent against the provider settlement report for the same day.</li><li>Check that tax adjustments were posted proportionally; a full tax reversal on a partial refund is a defect.</li><li>Investigate any mismatch larger than one minor unit; rounding differences must be documented, not ignored.</li><li>Ensure a failed payment never skips the reconciliation job; the job queue must treat failures as retryable.</li><li>Record the reconciliation result and the operator in the daily finance log.</li></ol><h2>Records</h2><p>Keep the provider report and the job output together with the daily log. Reporters who observe a mismatch should file an issue; diagnosis and resolution belong to the Backend primary.</p>"
+    },
+    {
+      "id": "CF05",
+      "title": "Runbook: Stale issue-panel recommendations after refresh",
+      "kind": "runbook",
+      "topics": ["issue-panel"],
+      "authorSlot": "D",
+      "contributorSlot": "E",
+      "contributorNote": "Contributor review: checked the resolver-failure path and confirmed the panel now keeps the previous evidence visible with an error banner instead of hiding it.",
+      "body": "<p>This runbook covers the issue panel showing stale recommendations after a refresh, including the case where the resolver fails and the panel hides evidence. Experience owns the panel; the Experience primary is the usual fixer.</p><h2>When to use</h2><p>Use it when a user refreshes an issue and the panel keeps yesterday's recommendation, shows the wrong loading state, or renders an empty evidence list after a resolver error.</p><h2>Steps</h2><ol><li>Reproduce with a forced refresh on an issue that has recent activity; note the recommendation timestamp shown.</li><li>Check the resolver response cache key; it must include the issue version, not only the issue key.</li><li>Verify the loading state machine: a failed refresh must leave the spinner and move to an error state.</li><li>Confirm the resolver failure path keeps prior evidence visible with an error banner rather than clearing it.</li><li>Inspect the frontend session token refresh; a lost session can silently serve cached anonymous responses.</li><li>Clear the affected cache entries and confirm the panel fetches a fresh recommendation.</li><li>Record the diagnosis in the issue and link the fix pull request for ownership evidence.</li></ol><h2>Escalation</h2><p>If the stale data comes from the backend resolver rather than the panel cache, hand over to Backend with the request identifiers attached.</p>"
+    },
+    {
+      "id": "CF06",
+      "title": "SOP: Accessible labels for issue-panel actions",
+      "kind": "sop",
+      "topics": ["accessibility"],
+      "authorSlot": "D",
+      "contributorSlot": null,
+      "body": "<p>Procedure for adding and reviewing accessible labels on issue-panel actions such as assignment, recommendation accept, and evidence expand. The Experience primary owns accessibility for the panel and runs this review before release.</p><h2>Scope</h2><p>Every interactive control in the issue panel, including icon-only buttons and controls added by resolvers. Keyboard and screen-reader behaviour are both in scope.</p><h2>Checklist</h2><ol><li>Inventory every action control and confirm each has a programmatic name, not only a tooltip.</li><li>For icon-only buttons, require an aria-label that describes the action, for example Assign issue.</li><li>Verify focus order follows the visual order and that no control traps keyboard focus.</li><li>Check that state changes, such as a recommendation being accepted, are announced politely.</li><li>Run the automated accessibility scan and resolve every violation before manual review.</li><li>Test with a screen reader through the full accept-and-assign flow on a real issue.</li><li>Record the review result and the reviewer in the release checklist.</li></ol><h2>Records</h2><p>Attach scan output and screen-reader notes to the release checklist. New controls without a label review must not ship; file an accessibility issue instead of shipping silently.</p>"
+    },
+    {
+    "id": "CF07",
+      "title": "Runbook: Session renewal drops request identity",
+      "kind": "runbook",
+      "topics": ["authentication"],
+      "authorSlot": "E",
+      "contributorSlot": null,
+      "body": "<p>This runbook covers session renewal losing the backend request identity, which surfaces as anonymous writes or lost selections after a token refresh. The contributor who owns authentication work is the usual fixer, across both Backend and Experience surfaces.</p><h2>When to use</h2><p>Use it when actions immediately after a session refresh are attributed to an anonymous principal, or when the frontend loses the selected issue after renewing its token.</p><h2>Steps</h2><ol><li>Correlate the failing request with the token renewal event using the session identifier.</li><li>Check that the renewal flow copies the request identity claim into the new token; a dropped claim is the common cause.</li><li>Verify the backend reads identity from the validated token, not from a cached header.</li><li>On the frontend, confirm the selected issue is stored outside the session-scoped cache so renewal cannot clear it.</li><li>Replay the renewal in staging with a test account and confirm identity survives three consecutive renewals.</li><li>Check downstream callbacks, including tax and invoice callbacks, still map to the correct customer identifier.</li><li>Record the diagnosis and link the fix pull request in the incident issue.</li></ol><h2>Escalation</h2><p>If identity loss affects payment callbacks, involve the Backend primary before changing shared token code, because billing reconciliation depends on stable identity.</p>"
+    },
+    {
+      "id": "CF08",
+      "title": "Runbook: Readiness probe flaps during cache warmup",
+      "kind": "runbook",
+      "topics": ["runtime"],
+      "authorSlot": "B",
+      "contributorSlot": null,
+      "body": "<p>This runbook handles Kubernetes readiness probe flapping while the cache warms up after a restart or deploy. The Platform backup investigates readiness and warmup behaviour; the Platform primary reviews interactions with the Redis client.</p><h2>When to use</h2><p>Use it when pods cycle between ready and not-ready during warmup, endpoints churn, and callers see intermittent errors although the process is healthy.</p><h2>Steps</h2><ol><li>Confirm the flap window matches the warmup duration by comparing probe events with warmup progress logs.</li><li>Check the readiness endpoint: it must report ready only after warmup completes, not on a timer.</li><li>Verify the probe timeout exceeds the worst-case warmup check latency under load.</li><li>Review the warmup batch size; oversized batches starve the probe handler and cause false failures.</li><li>Confirm routine restart alerts are annotated as expected during warmup rather than paging on-call.</li><li>Test with a staged restart of one pod and watch endpoint stability before rolling further.</li><li>Record the diagnosis in the issue; warmup defects may be fixed without a pull request when only configuration changes.</li></ol><h2>Escalation</h2><p>If warmup repeatedly fails against Redis itself, move to the Redis reconnect runbook and involve the Platform primary.</p>"
+    },
+    {
+      "id": "CF09",
+      "title": "Runbook: Search indexer drops documents after schema migration",
+      "kind": "runbook",
+      "topics": ["search-indexer"],
+      "authorSlot": "B",
+      "contributorSlot": "E",
+      "contributorNote": "Contributor review: walked the bulk-import backlog path and confirmed the reindex checkpoint now resumes from the last committed offset instead of restarting the tenant.",
+      "body": "<p>This runbook covers the search indexer dropping documents after a schema migration, and the related backlog growth during bulk imports. Although triage often assigns these issues elsewhere, the Platform backup is the persona who actually diagnoses and fixes indexer defects.</p><h2>When to use</h2><p>Use it when search results miss recently updated documents after a migration, or when the reindex job times out on large tenants.</p><h2>Steps</h2><ol><li>Compare document counts between the source store and the index for the migrated schema version.</li><li>Check the migration mapping for fields renamed or retyped; unmapped fields are silently skipped.</li><li>Inspect the indexer dead-letter queue for documents rejected by the new schema validation.</li><li>Replay rejected documents after correcting the mapping, in small batches with checkpointing.</li><li>For large tenants, raise the reindex job timeout and verify the checkpoint resumes from the last committed offset.</li><li>Watch backlog depth during bulk import; throttle ingestion if the indexer falls behind by more than ten minutes.</li><li>Record counts before and after the repair in the incident issue and link the fix pull request.</li></ol><h2>Escalation</h2><p>If document loss spans multiple schema versions, stop replaying and involve the Platform backup before further migrations run.</p>"
+    },
+    {
+      "id": "CF10",
+      "title": "SOP: Webhook signature key rotation",
+      "kind": "sop",
+      "topics": ["webhook-signature"],
+      "authorSlot": "C",
+      "contributorSlot": null,
+      "body": "<p>Procedure for rotating webhook signing keys without rejecting valid deliveries. The Backend primary owns signature validation and performs rotations; historically these issues are assigned to Platform triage but fixed here.</p><h2>Scope</h2><p>All outbound webhook endpoints that verify HMAC signatures, including retried deliveries and providers with clock drift.</p><h2>Checklist</h2><ol><li>Generate the new key and publish it to the verification keyset with an overlap window of at least forty-eight hours.</li><li>Confirm validators accept both old and new keys during the overlap; a single-key validator will reject in-flight deliveries.</li><li>Check that retried deliveries carry the signature header; retries built from stored payloads sometimes omit it.</li><li>Verify the timestamp tolerance covers provider clock skew; five minutes is the documented default.</li><li>Switch signing to the new key and monitor rejection rates for one full delivery cycle.</li><li>Remove the old key only after rejection rates return to baseline and no retry still references it.</li><li>Record the rotation window, the operator, and the reviewer in the security log.</li></ol><h2>Records</h2><p>Keep keyset versions and rejection-rate screenshots with the security log. Never log key material; record key identifiers only.</p>"
+    },
+    {
+      "id": "CF11",
+      "title": "Runbook: CSV export truncates unicode customer names",
+      "kind": "runbook",
+      "topics": ["csv-export"],
+      "authorSlot": "E",
+      "contributorSlot": null,
+      "body": "<p>This runbook covers CSV exports that truncate or corrupt unicode customer names, especially in large reports. The contributor who owns export defects is the usual fixer, even when triage assigns the issue to the Experience lead.</p><h2>When to use</h2><p>Use it when exported names lose characters, show replacement glyphs, or differ from the UI, and when large date-range exports time out mid-file.</p><h2>Steps</h2><ol><li>Reproduce with a customer record containing combining characters and non-Latin scripts.</li><li>Check the export writer encoding; it must emit UTF-8 with a byte-order mark for spreadsheet compatibility.</li><li>Verify field truncation limits count characters, not bytes; byte limits split multi-byte sequences.</li><li>Inspect the streaming path for large reports; a buffered write that flushes mid-character corrupts names.</li><li>For timeouts, confirm the export job paginates by date window and resumes from a checkpoint.</li><li>Compare column order with the UI configuration; exports must use the same ordering source.</li><li>Re-run the failing report and diff against the UI values for the sampled customers.</li><li>Record the diagnosis and link the fix pull request in the incident issue.</li></ol><h2>Escalation</h2><p>If corruption appears only for one provider's data, capture the raw payload and involve the Backend primary before changing shared export code.</p>"
+    },
+    {
+      "id": "CF12",
+      "title": "SOP: DNS zone publication pre-flight checks",
+      "kind": "sop",
+      "topics": ["dns-zone"],
+      "authorSlot": "A",
+      "contributorSlot": "C",
+      "contributorNote": "Contributor review: added the telemetry dimension check so health measurements keep their record-type labels after zone changes, and confirmed the serial bump rule.",
+      "body": "<p>Standard procedure for pre-flight checks before publishing a DNS zone change. The Platform primary owns the zone publisher and runs these checks; a Backend contributor reviews instrumentation impact.</p><h2>Scope</h2><p>Every zone publication, including wildcard records, glue records, delegations, and CAA policy changes.</p><h2>Checklist</h2><ol><li>Diff the candidate zone against the live zone and list every changed record with its type.</li><li>Verify wildcard expansions do not shadow explicit records; TXT and MX records are the usual casualties.</li><li>Confirm the serial number increases monotonically; secondaries reject stale serials silently.</li><li>Check IPv6 glue records against the registrar constraints before publication.</li><li>For delegations, confirm parent records remain intact; removing a child must not drop parent MX records.</li><li>Verify deleted CAA policies are removed from every authoritative server, not only the primary.</li><li>Confirm health measurements keep record-type dimensions after the change so dashboards stay comparable.</li><li>Publish to one secondary first, compare answers, then roll to the rest.</li></ol><h2>Records</h2><p>Attach the zone diff and the secondary comparison to the change request, with the reviewer named.</p>"
+    },
+    {
+      "id": "CF13",
+      "title": "Runbook: Image transcoder orientation and memory spikes",
+      "kind": "runbook",
+      "topics": ["image-transcoder"],
+      "authorSlot": "B",
+      "contributorSlot": null,
+      "body": "<p>This runbook covers image transcoder defects around EXIF orientation, transparency loss, and memory spikes on malformed inputs. The Platform backup is the persona who fixes transcoder defects.</p><h2>When to use</h2><p>Use it when portrait thumbnails appear rotated twice, WebP previews lose transparency, CMYK photographs render with wrong colours, or a tiny photograph causes gigabyte-scale allocation.</p><h2>Steps</h2><ol><li>Reproduce with the offending asset and record its EXIF orientation tag and colour profile.</li><li>Check the orientation pipeline applies the EXIF transform exactly once; auto-rotate plus manual rotate doubles it.</li><li>Verify WebP previews keep the alpha channel; the preview preset must not force an opaque background.</li><li>For CMYK inputs, confirm the profile conversion targets sRGB before resizing.</li><li>Inspect dimension parsing for malformed headers; clamp declared dimensions and validate against actual pixel counts before allocating buffers.</li><li>Enforce the per-job memory ceiling and confirm the transcoder fails fast instead of swapping.</li><li>Re-run the asset set and compare hashes of corrected renditions against expected outputs.</li><li>Record the diagnosis and link the fix pull request in the incident issue.</li></ol><h2>Escalation</h2><p>If memory spikes correlate with telemetry sampling changes, review spans jointly with the Backend contributor who owns sampler configuration.</p>"
+    },
+    {
+      "id": "CF14",
+      "title": "SOP: Mail router alias loops and bounce routing",
+      "kind": "sop",
+      "topics": ["mail-router"],
+      "authorSlot": "C",
+      "contributorSlot": null,
+      "body": "<p>Procedure for reviewing mail router behaviour around alias expansion, plus tags, and bounce routing. The Backend primary owns the router and performs this review after any routing change.</p><h2>Scope</h2><p>All recipient resolution paths, including aliases, plus-tag addressing, forwarding, and delivery failure notifications.</p><h2>Checklist</h2><ol><li>Trace alias expansion with a depth limit; a loop must reject the recipient, not recurse until timeout.</li><li>Verify plus tags are preserved end to end; stripping the tag breaks per-folder routing rules.</li><li>Confirm delivery failures go to the envelope sender of the same message, never to another message's sender.</li><li>Check relay selection skips disabled relays, including for recipients in newly added domains.</li><li>For multipart forwarding, verify attachment boundaries are re-emitted intact after any header rewrite.</li><li>Review quota interactions: large attachments must stop dispatching when the sender's quota is exhausted.</li><li>Run the routing regression suite with loop, plus-tag, and bounce fixtures before release.</li><li>Record the review result and the reviewer in the change request.</li></ol><h2>Records</h2><p>Keep trace logs for loop and bounce fixtures with the change request. Routing changes without a regression run must not ship.</p>"
+    },
+    {
+      "id": "CF15",
+      "title": "Runbook: Package mirror checksum and sync integrity",
+      "kind": "runbook",
+      "topics": ["package-mirror"],
+      "authorSlot": "D",
+      "contributorSlot": null,
+      "body": "<p>This runbook covers package mirror integrity defects: stale checksums, lost tarball permissions, and premature release announcements. The Experience primary owns the mirror service and is the usual fixer for these defects.</p><h2>When to use</h2><p>Use it when clients report checksum mismatches after a version bump, synced tarballs lose executable permissions, or a release is advertised before dependency archives arrive.</p><h2>Steps</h2><ol><li>Identify the affected artifact version and compare the served checksum with the upstream manifest.</li><li>Check the checksum cache key; it must include the artifact version, not only the package name.</li><li>Verify synchronization preserves tarball mode bits; extraction defaults can drop executable permissions.</li><li>Inspect the release announcement gate; it must wait until every dependency archive is present and verified.</li><li>For interrupted fetches, confirm resume uses range requests and validates the partial archive before appending.</li><li>Check yanked-release handling: removing a yanked version must not remove supported versions that share storage blocks.</li><li>Re-sync the affected artifacts and verify checksums and permissions from a clean client cache.</li><li>Record the diagnosis and link the fix pull request in the incident issue.</li></ol><h2>Escalation</h2><p>If integrity failures span multiple mirrors, stop announcements and involve the Experience primary before further syncs run.</p>"
+    },
+    {
+      "id": "CF16",
+      "title": "SOP: Time scheduler recurrence change review",
+      "kind": "noise-author",
+      "topics": ["time-scheduler"],
+      "authorSlot": "D",
+      "contributorSlot": null,
+      "body": "<p>Process note written by the Experience lead describing how recurrence changes to the time scheduler are reviewed. This documents the review process only; the scheduler's defects are diagnosed and fixed by the contributor who owns scheduler work, not by the author of this page.</p><h2>Scope</h2><p>Any change to recurrence rules, timezone handling, or occurrence cancellation in the scheduler.</p><h2>Checklist</h2><ol><li>Require a written description of the rule change, including daylight-saving and leap-day behaviour.</li><li>Ask the scheduler owner to list affected recurrence patterns before approving the change.</li><li>Confirm monthly rules include the last occurrence and leap-day recurrences do not shift to March first.</li><li>Verify paused appointments stay put when a timezone is edited.</li><li>Check that cancelled occurrences are removed from the wake queue, not merely marked inactive.</li><li>Require the regression suite for weekly appointments across daylight-saving boundaries to pass.</li><li>Record the approval and the scheduler owner's sign-off in the change request.</li></ol><h2>Records</h2><p>This page is a process description maintained by the Experience lead. Technical diagnosis and fixes remain with the scheduler owner; link their issues and pull requests rather than duplicating their content here.</p>"
+    },
+    {
+      "id": "CF17",
+      "title": "SOP: Archive vault retention class audit",
+      "kind": "noise-author",
+      "topics": ["archive-vault"],
+      "authorSlot": "C",
+      "contributorSlot": null,
+      "body": "<p>Audit procedure written by the Backend lead for quarterly checks of archive vault retention classes. The author documents the audit process; vault defects themselves are fixed by the Platform primary, who owns retrieval and retention behaviour.</p><h2>Scope</h2><p>All sealed objects with retention classes or legal hold markers, including objects migrated to cold storage.</p><h2>Checklist</h2><ol><li>Export the retention class inventory and compare it with the policy register for the quarter.</li><li>Flag sealed objects whose class differs from the policy; do not change classes during the audit.</li><li>Verify legal hold markers survived cold storage migration for every flagged object.</li><li>Sample multipart restorations and confirm segments restore in a consistent order.</li><li>Check that older objects still decrypt with their original wrapping keys after key rotation.</li><li>Confirm cancelled restorations clean up temporary extraction directories.</li><li>File issues for every discrepancy and assign them to the vault owner for diagnosis.</li><li>Record the audit result and the auditor in the compliance log.</li></ol><h2>Records</h2><p>The audit log records observations only. Fixes, resolution comments, and pull requests belong to the vault owner; this page must not be read as evidence that the auditor fixes vault defects.</p>"
+    },
+    {
+      "id": "CF18",
+      "title": "Runbook: Map tiles elevation seam triage",
+      "kind": "noise-author",
+      "topics": ["map-tiles"],
+      "authorSlot": "D",
+      "contributorSlot": null,
+      "body": "<p>Triage guide written by the Experience lead for reports of visible seams in map tiles. It describes how to collect evidence and route the report; the Platform backup is the persona who actually diagnoses and fixes tile rendering defects.</p><h2>When to use</h2><p>Use it when users report seams where elevation rasters meet, reversed polygons near the date line, wrong detail levels near the poles, or street labels disappearing on rotation.</p><h2>Steps</h2><ol><li>Capture the viewport coordinates, zoom level, and rotation angle from the report.</li><li>Reproduce in a clean session and record whether the artifact persists across reloads.</li><li>Check whether the artifact appears on adjacent tiles too; a single-tile artifact suggests data, not rendering.</li><li>For date-line reports, note the longitude range and whether polygons cross the antimeridian.</li><li>For polar reports, record the latitude and the level of detail selected.</li><li>Attach screenshots and the reproduction steps to a new issue labelled for the tile owner.</li><li>Route the issue to the Platform backup for diagnosis; do not attempt rendering fixes from this guide.</li></ol><h2>Escalation</h2><p>If seams appear after a DNS or endpoint change, mention the recent change in the issue so the tile owner can check endpoint routing first.</p>"
+    },
+    {
+      "id": "CF19",
+      "title": "SOP: Telemetry sampler configuration review",
+      "kind": "noise-author",
+      "topics": ["telemetry-sampler"],
+      "authorSlot": "E",
+      "contributorSlot": null,
+      "body": "<p>Review checklist written by the transferred contributor for telemetry sampler configuration changes. The author maintains this checklist as part of onboarding documentation; sampler defects are diagnosed and fixed by the Backend primary.</p><h2>Scope</h2><p>Changes to sampling fractions, retention of health-check spans, exemplar handling, and shutdown behaviour.</p><h2>Checklist</h2><ol><li>Confirm the configured sampling fraction is applied once; double application halves effective weights.</li><li>Verify health-check spans are excluded from retention when the configuration says so.</li><li>Check that the root span of a retained trace is never discarded.</li><li>Ensure exemplars stay within their instrumentation scope; mixed scopes corrupt trace joins.</li><li>Review shutdown ordering so the final batch of trace decisions is flushed before exit.</li><li>Confirm histogram weights match the sampling fraction after the change.</li><li>Run the sampler regression suite and attach results to the change request.</li><li>Record the reviewer and the sampler owner's sign-off.</li></ol><h2>Records</h2><p>This checklist is documentation maintained across teams. Diagnosis, resolution comments, and code fixes remain with the Backend primary; link their work instead of attributing fixes to the checklist author.</p>"
+    },
+    {
+      "id": "CF20",
+      "title": "SOP: Feature gate rollout sign-off checklist",
+      "kind": "noise-author",
+      "topics": ["feature-gates"],
+      "authorSlot": "B",
+      "contributorSlot": null,
+      "body": "<p>Sign-off checklist written by the Platform backup for feature gate rollouts. Historically these issues land in Platform triage, but gate defects are fixed by the contributor who owns the gates service; this page documents the sign-off process only.</p><h2>Scope</h2><p>Every staged rollout, cohort assignment change, and exclusion segment update.</p><h2>Checklist</h2><ol><li>Confirm cohort assignment is deterministic across evaluation nodes for the same user attributes.</li><li>Verify missing numeric attributes are treated as absent, not coerced to zero.</li><li>Check explicit exclusion segments override percentage rollouts.</li><li>When a rollout is paused, confirm nodes use the paused percentage, not a cached older value.</li><li>Verify deleting a prerequisite disables dependent gates promptly instead of leaving them enabled.</li><li>Confirm prerelease artifacts stay hidden from users excluded by gate rules.</li><li>Run the gate evaluation regression suite across at least two nodes.</li><li>Record the sign-off and route any defect to the gates owner for diagnosis.</li></ol><h2>Records</h2><p>Keep sign-off records with the rollout request. This checklist does not transfer ownership: fixes and resolution evidence belong to the gates owner, not to the triage assignee or the checklist author.</p>"
+    },
+    {
+      "id": "CF21",
+      "title": "Runbook: Payment timeouts with Redis retry budgets",
+      "kind": "cross",
+      "topics": ["billing", "redis"],
+      "authorSlot": "C",
+      "contributorSlot": "B",
+      "contributorNote": "Cross-team review by the Platform backup: verified the Redis retry budget section against the client defaults and confirmed the combined budget stays under the payment request deadline.",
+      "body": "<p>Cross-team runbook for payment requests that time out during Redis retry bursts. This failure spans the billing API and the Redis client, so both the Backend primary and the Platform backup are plausible owners; the Backend primary wrote the API steps and the Platform backup reviews the retry budget.</p><h2>When to use</h2><p>Use it when payment latency spikes coincide with Redis connection churn, and neither service alone shows a defect in isolation.</p><h2>Steps</h2><ol><li>Correlate payment timeout timestamps with Redis retry burst windows using shared request identifiers.</li><li>Compute the combined budget: API handler time plus Redis retry time must stay under the payment request deadline.</li><li>Check the billing retry policy; payment retries must reuse the idempotency key to avoid duplicate ledger lines.</li><li>On the Redis side, cap backoff and enable jitter so bursts do not align across pods.</li><li>Verify the payment caller timeout is longer than the worst-case single Redis attempt, not the whole retry chain.</li><li>Apply the API-side fix and the client-side budget change as separate, linked pull requests.</li><li>Replay the burst scenario in staging and confirm payments complete within the deadline.</li><li>Record both diagnoses in the incident issue so cross-team ownership evidence stays visible.</li></ol><h2>Escalation</h2><p>Accept either the Backend primary or the Platform backup as the lead; the other reviews. Do not close until both sides have recorded their contribution.</p>"
+    },
+    {
+      "id": "CF22",
+      "title": "Runbook: DNS delegation changes and map tile endpoint failover",
+      "kind": "cross",
+      "topics": ["dns-zone", "map-tiles"],
+      "authorSlot": "A",
+      "contributorSlot": "B",
+      "contributorNote": "Cross-team review by the Platform backup: confirmed tile endpoint health checks follow the delegated records and that stale cached answers expire within the documented TTL.",
+      "body": "<p>Cross-team runbook for regional map tile traffic following the wrong endpoint after a DNS zone delegation change. The Platform primary owns the zone publisher and wrote this runbook; the Platform backup owns tile rendering and reviews endpoint behaviour.</p><h2>When to use</h2><p>Use it when tile requests in one region resolve to an endpoint that no longer serves the current tile set, immediately after a delegation or record change.</p><h2>Steps</h2><ol><li>Identify the delegated record set and compare published answers across all authoritative servers.</li><li>Confirm the delegation did not remove parent records that the tile endpoint relies on.</li><li>Check resolver caches in the affected region; stale answers must expire within the published TTL.</li><li>Verify tile endpoint health checks query the delegated names, not hardcoded addresses.</li><li>Confirm failover selects an endpoint that serves the current tile generation, not merely a reachable host.</li><li>Check that health measurements keep record-type dimensions so the failover is observable on dashboards.</li><li>Apply zone corrections and endpoint configuration as separate, linked changes.</li><li>Record both diagnoses in the incident issue with request identifiers from the affected region.</li></ol><h2>Escalation</h2><p>Either the Platform primary or the Platform backup may lead; the other reviews. Close only after both the zone and the endpoint sides are verified.</p>"
+    },
+    {
+      "id": "CF23",
+      "title": "SOP: Archive retention expiry driven by the time scheduler",
+      "kind": "cross",
+      "topics": ["time-scheduler", "archive-vault"],
+      "authorSlot": "E",
+      "contributorSlot": "A",
+      "contributorNote": "Cross-team review by the Platform primary: verified the vault applies expiry only after the scheduler's lock window closes, and that legal holds block expiry regardless of scheduler state.",
+      "body": "<p>Cross-team procedure for archive retention windows that expire before the legal hold review completes, caused by scheduler timing. The contributor who owns scheduler work wrote this procedure; the Platform primary owns the vault and reviews expiry enforcement.</p><h2>Scope</h2><p>Retention expiry jobs triggered by the time scheduler against sealed vault objects, including objects under legal hold.</p><h2>Checklist</h2><ol><li>Map each retention window to the scheduler rule that triggers its expiry job.</li><li>Confirm the scheduler does not fire expiry during daylight-saving transitions twice for the same window.</li><li>Verify the vault checks legal hold markers at expiry time, not only at sealing time.</li><li>Check the lock window: expiry must wait until the scheduler's lock closes, never race it.</li><li>Confirm cancelled scheduler occurrences cannot wake an expiry job after cancellation.</li><li>Test with a sealed object under legal hold and a window that ends during a timezone edit.</li><li>Record the test result and both owners' sign-off in the compliance log.</li></ol><h2>Escalation</h2><p>Either the scheduler owner or the vault owner may lead a defect investigation; the other reviews. Expiry defects that touch legal holds require both sign-offs before any fix ships.</p>"
+    },
+    {
+      "id": "CF24",
+      "title": "[Superseded] Redis ownership and escalation contacts",
+      "kind": "superseded",
+      "topics": ["redis"],
+      "authorSlot": "D",
+      "contributorSlot": null,
+      "supersededBy": "CF01",
+      "body": "<p>SUPERSEDED. This page is superseded by the newer page Runbook: Redis reconnect storms after deploy, which describes current Redis ownership and escalation. Do not use the contacts or ownership claims below for routing decisions.</p><h2>Historical note</h2><p>This note was written by the Experience lead during an earlier rotation and names the Experience team as the first contact for Redis client issues. That arrangement no longer reflects reality: Platform owns the Redis client, the Platform primary investigates reconnect and timeout defects, and the Platform backup reviews retry changes.</p><h2>Why it was superseded</h2><ol><li>Ownership moved to Platform when the shared client was extracted from the Experience codebase.</li><li>Routing incidents to Experience delayed fixes and produced conflicting ownership evidence.</li><li>The current runbook records the actual diagnosis and resolution history for reconnect storms.</li></ol><h2>What to do instead</h2><p>Read the current Redis reconnect runbook and follow its escalation path. This page is kept only so searches that surface it can detect the conflict and prefer the newer source. It asserts a fictional historical scenario for the Korca demo.</p>"
+    },
+    {
+      "id": "CF25",
+      "title": "[Superseded] CSV export encoding workaround",
+      "kind": "superseded",
+      "topics": ["csv-export"],
+      "authorSlot": "C",
+      "contributorSlot": null,
+      "supersededBy": "CF11",
+      "body": "<p>SUPERSEDED. This page is superseded by the newer page Runbook: CSV export truncates unicode customer names, which describes the current fix and procedure. The workaround below is obsolete and must not be applied.</p><h2>Historical note</h2><p>This workaround was written by the Backend lead before the export writer was corrected. It recommended transliterating customer names to ASCII before export and stripping combining characters, which avoided spreadsheet complaints but silently changed customer data.</p><h2>Why it was superseded</h2><ol><li>Transliteration altered legal names and broke reconciliation with provider records.</li><li>The root cause was byte-based truncation and a missing byte-order mark, both fixed in the export writer.</li><li>The current runbook verifies UTF-8 output and character-based limits instead of mutating names.</li></ol><h2>What to do instead</h2><p>Follow the current CSV export runbook. If a report still shows corrupted names, file an issue for the export owner rather than re-applying this workaround. This page is kept only so searches can detect the conflict and prefer the newer source. It asserts a fictional historical scenario for the Korca demo.</p>"
+    }
+  ]
+}

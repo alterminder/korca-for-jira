@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "id": "korca-track-record-v5-results",
+  "recordedAt": "2026-11-25T08:59:33.000Z",
+  "rankingVersion": "rank-v5",
+  "site": "https://korca.atlassian.net",
+  "project": "KORCA",
+  "synthetic": true,
+  "planFile": "seed/runs/track-record-plan-v5.json",
+  "planCommit": "d4e91201967efe924bd20ca86adf38b877bd4f39",
+  "planCommittedAt": "2026-11-25T09:52:51+01:00",
+  "honesty_note": "Every fixer slot was fixed and committed in seed/runs/track-record-plan-v5.json (commit d4e9120, 2026-11-25T08:52:51Z) BEFORE any issue was created (creation started 2026-11-25T08:53:00Z) and BEFORE any Korca analysis ran, taken only from the seeded fixtures / benchmark ground truth. The Done transition of each issue was performed by that designated persona via seed/track-record.mjs using the persona's own token. Outcome ranks below were read AFTER resolution from KORCA_OUTCOME logs and verified against the Expertise map Suggestion accuracy card.",
+  "run_records": [
+    "seed/runs/track-record-run-2026-11-25T08-53-35-188Z.json",
+    "seed/runs/track-record-run-2026-11-25T08-58-59-057Z.json"
+  ],
+  "analysis": {
+    "mode": "auto-analyse (site setting already on; nothing changed)",
+    "rankingVersionVerified": "rank-v5",
+    "issues_analysed": 10,
+    "issues_not_analysed": 0,
+    "manual_analyse_button_used": false,
+    "note": "All 10 issues auto-analysed cleanly under rank-v5 (verified via KORCA_RANK and KORCA_EXPLAIN boundTo.rankingVersion='rank-v5' in Forge development logs before resolution). 9/10 had PR context ok (1/10 unavailable: KORCA-191); 8/10 used TWG doc authorship and 2/10 used the version-history fallback."
+  },
+  "resolution": {
+    "transition_gap_ms": 30000,
+    "done_actor": "the designated fixer persona for every issue (comment + Done transition as that persona)",
+    "triage_agent_suggestions_accepted": 0
+  },
+  "issues": [
+    {
+      "id": "TR11",
+      "key": "KORCA-182",
+      "topic": "image-transcoder",
+      "fixerSlot": "B",
+      "reporterSlot": "C",
+      "snapshotRankingVersion": "rank-v5",
+      "rankingStatus": "recommend",
+      "evidenceCount": 4,
+      "resolverRank": 1,
+      "matchTop1": true,
+      "matchTop3": true
+    },
+    {
+      "id": "TR12",
+      "key": "KORCA-183",
+      "topic": "mail-router",
+      "fixerSlot": "C",
+      "reporterSlot": "D",
+      "snapshotRankingVersion": "rank-v5",
+      "rankingStatus": "recommend",
+      "evidenceCount": 9,
+      "resolverRank": 1,
+      "matchTop1": true,
+      "matchTop3": true
+    },
+    {
+      "id": "TR13",
+      "key": "KORCA-184",
+      "topic": "archive-vault",
+      "fixerSlot": "A",
+      "reporterSlot": "B",
+      "snapshotRankingVersion": "rank-v5",
+      "rankingStatus": "recommend",
+      "evidenceCount": 13,
+      "resolverRank": 1,
+      "matchTop1": true,
+      "matchTop3": true
+    },
+    {
+      "id": "TR14",
+      "key": "KORCA-185",
+      "topic": "map-tiles",
+      "fixerSlot": "B",
+      "reporterSlot": "C",
+      "snapshotRankingVersion": "rank-v5",
+      "rankingStatus": "recommend",
+      "evidenceCount": 5,
+      "resolverRank": 1,
+      "matchTop1": true,
+      "matchTop3": true
+    },
+    {
+      "id": "TR15",
+      "key": "KORCA-186",
+      "topic": "telemetry-sampler",
+      "fixerSlot": "C",
+      "reporterSlot": "D",
+      "snapshotRankingVersion": "rank-v5",
+      "rankingStatus": "recommend",
+      "evidenceCount": 18,
+      "resolverRank": 1,
+      "matchTop1": true,
+      "matchTop3": true
+    },
+    {
+      "id": "TR16",
+      "key": "KORCA-187",
+      "topic": "quota-meter",
+      "fixerSlot": "D",
+      "reporterSlot": "E",
+      "snapshotRankingVersion": "rank-v5",
+      "rankingStatus": "recommend",
+      "evidenceCount": 4,
+      "resolverRank": 1,
+      "matchTop1": true,
+      "matchTop3": true
+    },
+    {
+      "id": "TR17",
+      "key": "KORCA-188",
+      "topic": "feature-gates",
+      "fixerSlot": "E",
+      "reporterSlot": "A",
+      "snapshotRankingVersion": "rank-v5",
+      "rankingStatus": "recommend",
+      "evidenceCount": 11,
+      "resolverRank": 1,
+      "matchTop1": true,
+      "matchTop3": true
+    },
+    {
+      "id": "TR18",
+      "key": "KORCA-189",
+      "topic": "csv-export",
+      "fixerSlot": "E",
+      "reporterSlot": "A",
+      "snapshotRankingVersion": "rank-v5",
+      "rankingStatus": "recommend",
+      "evidenceCount": 4,
+      "resolverRank": 1,
+      "matchTop1": true,
+      "matchTop3": true
+    },
+    {
+      "id": "TR19",
+      "key": "KORCA-190",
+      "topic": "redis",
+      "fixerSlot": "A",
+      "reporterSlot": "B",
+      "snapshotRankingVersion": "rank-v5",
+      "rankingStatus": "recommend",
+      "evidenceCount": 13,
+      "resolverRank": 1,
+      "matchTop1": true,
+      "matchTop3": true
+    },
+    {
+      "id": "TR20",
+      "key": "KORCA-191",
+      "topic": "issue-panel",
+      "fixerSlot": "D",
+      "reporterSlot": "E",
+      "snapshotRankingVersion": "rank-v5",
+      "rankingStatus": "recommend",
+      "evidenceCount": 13,
+      "resolverRank": 1,
+      "matchTop1": true,
+      "matchTop3": true
+    }
+  ],
+  "track_record": {
+    "rank_v5_only": {
+      "top1_matched": 10,
+      "top3_matched": 10,
+      "resolved_total": 10,
+      "summary": "top-1: 10 of 10 (100%) · top-3: 10 of 10 (100%)"
+    },
+    "before_all_versions": {
+      "top1_matched": 11,
+      "top3_matched": 12,
+      "resolved_total": 13,
+      "card": "85% — #1 suggestion resolved 11 of 13 issues · top 3: 12 of 13"
+    },
+    "after_all_versions": {
+      "top1_matched": 21,
+      "top3_matched": 22,
+      "resolved_total": 23,
+      "card": "91% — #1 suggestion resolved 21 of 23 issues · top 3: 22 of 23"
+    },
+    "delta": "10 new rank-v5 resolved issues (KORCA-182..191), all top-1 matches (10 of 10); arithmetic matches the live Expertise map card (11+10=21, 12+10=22, 13+10=23).",
+    "viewer_note": "Combined counts are read from the operator-viewer Suggestion accuracy card on the Expertise map; only viewer-visible resolved issues count."
+  },
+  "caveats": [
+    "Operator-controlled persona accounts on a disposable developer site; synthetic scenarios, not production expertise (ADR-021).",
+    "All ten topics have clear seeded fixer history (including 6 contrast topics where historical assignee and/or noise-author runbooks point elsewhere), so 10/10 tests mechanism consistency on constructed data rather than general production accuracy.",
+    "Single run of 10 issues."
+  ]
+}

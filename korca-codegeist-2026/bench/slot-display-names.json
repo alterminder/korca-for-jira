@@ -1,0 +1,22 @@
+{
+  "A": {
+    "displayName": "Daisy J",
+    "accountIdPrefix": "557058:d"
+  },
+  "B": {
+    "displayName": "Alice",
+    "accountIdPrefix": "712020:5"
+  },
+  "C": {
+    "displayName": "Greg",
+    "accountIdPrefix": "712020:4"
+  },
+  "D": {
+    "displayName": "Devon Jefferson",
+    "accountIdPrefix": "712020:a"
+  },
+  "E": {
+    "displayName": "Bob",
+    "accountIdPrefix": "712020:2"
+  }
+}

@@ -1,0 +1,304 @@
+{
+  "at": "2026-11-18T15:44:58.803Z",
+  "benchmarkPath": "korca-codegeist-2026/bench/benchmark-v1.json",
+  "resultsPath": "korca-codegeist-2026/bench/results-korca.json",
+  "benchmarkSha256": "d1783bcf75054f1917dbfc0b79ba5101a18756e8ffd775cf1aa420e7b73cf913",
+  "preregisteredAt": "2026-11-18T15:19:12.651Z",
+  "historyKeys": [
+    "KORCA-89",
+    "KORCA-90",
+    "KORCA-91",
+    "KORCA-92",
+    "KORCA-93",
+    "KORCA-94",
+    "KORCA-95",
+    "KORCA-96",
+    "KORCA-97",
+    "KORCA-98",
+    "KORCA-99",
+    "KORCA-100",
+    "KORCA-101",
+    "KORCA-102",
+    "KORCA-103",
+    "KORCA-104",
+    "KORCA-105",
+    "KORCA-106",
+    "KORCA-107",
+    "KORCA-108",
+    "KORCA-109",
+    "KORCA-110",
+    "KORCA-111",
+    "KORCA-112",
+    "KORCA-113",
+    "KORCA-114",
+    "KORCA-115",
+    "KORCA-116",
+    "KORCA-117",
+    "KORCA-118"
+  ],
+  "pullRequests": [
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65
+  ],
+  "evaluationKeys": [
+    {
+      "caseId": "A01",
+      "key": "KORCA-119"
+    },
+    {
+      "caseId": "C01",
+      "key": "KORCA-120"
+    },
+    {
+      "caseId": "N01",
+      "key": "KORCA-121"
+    },
+    {
+      "caseId": "X01",
+      "key": "KORCA-122"
+    },
+    {
+      "caseId": "C02",
+      "key": "KORCA-123"
+    },
+    {
+      "caseId": "X02",
+      "key": "KORCA-124"
+    },
+    {
+      "caseId": "A02",
+      "key": "KORCA-125"
+    },
+    {
+      "caseId": "N02",
+      "key": "KORCA-126"
+    },
+    {
+      "caseId": "N03",
+      "key": "KORCA-127"
+    },
+    {
+      "caseId": "A03",
+      "key": "KORCA-128"
+    },
+    {
+      "caseId": "X03",
+      "key": "KORCA-129"
+    },
+    {
+      "caseId": "C03",
+      "key": "KORCA-130"
+    },
+    {
+      "caseId": "X04",
+      "key": "KORCA-131"
+    },
+    {
+      "caseId": "N04",
+      "key": "KORCA-132"
+    },
+    {
+      "caseId": "C04",
+      "key": "KORCA-133"
+    },
+    {
+      "caseId": "A04",
+      "key": "KORCA-134"
+    },
+    {
+      "caseId": "A05",
+      "key": "KORCA-135"
+    },
+    {
+      "caseId": "X05",
+      "key": "KORCA-136"
+    },
+    {
+      "caseId": "N05",
+      "key": "KORCA-137"
+    },
+    {
+      "caseId": "C05",
+      "key": "KORCA-138"
+    },
+    {
+      "caseId": "C06",
+      "key": "KORCA-139"
+    },
+    {
+      "caseId": "A06",
+      "key": "KORCA-140"
+    },
+    {
+      "caseId": "X06",
+      "key": "KORCA-141"
+    },
+    {
+      "caseId": "N06",
+      "key": "KORCA-142"
+    },
+    {
+      "caseId": "N07",
+      "key": "KORCA-143"
+    },
+    {
+      "caseId": "C07",
+      "key": "KORCA-144"
+    },
+    {
+      "caseId": "A07",
+      "key": "KORCA-145"
+    },
+    {
+      "caseId": "X07",
+      "key": "KORCA-146"
+    },
+    {
+      "caseId": "X08",
+      "key": "KORCA-147"
+    },
+    {
+      "caseId": "A08",
+      "key": "KORCA-148"
+    },
+    {
+      "caseId": "C08",
+      "key": "KORCA-149"
+    },
+    {
+      "caseId": "N08",
+      "key": "KORCA-150"
+    },
+    {
+      "caseId": "A09",
+      "key": "KORCA-151"
+    },
+    {
+      "caseId": "N09",
+      "key": "KORCA-152"
+    },
+    {
+      "caseId": "X09",
+      "key": "KORCA-153"
+    },
+    {
+      "caseId": "C09",
+      "key": "KORCA-154"
+    },
+    {
+      "caseId": "C10",
+      "key": "KORCA-155"
+    },
+    {
+      "caseId": "X10",
+      "key": "KORCA-156"
+    },
+    {
+      "caseId": "N10",
+      "key": "KORCA-157"
+    },
+    {
+      "caseId": "A10",
+      "key": "KORCA-158"
+    }
+  ],
+  "allHistoryActorsVerified": true,
+  "graphReadyAt": "2026-11-18T15:33:07.815Z",
+  "graphWaitSeconds": 190.378,
+  "evalSpacingSeconds": {
+    "minimum": 6.175,
+    "maximum": 6.838
+  },
+  "accuracy": {
+    "groups": {
+      "aligned": {
+        "correct": 8,
+        "total": 10
+      },
+      "contrast": {
+        "correct": 10,
+        "total": 10
+      },
+      "abstain": {
+        "correct": 10,
+        "total": 10
+      },
+      "cross": {
+        "correct": 10,
+        "total": 10
+      }
+    },
+    "overall": {
+      "correct": 38,
+      "total": 40
+    },
+    "missingOrFailed": [],
+    "missingExplanations": [],
+    "unavailableExplanations": []
+  },
+  "independentlyCheckedCorrect": 38,
+  "rankRecords": 40,
+  "explanationRecords": 40,
+  "incorrect": [
+    {
+      "caseId": "A03",
+      "key": "KORCA-128",
+      "expected": "B",
+      "observed": "abstain"
+    },
+    {
+      "caseId": "A05",
+      "key": "KORCA-135",
+      "expected": "C",
+      "observed": "abstain"
+    }
+  ],
+  "seedRecoveries": [
+    {
+      "error": "Empty successful Bitbucket source response was parsed as JSON",
+      "resolved": "Verified the existing Done transition and branch, then resumed after regression-tested fix"
+    },
+    {
+      "error": "Text-filtered TWG only-counts is non-exact",
+      "resolved": "Verified exact total-count increases plus all 30 seeded PR URLs in hydrated author-scoped graph records"
+    }
+  ],
+  "seedRecordNote": "seed-run.json retains the prior recovered count error in its error field; its final status is complete and all 40 evaluation cases succeeded in collection",
+  "nativeTriageAgentRun": false,
+  "securityScanRun": false,
+  "workerModifiedAppCode": false,
+  "workerCommitted": false,
+  "notes": [
+    "Synthetic single-run benchmark; no native-agent accuracy is available yet",
+    "No fixture or ranking changes were made in response to results",
+    "Concurrent korca-spike working-tree changes belong to other work and were left untouched"
+  ]
+}

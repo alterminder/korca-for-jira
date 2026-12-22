@@ -1,0 +1,16 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+node_modules/
+.npm-cache/
+korca-codegeist-2026/spike/private/
+korca-codegeist-2026/submission/
+korca-codegeist-2026/design/
+.qoder/
+.agents/
+.claude/
+skills-lock.json
+screens/
+.forge/
+*.local.*

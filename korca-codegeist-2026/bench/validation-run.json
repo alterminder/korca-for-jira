@@ -1,0 +1,303 @@
+{
+  "at": "2026-11-18T15:32:26.754Z",
+  "benchmarkSha256": "d1783bcf75054f1917dbfc0b79ba5101a18756e8ffd775cf1aa420e7b73cf913",
+  "command": "node --test korca-codegeist-2026/bench/benchmark-tools.test.mjs",
+  "testOutput": "✔ seed dry-run schedules every frozen case without leaking answers into evaluation issues (42.36525ms)\n✔ seeding continues to PR creation when Bitbucket source upload returns an empty HTTP 201 (537.851333ms)\n✔ collector replay scores all cases, distinguishes abstention from failure, and preserves the first rank (46.463833ms)\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 673.508958\n",
+  "noveltyCaveat": "Word-set overlap is an auxiliary check, not a duplicate classifier; cases were frozen before this check.",
+  "novelty": [
+    {
+      "caseId": "A01",
+      "highestWordSetOverlap": {
+        "id": "dns-zone:1",
+        "jaccard": 0.2631578947368421
+      }
+    },
+    {
+      "caseId": "A02",
+      "highestWordSetOverlap": {
+        "id": "dns-zone:3",
+        "jaccard": 0.15789473684210525
+      }
+    },
+    {
+      "caseId": "A03",
+      "highestWordSetOverlap": {
+        "id": "feature-gates:3",
+        "jaccard": 0.15
+      }
+    },
+    {
+      "caseId": "A04",
+      "highestWordSetOverlap": {
+        "id": "image-transcoder:3",
+        "jaccard": 0.2222222222222222
+      }
+    },
+    {
+      "caseId": "A05",
+      "highestWordSetOverlap": {
+        "id": "X08",
+        "jaccard": 0.13043478260869565
+      }
+    },
+    {
+      "caseId": "A06",
+      "highestWordSetOverlap": {
+        "id": "mail-router:1",
+        "jaccard": 0.15789473684210525
+      }
+    },
+    {
+      "caseId": "A07",
+      "highestWordSetOverlap": {
+        "id": "package-mirror:1",
+        "jaccard": 0.35294117647058826
+      }
+    },
+    {
+      "caseId": "A08",
+      "highestWordSetOverlap": {
+        "id": "X09",
+        "jaccard": 0.21739130434782608
+      }
+    },
+    {
+      "caseId": "A09",
+      "highestWordSetOverlap": {
+        "id": "time-scheduler:3",
+        "jaccard": 0.29411764705882354
+      }
+    },
+    {
+      "caseId": "A10",
+      "highestWordSetOverlap": {
+        "id": "time-scheduler:1",
+        "jaccard": 0.3888888888888889
+      }
+    },
+    {
+      "caseId": "C01",
+      "highestWordSetOverlap": {
+        "id": "archive-vault:2",
+        "jaccard": 0.15789473684210525
+      }
+    },
+    {
+      "caseId": "C02",
+      "highestWordSetOverlap": {
+        "id": "X09",
+        "jaccard": 0.17391304347826086
+      }
+    },
+    {
+      "caseId": "C03",
+      "highestWordSetOverlap": {
+        "id": "C04",
+        "jaccard": 0.15384615384615385
+      }
+    },
+    {
+      "caseId": "C04",
+      "highestWordSetOverlap": {
+        "id": "C03",
+        "jaccard": 0.15384615384615385
+      }
+    },
+    {
+      "caseId": "C05",
+      "highestWordSetOverlap": {
+        "id": "telemetry-sampler:1",
+        "jaccard": 0.21052631578947367
+      }
+    },
+    {
+      "caseId": "C06",
+      "highestWordSetOverlap": {
+        "id": "telemetry-sampler:1",
+        "jaccard": 0.35294117647058826
+      }
+    },
+    {
+      "caseId": "C07",
+      "highestWordSetOverlap": {
+        "id": "quota-meter:2",
+        "jaccard": 0.2
+      }
+    },
+    {
+      "caseId": "C08",
+      "highestWordSetOverlap": {
+        "id": "quota-meter:3",
+        "jaccard": 0.14285714285714285
+      }
+    },
+    {
+      "caseId": "C09",
+      "highestWordSetOverlap": {
+        "id": "feature-gates:1",
+        "jaccard": 0.17391304347826086
+      }
+    },
+    {
+      "caseId": "C10",
+      "highestWordSetOverlap": {
+        "id": "C09",
+        "jaccard": 0.16666666666666666
+      }
+    },
+    {
+      "caseId": "N01",
+      "highestWordSetOverlap": {
+        "id": "C04",
+        "jaccard": 0.13043478260869565
+      }
+    },
+    {
+      "caseId": "N02",
+      "highestWordSetOverlap": {
+        "id": "KORCA-19",
+        "jaccard": 0.0625
+      }
+    },
+    {
+      "caseId": "N03",
+      "highestWordSetOverlap": {
+        "id": "time-scheduler:2",
+        "jaccard": 0.1111111111111111
+      }
+    },
+    {
+      "caseId": "N04",
+      "highestWordSetOverlap": {
+        "id": "A01",
+        "jaccard": 0.09090909090909091
+      }
+    },
+    {
+      "caseId": "N05",
+      "highestWordSetOverlap": {
+        "id": "C04",
+        "jaccard": 0.08695652173913043
+      }
+    },
+    {
+      "caseId": "N06",
+      "highestWordSetOverlap": {
+        "id": "KORCA-83",
+        "jaccard": 0.13333333333333333
+      }
+    },
+    {
+      "caseId": "N07",
+      "highestWordSetOverlap": {
+        "id": "telemetry-sampler:1",
+        "jaccard": 0.15789473684210525
+      }
+    },
+    {
+      "caseId": "N08",
+      "highestWordSetOverlap": {
+        "id": "KORCA-19",
+        "jaccard": 0.13333333333333333
+      }
+    },
+    {
+      "caseId": "N09",
+      "highestWordSetOverlap": {
+        "id": "A06",
+        "jaccard": 0.09523809523809523
+      }
+    },
+    {
+      "caseId": "N10",
+      "highestWordSetOverlap": {
+        "id": "A10",
+        "jaccard": 0.13636363636363635
+      }
+    },
+    {
+      "caseId": "X01",
+      "highestWordSetOverlap": {
+        "id": "X10",
+        "jaccard": 0.16666666666666666
+      }
+    },
+    {
+      "caseId": "X02",
+      "highestWordSetOverlap": {
+        "id": "X06",
+        "jaccard": 0.22727272727272727
+      }
+    },
+    {
+      "caseId": "X03",
+      "highestWordSetOverlap": {
+        "id": "mail-router:2",
+        "jaccard": 0.15789473684210525
+      }
+    },
+    {
+      "caseId": "X04",
+      "highestWordSetOverlap": {
+        "id": "package-mirror:2",
+        "jaccard": 0.16666666666666666
+      }
+    },
+    {
+      "caseId": "X05",
+      "highestWordSetOverlap": {
+        "id": "time-scheduler:1",
+        "jaccard": 0.2
+      }
+    },
+    {
+      "caseId": "X06",
+      "highestWordSetOverlap": {
+        "id": "X02",
+        "jaccard": 0.22727272727272727
+      }
+    },
+    {
+      "caseId": "X07",
+      "highestWordSetOverlap": {
+        "id": "quota-meter:2",
+        "jaccard": 0.2222222222222222
+      }
+    },
+    {
+      "caseId": "X08",
+      "highestWordSetOverlap": {
+        "id": "mail-router:3",
+        "jaccard": 0.13636363636363635
+      }
+    },
+    {
+      "caseId": "X09",
+      "highestWordSetOverlap": {
+        "id": "package-mirror:1",
+        "jaccard": 0.3157894736842105
+      }
+    },
+    {
+      "caseId": "X10",
+      "highestWordSetOverlap": {
+        "id": "X01",
+        "jaccard": 0.16666666666666666
+      }
+    }
+  ],
+  "regression": {
+    "failure": "Unexpected end of JSON input after successful Bitbucket source upload",
+    "reproducedBeforeFix": true,
+    "passedAfterFix": true,
+    "fix": "Accept the successful multipart upload without parsing its empty HTTP 201 body",
+    "liveCheckpoint": "30 history issues created; first history Done transition and branch existed; PR did not yet exist; resumed idempotently"
+  },
+  "graphRegression": {
+    "failure": "TWG --query plus --only-counts returns exact=false and graph_candidates rather than text-filtered match counts",
+    "reproducedBeforeFix": true,
+    "passedAfterFix": true,
+    "fix": "Keep exact unfiltered author totals; compute benchmark coverage by matching seeded PR URL and Jira-key title against hydrated author-scoped graph records",
+    "fixtureUnchanged": true
+  }
+}
