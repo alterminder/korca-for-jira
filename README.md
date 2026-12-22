@@ -2,7 +2,7 @@
 
 Jira records who was assigned. Korca finds who fixed similar problems and maps who knows what across a project.
 
-Korca is an Atlassian Forge app for Jira. It reads evidence from past work: who transitioned similar issues to Done, who authored linked Bitbucket Cloud or GitHub pull requests, and who wrote or edited Confluence runbooks. A deterministic ranker scores candidates from that evidence. A language model never ranks. It writes the explanation for a finished ranking and maps unlabelled topic names onto an area list.
+Korca is an Atlassian Forge app for Jira. It reads evidence from past work: who transitioned similar issues to Done, who authored linked Bitbucket Cloud pull requests, and who wrote or edited Confluence runbooks. A deterministic ranker scores candidates from that evidence. A language model never ranks. It writes the explanation for a finished ranking and maps unlabelled topic names onto an area list.
 
 ## What Korca does
 
@@ -65,7 +65,7 @@ Korca scores candidates (`rank-v5`) from four evidence types, each multiplied by
 | Evidence | Weight |
 |---|---|
 | Resolved a similar issue (Done-transition actor) | 1.0 |
-| Authored a linked Bitbucket Cloud or GitHub pull request (mapped Atlassian creator) | 0.5 |
+| Authored a linked Bitbucket Cloud pull request (mapped Atlassian creator) | 0.5 |
 | Created a Confluence runbook | 0.3 |
 | Contributed to a Confluence runbook | 0.15 |
 
@@ -75,7 +75,7 @@ Every evidence read on the issue panel, Rovo, displayed **Topics** rows, and map
 
 The expertise map separates background indexing from viewer authorization. Narrowly filtered Jira issue events, an hourly incremental sweep, and a weekly full sweep maintain a raw project index in Forge SQL. When a viewer opens the map, a background pass re-checks indexed items as that viewer and writes a 1-hour per-viewer checked snapshot for summary cards, search, sorting, charts, and rollups. An expired snapshot up to 24 hours old can render labelled **refreshing...** while a background refresh runs. Displayed rows and modals always re-check live as the viewer.
 
-Pull-request authorship (from connected Bitbucket Cloud or GitHub repositories) and Confluence authorship come from Teamwork Graph using curated queries plus one persisted Cypher query (`korca-pr-creator-v2`) executed through `customQuery`. Bitbucket Cloud authors map to Atlassian accounts natively, and GitHub authors map after linking their GitHub account to Atlassian. For the full storage schema, triggers, budgets, and timings, read [Architecture](docs/architecture.md). For design rationale and accepted trade-offs, read [Architecture decisions](docs/decisions.md).
+Pull-request authorship (from connected Bitbucket Cloud repositories) and Confluence authorship come from Teamwork Graph using curated queries plus one persisted Cypher query (`korca-pr-creator-v2`) executed through `customQuery`. Bitbucket Cloud authors map to Atlassian accounts natively. GitHub pull requests go through the same Teamwork Graph query and have appeared as linked context in testing, but credit for GitHub authors has not been verified on a live site. The demo and the benchmark use Bitbucket only. For the full storage schema, triggers, budgets, and timings, read [Architecture](docs/architecture.md). For design rationale and accepted trade-offs, read [Architecture decisions](docs/decisions.md).
 
 ## Benchmark results
 
@@ -92,7 +92,7 @@ This benchmark is a mechanism test on synthetic data built around Korca's signal
 Korca runs on the Atlassian platform with no external network egress:
 
 - **Atlassian Forge** for UI Kit (`@forge/react`), Forge SQL (MySQL), Forge LLM (Claude), async queues, triggers, and Rovo.
-- **Teamwork Graph** for curated pull-request queries (ingested from Bitbucket Cloud and GitHub), Confluence authorship queries, and one persisted Cypher query.
+- **Teamwork Graph** for curated pull-request queries (ingested from Bitbucket Cloud), Confluence authorship queries, and one persisted Cypher query.
 - **Jira and Confluence REST APIs** for changelogs, assignability, permissions, pages, and version history.
 - **Node.js 24** (`nodejs24.x`) runtime, qualifying for **Runs on Atlassian**.
 

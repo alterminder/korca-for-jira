@@ -38,7 +38,7 @@ Amended by ADR-028 for expertise-map aggregates only. Revisit if read-time re-ch
 
 ## ADR-024: Credit mapped pull-request creators via persisted Cypher
 
-Linked Bitbucket Cloud and GitHub pull requests earn 0.5 weight once per person per evidence issue only when Teamwork Graph maps the creator to an `AtlassianUser.accountId`. Bitbucket Cloud authors map natively to Atlassian accounts, while GitHub authors map after linking their GitHub account to Atlassian. Reviewers and unmapped `ThirdPartyUser` authors earn no credit and appear as context only.
+Linked Bitbucket Cloud and GitHub pull requests earn 0.5 weight once per person per evidence issue only when Teamwork Graph maps the creator to an `AtlassianUser.accountId`. Bitbucket Cloud authors map natively to Atlassian accounts, while GitHub authors are expected to map after linking their GitHub account to Atlassian. Credit for GitHub authors has not been verified on a live site. Reviewers and unmapped `ThirdPartyUser` authors earn no credit and appear as context only.
 
 Why:
 

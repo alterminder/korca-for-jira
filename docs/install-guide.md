@@ -45,11 +45,11 @@ The Jira read, Confluence, and Teamwork Graph scopes declare `allowImpersonation
 
 ## Enable code evidence (optional)
 
-Connect Bitbucket Cloud or GitHub to give pull-request authors half-weight credit.
+Connect Bitbucket Cloud to give pull-request authors half-weight credit.
 
-1. Connect **Bitbucket Cloud** or **GitHub for Atlassian** to your Jira site and grant repository access.
+1. Connect **Bitbucket Cloud** to your Jira site and grant repository access.
 2. Include the Jira issue key in branch names and pull-request titles, such as `KORCA-3-redis-reconnect`. Link pull requests to resolved historical issues, not only to new issues.
-3. If you use GitHub, ask each author to link their GitHub account to their Atlassian account. Bitbucket Cloud authors use Atlassian accounts natively.
+3. Bitbucket Cloud authors use Atlassian accounts, so no extra mapping is needed. GitHub pull requests can appear as linked context through **GitHub for Atlassian**, but credit for GitHub authors has not been verified.
 4. Wait for Teamwork Graph ingestion to complete, then create a new issue similar to the resolved history.
 5. Open the **Korca: suggested experts** panel, expand an expert card, and check **Pull requests**. Counted pull requests show no extra badge. External or unmapped authors show a **context only** badge.
 

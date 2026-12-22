@@ -9,7 +9,7 @@ Korca reads three Atlassian sources under ten OAuth scopes declared in [korca-sp
 | Source | Data read | Execution identity | Reason |
 |---|---|---|---|
 | Jira REST (`/rest/api/3/search/jql`, `/issue/{key}`, `/issue/{key}/changelog`, `/status`, `/user/bulk`, `/user/assignable/search`, `/mypermissions`) | Resolved issues, Done-transition changelog actors, labels, components, assignability, and admin permissions. | `api.asApp()` for background raw-index writes. `api.asUser(viewerAccountId)` for all viewer reads, page re-checks, panel reads, Rovo actions, and admin checks. `api.asUser(event.atlassianId)` with `asApp()` fallback for panel analysis jobs. | Background index maintenance does not authorize viewer output. Every viewer-visible read runs under the calling user's identity. |
-| Teamwork Graph (`requestTeamworkGraph`) | Curated `jiraWorkItemLinkedExternalPullRequests` (Bitbucket Cloud and GitHub pull requests), persisted Cypher `korca-pr-creator-v2` via `customQuery`, and curated `confluencePageCreator` and `confluencePageContributors`. | Always `api.asUser(accountId)`, using the viewer on interactive reads, the event actor on event jobs, or `last_actor_account_id` on background index rotation. Never `asApp()`. | Forge exposes no `asApp().requestTeamworkGraph` method. Teamwork Graph requires a user token with `allowImpersonation: true` for offline jobs. |
+| Teamwork Graph (`requestTeamworkGraph`) | Curated `jiraWorkItemLinkedExternalPullRequests` (Bitbucket Cloud pull requests; GitHub uses the same query but author credit is not verified live), persisted Cypher `korca-pr-creator-v2` via `customQuery`, and curated `confluencePageCreator` and `confluencePageContributors`. | Always `api.asUser(accountId)`, using the viewer on interactive reads, the event actor on event jobs, or `last_actor_account_id` on background index rotation. Never `asApp()`. | Forge exposes no `asApp().requestTeamworkGraph` method. Teamwork Graph requires a user token with `allowImpersonation: true` for offline jobs. |
 | Confluence REST (`/wiki/rest/api/search`, `/wiki/api/v2/pages`, page version history) | Runbooks matching topic labels or issue keywords, `[Superseded]` and `superseded` exclusions, space filters, and version-history authorship fallback. | Always `api.asUser(accountId)`, following the same user-context rules as Teamwork Graph. | Enforces the viewer's Confluence space and page permissions. Any read failure degrades to zero documentation credit. |
 
 ### Persisted Cypher query
@@ -72,7 +72,7 @@ The pure ranker in [korca-spike/src/product/rank.js](../korca-spike/src/product/
 | Evidence type | Base weight |
 |---|---|
 | Resolved a similar issue (Done-transition actor) | 1.0 |
-| Authored a linked Bitbucket Cloud or GitHub pull request (mapped Atlassian creator) | 0.5 |
+| Authored a linked Bitbucket Cloud pull request (mapped Atlassian creator) | 0.5 |
 | Created a Confluence runbook | 0.3 |
 | Contributed to a Confluence runbook | 0.15 |
 
