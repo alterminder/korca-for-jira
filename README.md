@@ -1,4 +1,7 @@
-# Korca
+<h1>
+  <img src="docs/images/logo.png" alt="" width="36" align="top">
+  Korca
+</h1>
 
 Jira records who was assigned. Korca finds who fixed similar problems and maps who knows what across a project.
 
